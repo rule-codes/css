@@ -42,4 +42,35 @@ extension W3C.CSS.Rule {
     ) -> Self {
         .at(.init(condition, rules()))
     }
+
+    /// A conditional group rule: the rules hold where the nearest matching container meets the query.
+    public static func container(
+        _ query: W3C_CSS_Containment.Container,
+        @W3C.CSS.Stylesheet.Builder _ rules: () -> [W3C.CSS.Rule]
+    ) -> Self {
+        .at(.init(query, rules()))
+    }
+
+    /// A cascade layer block: the rules go into the named layer, or into an anonymous one.
+    public static func layer(
+        _ layer: W3C_CSS_Cascade.Layer = .anonymous,
+        @W3C.CSS.Stylesheet.Builder _ rules: () -> [W3C.CSS.Rule]
+    ) -> Self {
+        .at(.init(layer, rules()))
+    }
+
+    /// A scoped style rule block: the rules match only between the scope's roots and its limits.
+    public static func scope(
+        _ scope: W3C_CSS_Syntax.Scope,
+        @W3C.CSS.Stylesheet.Builder _ rules: () -> [W3C.CSS.Rule]
+    ) -> Self {
+        .at(.init(scope, rules()))
+    }
+
+    /// The styles an element starts from when it is first rendered, so a transition can run from them.
+    public static func startingStyle(
+        @W3C.CSS.Stylesheet.Builder _ rules: () -> [W3C.CSS.Rule]
+    ) -> Self {
+        .at(.init(W3C_CSS_Transitions.StartingStyle(), rules()))
+    }
 }

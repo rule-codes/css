@@ -98,3 +98,37 @@ struct `Colour Tests` {
         #expect(W3C.CSS.Stylesheet.Formatter()(rule) == ".row{color:#333333;background-color:white}")
     }
 }
+
+@Suite
+struct `At-Rule Tests` {
+    @Test
+    func `a stylesheet takes the typed at-rules among its rules, in the order written`() {
+        let sheet = W3C.CSS.Stylesheet {
+            W3C_CSS_Syntax.Import("reset.css")
+            W3C_CSS_Cascade.Layer.declaring("base", "components")
+            W3C_CSS_Fonts.FontFace().fontFamily("Inter").fontDisplay(.swap)
+            W3C.CSS.Rule(.class(Name.row)) { $0.opacity(1) }
+        }
+        #expect(
+            W3C.CSS.Stylesheet.Formatter()(sheet)
+                == "@import url(\"reset.css\");@layer base, components;@font-face{font-family:\"Inter\";font-display:swap}.row{opacity:1}"
+        )
+    }
+
+    @Test
+    func `layer, container, scope and starting-style blocks hold the rules written in them`() {
+        let write = W3C.CSS.Stylesheet.Formatter()
+        let layer = W3C.CSS.Rule.layer(.base) { W3C.CSS.Rule(.class(Name.row)) { $0.opacity(1) } }
+        #expect(write(layer) == "@layer base{.row{opacity:1}}")
+        let container = W3C.CSS.Rule.container(.width(.greaterThan(.px(600)))) {
+            W3C.CSS.Rule(.class(Name.row)) { $0.display(.flex) }
+        }
+        #expect(write(container) == "@container (width > 600px){.row{display:flex}}")
+        let scope = W3C.CSS.Rule.scope(.root(.class(Name.row))) {
+            W3C.CSS.Rule(.class(Name.label)) { $0.opacity(0) }
+        }
+        #expect(write(scope) == "@scope (.row){.label{opacity:0}}")
+        let starting = W3C.CSS.Rule.startingStyle { W3C.CSS.Rule(.class(Name.row)) { $0.opacity(0) } }
+        #expect(write(starting) == "@starting-style{.row{opacity:0}}")
+    }
+}
