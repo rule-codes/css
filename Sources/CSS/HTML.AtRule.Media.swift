@@ -1,26 +1,24 @@
-import CSS_HTML_Rendering
+public import CSS_HTML_Rendering
+public import CSS_Standard
 public import HTML_Rendering
 
 extension HTML.AtRule.Media {
 
-    public static let dark = Self(rawValue: "@media (prefers-color-scheme: dark)")
+    public static let dark = Self(W3C_CSS_MediaQueries.Media.dark)
 
-    public static let print = Self(rawValue: "@media print")
-    public static let desktop = Self(rawValue: "@media only screen and (min-width: 832px)")
-    public static let mobile = Self(rawValue: "@media only screen and (max-width: 831px)")
-    public static let tablet = Self(
-        rawValue: "@media only screen and (min-width: 768px) and (max-width: 1024px)"
-    )
-    public static let landscape = Self(rawValue: "@media (orientation: landscape)")
-    public static let portrait = Self(rawValue: "@media (orientation: portrait)")
-    public static let retina = Self(
-        rawValue: "@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi)"
-    )
-    public static let smallMobile = Self(rawValue: "@media only screen and (max-width: 320px)")
-    public static let largeMobile = Self(
-        rawValue: "@media only screen and (min-width: 321px) and (max-width: 767px)"
-    )
-    public static let largeDesktop = Self(rawValue: "@media only screen and (min-width: 1200px)")
-    public static let hover = Self(rawValue: "@media (hover: hover)")
-    public static let reducedMotion = Self(rawValue: "@media (prefers-reduced-motion: reduce)")
+    public static let print = Self(W3C_CSS_MediaQueries.Media.print)
+    public static let desktop = Self(W3C_CSS_MediaQueries.Media.desktop)
+    public static let mobile = Self(W3C_CSS_MediaQueries.Media.mobile)
+    public static let tablet = Self(W3C_CSS_MediaQueries.Media.tablet)
+    public static let landscape = Self(W3C_CSS_MediaQueries.Media.landscape)
+    public static let portrait = Self(W3C_CSS_MediaQueries.Media.portrait)
+
+    /// Two or more device pixels to a CSS pixel (Media Queries Level 4, section 5.3).
+    public static let retina = Self(W3C_CSS_MediaQueries.Media.minResolution(.dppx(2)))
+
+    public static let smallMobile = Self(W3C_CSS_MediaQueries.Media.smallMobile)
+    public static let largeMobile = Self(W3C_CSS_MediaQueries.Media.largeMobile)
+    public static let largeDesktop = Self(W3C_CSS_MediaQueries.Media.largeDesktop)
+    public static let hover = Self(W3C_CSS_MediaQueries.Media.hover)
+    public static let reducedMotion = Self(W3C_CSS_MediaQueries.Media.reducedMotion)
 }

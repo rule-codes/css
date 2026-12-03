@@ -25,17 +25,15 @@ extension HTML.CSS {
 extension HTML.CSS {
 
     @discardableResult
-    @CSS_HTML_Rendering::CSS.Builder
     public func color(
         _ darkModeColor: DarkModeColor
     ) -> HTML.CSS<some HTML.View> {
-
-        if darkModeColor.isSingleColor {
-            self.color(W3C_CSS_Color.Color.color(darkModeColor.light))
-        } else {
-            self.color(W3C_CSS_Color.Color.color(darkModeColor.light))
-                .dark(W3C_CSS_Color.Color.color(darkModeColor.dark))
-        }
+        HTML.CSS<_>(
+            base: base.inlineStyle(
+                light: W3C_CSS_Color.Color.color(darkModeColor.light),
+                dark: W3C_CSS_Color.Color.color(darkModeColor.dark)
+            )
+        )
     }
 
     @discardableResult
@@ -47,20 +45,15 @@ extension HTML.CSS {
     }
 
     @discardableResult
-    @CSS_HTML_Rendering::CSS.Builder
     public func backgroundColor(
         _ darkModeColor: DarkModeColor
     ) -> HTML.CSS<some HTML.View> {
-        if darkModeColor.isSingleColor {
-            self.backgroundColor(W3C_CSS_Backgrounds.BackgroundColor.color(darkModeColor.light))
-        } else {
-            self.backgroundColor(W3C_CSS_Backgrounds.BackgroundColor.color(darkModeColor.light))
-                .dark {
-                    $0.backgroundColor(
-                        W3C_CSS_Backgrounds.BackgroundColor.color(darkModeColor.dark)
-                    )
-                }
-        }
+        HTML.CSS<_>(
+            base: base.inlineStyle(
+                light: W3C_CSS_Backgrounds.BackgroundColor.color(darkModeColor.light),
+                dark: W3C_CSS_Backgrounds.BackgroundColor.color(darkModeColor.dark)
+            )
+        )
     }
 
     @discardableResult
@@ -72,38 +65,32 @@ extension HTML.CSS {
     }
 
     @discardableResult
-    @CSS_HTML_Rendering::CSS.Builder
     public func border(
         width: W3C_CSS_Backgrounds.BorderWidth,
         style: W3C_CSS_Values::LineStyle,
         color: DarkModeColor
     ) -> HTML.CSS<some HTML.View> {
-        if color.isSingleColor {
-            self.border(W3C_CSS_Backgrounds.Border(width: width, style: style, color: color.light))
-        } else {
-            self.border(W3C_CSS_Backgrounds.Border(width: width, style: style, color: color.light))
-                .dark {
-                    $0.border(
-                        W3C_CSS_Backgrounds.Border(width: width, style: style, color: color.dark)
-                    )
-                }
-        }
+        HTML.CSS<_>(
+            base: base.inlineStyle(
+                light: W3C_CSS_Backgrounds.Border(width: width, style: style, color: color.light),
+                dark: W3C_CSS_Backgrounds.Border(width: width, style: style, color: color.dark)
+            )
+        )
     }
 }
 
 extension HTML.CSS {
 
     @discardableResult
-    @CSS_HTML_Rendering::CSS.Builder
     public func accentColor(
         _ darkModeColor: DarkModeColor
     ) -> HTML.CSS<some HTML.View> {
-        if darkModeColor.isSingleColor {
-            self.accentColor(CSS_Standard::AccentColor.color(darkModeColor.light))
-        } else {
-            self.accentColor(CSS_Standard::AccentColor.color(darkModeColor.light))
-                .dark { $0.accentColor(CSS_Standard::AccentColor.color(darkModeColor.dark)) }
-        }
+        HTML.CSS<_>(
+            base: base.inlineStyle(
+                light: CSS_Standard::AccentColor.color(darkModeColor.light),
+                dark: CSS_Standard::AccentColor.color(darkModeColor.dark)
+            )
+        )
     }
 
     @discardableResult
@@ -118,18 +105,15 @@ extension HTML.CSS {
 extension HTML.CSS {
 
     @discardableResult
-    @CSS_HTML_Rendering::CSS.Builder
     public func borderBlockColor(
         _ darkModeColor: DarkModeColor
     ) -> HTML.CSS<some HTML.View> {
-        if darkModeColor.isSingleColor {
-            self.borderBlockColor(CSS_Standard::BorderBlockColor.color(darkModeColor.light))
-        } else {
-            self.borderBlockColor(CSS_Standard::BorderBlockColor.color(darkModeColor.light))
-                .dark {
-                    $0.borderBlockColor(CSS_Standard::BorderBlockColor.color(darkModeColor.dark))
-                }
-        }
+        HTML.CSS<_>(
+            base: base.inlineStyle(
+                light: CSS_Standard::BorderBlockColor.color(darkModeColor.light),
+                dark: CSS_Standard::BorderBlockColor.color(darkModeColor.dark)
+            )
+        )
     }
 
     @discardableResult
@@ -144,20 +128,15 @@ extension HTML.CSS {
 extension HTML.CSS {
 
     @discardableResult
-    @CSS_HTML_Rendering::CSS.Builder
     public func borderBlockEndColor(
         _ darkModeColor: DarkModeColor
     ) -> HTML.CSS<some HTML.View> {
-        if darkModeColor.isSingleColor {
-            self.borderBlockEndColor(CSS_Standard::BorderBlockEndColor.color(darkModeColor.light))
-        } else {
-            self.borderBlockEndColor(CSS_Standard::BorderBlockEndColor.color(darkModeColor.light))
-                .dark {
-                    $0.borderBlockEndColor(
-                        CSS_Standard::BorderBlockEndColor.color(darkModeColor.dark)
-                    )
-                }
-        }
+        HTML.CSS<_>(
+            base: base.inlineStyle(
+                light: CSS_Standard::BorderBlockEndColor.color(darkModeColor.light),
+                dark: CSS_Standard::BorderBlockEndColor.color(darkModeColor.dark)
+            )
+        )
     }
 
     @discardableResult
@@ -172,24 +151,15 @@ extension HTML.CSS {
 extension HTML.CSS {
 
     @discardableResult
-    @CSS_HTML_Rendering::CSS.Builder
     public func borderBlockStartColor(
         _ darkModeColor: DarkModeColor
     ) -> HTML.CSS<some HTML.View> {
-        if darkModeColor.isSingleColor {
-            self.borderBlockStartColor(
-                CSS_Standard::BorderBlockStartColor.color(darkModeColor.light)
+        HTML.CSS<_>(
+            base: base.inlineStyle(
+                light: CSS_Standard::BorderBlockStartColor.color(darkModeColor.light),
+                dark: CSS_Standard::BorderBlockStartColor.color(darkModeColor.dark)
             )
-        } else {
-            self.borderBlockStartColor(
-                CSS_Standard::BorderBlockStartColor.color(darkModeColor.light)
-            )
-            .dark {
-                $0.borderBlockStartColor(
-                    CSS_Standard::BorderBlockStartColor.color(darkModeColor.dark)
-                )
-            }
-        }
+        )
     }
 
     @discardableResult
@@ -204,18 +174,15 @@ extension HTML.CSS {
 extension HTML.CSS {
 
     @discardableResult
-    @CSS_HTML_Rendering::CSS.Builder
     public func borderBottomColor(
         _ darkModeColor: DarkModeColor
     ) -> HTML.CSS<some HTML.View> {
-        if darkModeColor.isSingleColor {
-            self.borderBottomColor(CSS_Standard::BorderBottomColor.color(darkModeColor.light))
-        } else {
-            self.borderBottomColor(CSS_Standard::BorderBottomColor.color(darkModeColor.light))
-                .dark {
-                    $0.borderBottomColor(CSS_Standard::BorderBottomColor.color(darkModeColor.dark))
-                }
-        }
+        HTML.CSS<_>(
+            base: base.inlineStyle(
+                light: CSS_Standard::BorderBottomColor.color(darkModeColor.light),
+                dark: CSS_Standard::BorderBottomColor.color(darkModeColor.dark)
+            )
+        )
     }
 
     @discardableResult
@@ -230,16 +197,15 @@ extension HTML.CSS {
 extension HTML.CSS {
 
     @discardableResult
-    @CSS_HTML_Rendering::CSS.Builder
     public func borderColor(
         _ darkModeColor: DarkModeColor
     ) -> HTML.CSS<some HTML.View> {
-        if darkModeColor.isSingleColor {
-            self.borderColor(CSS_Standard::BorderColor.color(darkModeColor.light))
-        } else {
-            self.borderColor(CSS_Standard::BorderColor.color(darkModeColor.light))
-                .dark { $0.borderColor(CSS_Standard::BorderColor.color(darkModeColor.dark)) }
-        }
+        HTML.CSS<_>(
+            base: base.inlineStyle(
+                light: CSS_Standard::BorderColor.color(darkModeColor.light),
+                dark: CSS_Standard::BorderColor.color(darkModeColor.dark)
+            )
+        )
     }
 
     @discardableResult
@@ -254,18 +220,15 @@ extension HTML.CSS {
 extension HTML.CSS {
 
     @discardableResult
-    @CSS_HTML_Rendering::CSS.Builder
     public func borderInlineColor(
         _ darkModeColor: DarkModeColor
     ) -> HTML.CSS<some HTML.View> {
-        if darkModeColor.isSingleColor {
-            self.borderInlineColor(CSS_Standard::BorderInlineColor.color(darkModeColor.light))
-        } else {
-            self.borderInlineColor(CSS_Standard::BorderInlineColor.color(darkModeColor.light))
-                .dark {
-                    $0.borderInlineColor(CSS_Standard::BorderInlineColor.color(darkModeColor.dark))
-                }
-        }
+        HTML.CSS<_>(
+            base: base.inlineStyle(
+                light: CSS_Standard::BorderInlineColor.color(darkModeColor.light),
+                dark: CSS_Standard::BorderInlineColor.color(darkModeColor.dark)
+            )
+        )
     }
 
     @discardableResult
@@ -280,20 +243,15 @@ extension HTML.CSS {
 extension HTML.CSS {
 
     @discardableResult
-    @CSS_HTML_Rendering::CSS.Builder
     public func borderInlineEndColor(
         _ darkModeColor: DarkModeColor
     ) -> HTML.CSS<some HTML.View> {
-        if darkModeColor.isSingleColor {
-            self.borderInlineEndColor(CSS_Standard::BorderInlineEndColor.color(darkModeColor.light))
-        } else {
-            self.borderInlineEndColor(CSS_Standard::BorderInlineEndColor.color(darkModeColor.light))
-                .dark {
-                    $0.borderInlineEndColor(
-                        CSS_Standard::BorderInlineEndColor.color(darkModeColor.dark)
-                    )
-                }
-        }
+        HTML.CSS<_>(
+            base: base.inlineStyle(
+                light: CSS_Standard::BorderInlineEndColor.color(darkModeColor.light),
+                dark: CSS_Standard::BorderInlineEndColor.color(darkModeColor.dark)
+            )
+        )
     }
 
     @discardableResult
@@ -308,24 +266,15 @@ extension HTML.CSS {
 extension HTML.CSS {
 
     @discardableResult
-    @CSS_HTML_Rendering::CSS.Builder
     public func borderInlineStartColor(
         _ darkModeColor: DarkModeColor
     ) -> HTML.CSS<some HTML.View> {
-        if darkModeColor.isSingleColor {
-            self.borderInlineStartColor(
-                CSS_Standard::BorderInlineStartColor.color(darkModeColor.light)
+        HTML.CSS<_>(
+            base: base.inlineStyle(
+                light: CSS_Standard::BorderInlineStartColor.color(darkModeColor.light),
+                dark: CSS_Standard::BorderInlineStartColor.color(darkModeColor.dark)
             )
-        } else {
-            self.borderInlineStartColor(
-                CSS_Standard::BorderInlineStartColor.color(darkModeColor.light)
-            )
-            .dark {
-                $0.borderInlineStartColor(
-                    CSS_Standard::BorderInlineStartColor.color(darkModeColor.dark)
-                )
-            }
-        }
+        )
     }
 
     @discardableResult
@@ -340,16 +289,15 @@ extension HTML.CSS {
 extension HTML.CSS {
 
     @discardableResult
-    @CSS_HTML_Rendering::CSS.Builder
     public func borderLeftColor(
         _ darkModeColor: DarkModeColor
     ) -> HTML.CSS<some HTML.View> {
-        if darkModeColor.isSingleColor {
-            self.borderLeftColor(CSS_Standard::BorderLeftColor.color(darkModeColor.light))
-        } else {
-            self.borderLeftColor(CSS_Standard::BorderLeftColor.color(darkModeColor.light))
-                .dark { $0.borderLeftColor(CSS_Standard::BorderLeftColor.color(darkModeColor.dark)) }
-        }
+        HTML.CSS<_>(
+            base: base.inlineStyle(
+                light: CSS_Standard::BorderLeftColor.color(darkModeColor.light),
+                dark: CSS_Standard::BorderLeftColor.color(darkModeColor.dark)
+            )
+        )
     }
 
     @discardableResult
@@ -364,18 +312,15 @@ extension HTML.CSS {
 extension HTML.CSS {
 
     @discardableResult
-    @CSS_HTML_Rendering::CSS.Builder
     public func borderRightColor(
         _ darkModeColor: DarkModeColor
     ) -> HTML.CSS<some HTML.View> {
-        if darkModeColor.isSingleColor {
-            self.borderRightColor(CSS_Standard::BorderRightColor.color(darkModeColor.light))
-        } else {
-            self.borderRightColor(CSS_Standard::BorderRightColor.color(darkModeColor.light))
-                .dark {
-                    $0.borderRightColor(CSS_Standard::BorderRightColor.color(darkModeColor.dark))
-                }
-        }
+        HTML.CSS<_>(
+            base: base.inlineStyle(
+                light: CSS_Standard::BorderRightColor.color(darkModeColor.light),
+                dark: CSS_Standard::BorderRightColor.color(darkModeColor.dark)
+            )
+        )
     }
 
     @discardableResult
@@ -390,16 +335,15 @@ extension HTML.CSS {
 extension HTML.CSS {
 
     @discardableResult
-    @CSS_HTML_Rendering::CSS.Builder
     public func borderTopColor(
         _ darkModeColor: DarkModeColor
     ) -> HTML.CSS<some HTML.View> {
-        if darkModeColor.isSingleColor {
-            self.borderTopColor(CSS_Standard::BorderTopColor.color(darkModeColor.light))
-        } else {
-            self.borderTopColor(CSS_Standard::BorderTopColor.color(darkModeColor.light))
-                .dark { $0.borderTopColor(CSS_Standard::BorderTopColor.color(darkModeColor.dark)) }
-        }
+        HTML.CSS<_>(
+            base: base.inlineStyle(
+                light: CSS_Standard::BorderTopColor.color(darkModeColor.light),
+                dark: CSS_Standard::BorderTopColor.color(darkModeColor.dark)
+            )
+        )
     }
 
     @discardableResult
@@ -414,16 +358,15 @@ extension HTML.CSS {
 extension HTML.CSS {
 
     @discardableResult
-    @CSS_HTML_Rendering::CSS.Builder
     public func caretColor(
         _ darkModeColor: DarkModeColor
     ) -> HTML.CSS<some HTML.View> {
-        if darkModeColor.isSingleColor {
-            self.caretColor(CSS_Standard::CaretColor.color(darkModeColor.light))
-        } else {
-            self.caretColor(CSS_Standard::CaretColor.color(darkModeColor.light))
-                .dark { $0.caretColor(CSS_Standard::CaretColor.color(darkModeColor.dark)) }
-        }
+        HTML.CSS<_>(
+            base: base.inlineStyle(
+                light: CSS_Standard::CaretColor.color(darkModeColor.light),
+                dark: CSS_Standard::CaretColor.color(darkModeColor.dark)
+            )
+        )
     }
 
     @discardableResult
@@ -438,16 +381,15 @@ extension HTML.CSS {
 extension HTML.CSS {
 
     @discardableResult
-    @CSS_HTML_Rendering::CSS.Builder
     public func columnRuleColor(
         _ darkModeColor: DarkModeColor
     ) -> HTML.CSS<some HTML.View> {
-        if darkModeColor.isSingleColor {
-            self.columnRuleColor(CSS_Standard::ColumnRuleColor.color(darkModeColor.light))
-        } else {
-            self.columnRuleColor(CSS_Standard::ColumnRuleColor.color(darkModeColor.light))
-                .dark { $0.columnRuleColor(CSS_Standard::ColumnRuleColor.color(darkModeColor.dark)) }
-        }
+        HTML.CSS<_>(
+            base: base.inlineStyle(
+                light: CSS_Standard::ColumnRuleColor.color(darkModeColor.light),
+                dark: CSS_Standard::ColumnRuleColor.color(darkModeColor.dark)
+            )
+        )
     }
 
     @discardableResult
@@ -462,16 +404,15 @@ extension HTML.CSS {
 extension HTML.CSS {
 
     @discardableResult
-    @CSS_HTML_Rendering::CSS.Builder
     public func fill(
         _ darkModeColor: DarkModeColor
     ) -> HTML.CSS<some HTML.View> {
-        if darkModeColor.isSingleColor {
-            self.fill(CSS_Standard::Fill.color(darkModeColor.light))
-        } else {
-            self.fill(CSS_Standard::Fill.color(darkModeColor.light))
-                .dark { $0.fill(CSS_Standard::Fill.color(darkModeColor.dark)) }
-        }
+        HTML.CSS<_>(
+            base: base.inlineStyle(
+                light: CSS_Standard::Fill.color(darkModeColor.light),
+                dark: CSS_Standard::Fill.color(darkModeColor.dark)
+            )
+        )
     }
 
     @discardableResult
@@ -486,16 +427,15 @@ extension HTML.CSS {
 extension HTML.CSS {
 
     @discardableResult
-    @CSS_HTML_Rendering::CSS.Builder
     public func floodColor(
         _ darkModeColor: DarkModeColor
     ) -> HTML.CSS<some HTML.View> {
-        if darkModeColor.isSingleColor {
-            self.floodColor(CSS_Standard::FloodColor.color(darkModeColor.light))
-        } else {
-            self.floodColor(CSS_Standard::FloodColor.color(darkModeColor.light))
-                .dark { $0.floodColor(CSS_Standard::FloodColor.color(darkModeColor.dark)) }
-        }
+        HTML.CSS<_>(
+            base: base.inlineStyle(
+                light: CSS_Standard::FloodColor.color(darkModeColor.light),
+                dark: CSS_Standard::FloodColor.color(darkModeColor.dark)
+            )
+        )
     }
 
     @discardableResult
@@ -510,16 +450,15 @@ extension HTML.CSS {
 extension HTML.CSS {
 
     @discardableResult
-    @CSS_HTML_Rendering::CSS.Builder
     public func lightingColor(
         _ darkModeColor: DarkModeColor
     ) -> HTML.CSS<some HTML.View> {
-        if darkModeColor.isSingleColor {
-            self.lightingColor(CSS_Standard::LightingColor.color(darkModeColor.light))
-        } else {
-            self.lightingColor(CSS_Standard::LightingColor.color(darkModeColor.light))
-                .dark { $0.lightingColor(CSS_Standard::LightingColor.color(darkModeColor.dark)) }
-        }
+        HTML.CSS<_>(
+            base: base.inlineStyle(
+                light: CSS_Standard::LightingColor.color(darkModeColor.light),
+                dark: CSS_Standard::LightingColor.color(darkModeColor.dark)
+            )
+        )
     }
 
     @discardableResult
@@ -534,16 +473,15 @@ extension HTML.CSS {
 extension HTML.CSS {
 
     @discardableResult
-    @CSS_HTML_Rendering::CSS.Builder
     public func outlineColor(
         _ darkModeColor: DarkModeColor
     ) -> HTML.CSS<some HTML.View> {
-        if darkModeColor.isSingleColor {
-            self.outlineColor(CSS_Standard::OutlineColor.color(darkModeColor.light))
-        } else {
-            self.outlineColor(CSS_Standard::OutlineColor.color(darkModeColor.light))
-                .dark { $0.outlineColor(CSS_Standard::OutlineColor.color(darkModeColor.dark)) }
-        }
+        HTML.CSS<_>(
+            base: base.inlineStyle(
+                light: CSS_Standard::OutlineColor.color(darkModeColor.light),
+                dark: CSS_Standard::OutlineColor.color(darkModeColor.dark)
+            )
+        )
     }
 
     @discardableResult
@@ -558,16 +496,15 @@ extension HTML.CSS {
 extension HTML.CSS {
 
     @discardableResult
-    @CSS_HTML_Rendering::CSS.Builder
     public func stopColor(
         _ darkModeColor: DarkModeColor
     ) -> HTML.CSS<some HTML.View> {
-        if darkModeColor.isSingleColor {
-            self.stopColor(CSS_Standard::StopColor.color(darkModeColor.light))
-        } else {
-            self.stopColor(CSS_Standard::StopColor.color(darkModeColor.light))
-                .dark { $0.stopColor(CSS_Standard::StopColor.color(darkModeColor.dark)) }
-        }
+        HTML.CSS<_>(
+            base: base.inlineStyle(
+                light: CSS_Standard::StopColor.color(darkModeColor.light),
+                dark: CSS_Standard::StopColor.color(darkModeColor.dark)
+            )
+        )
     }
 
     @discardableResult
@@ -582,16 +519,15 @@ extension HTML.CSS {
 extension HTML.CSS {
 
     @discardableResult
-    @CSS_HTML_Rendering::CSS.Builder
     public func stroke(
         _ darkModeColor: DarkModeColor
     ) -> HTML.CSS<some HTML.View> {
-        if darkModeColor.isSingleColor {
-            self.stroke(CSS_Standard::Stroke.color(darkModeColor.light))
-        } else {
-            self.stroke(CSS_Standard::Stroke.color(darkModeColor.light))
-                .dark { $0.stroke(CSS_Standard::Stroke.color(darkModeColor.dark)) }
-        }
+        HTML.CSS<_>(
+            base: base.inlineStyle(
+                light: CSS_Standard::Stroke.color(darkModeColor.light),
+                dark: CSS_Standard::Stroke.color(darkModeColor.dark)
+            )
+        )
     }
 
     @discardableResult
@@ -606,20 +542,15 @@ extension HTML.CSS {
 extension HTML.CSS {
 
     @discardableResult
-    @CSS_HTML_Rendering::CSS.Builder
     public func textDecorationColor(
         _ darkModeColor: DarkModeColor
     ) -> HTML.CSS<some HTML.View> {
-        if darkModeColor.isSingleColor {
-            self.textDecorationColor(CSS_Standard::TextDecorationColor.color(darkModeColor.light))
-        } else {
-            self.textDecorationColor(CSS_Standard::TextDecorationColor.color(darkModeColor.light))
-                .dark {
-                    $0.textDecorationColor(
-                        CSS_Standard::TextDecorationColor.color(darkModeColor.dark)
-                    )
-                }
-        }
+        HTML.CSS<_>(
+            base: base.inlineStyle(
+                light: CSS_Standard::TextDecorationColor.color(darkModeColor.light),
+                dark: CSS_Standard::TextDecorationColor.color(darkModeColor.dark)
+            )
+        )
     }
 
     @discardableResult
@@ -634,18 +565,15 @@ extension HTML.CSS {
 extension HTML.CSS {
 
     @discardableResult
-    @CSS_HTML_Rendering::CSS.Builder
     public func textEmphasisColor(
         _ darkModeColor: DarkModeColor
     ) -> HTML.CSS<some HTML.View> {
-        if darkModeColor.isSingleColor {
-            self.textEmphasisColor(CSS_Standard::TextEmphasisColor.color(darkModeColor.light))
-        } else {
-            self.textEmphasisColor(CSS_Standard::TextEmphasisColor.color(darkModeColor.light))
-                .dark {
-                    $0.textEmphasisColor(CSS_Standard::TextEmphasisColor.color(darkModeColor.dark))
-                }
-        }
+        HTML.CSS<_>(
+            base: base.inlineStyle(
+                light: CSS_Standard::TextEmphasisColor.color(darkModeColor.light),
+                dark: CSS_Standard::TextEmphasisColor.color(darkModeColor.dark)
+            )
+        )
     }
 
     @discardableResult

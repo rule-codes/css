@@ -74,7 +74,7 @@ extension `DarkModeColor.Theme.StyleSheet Tests` {
     struct `Manual Light And Dark Override` {
 
         @Test
-        func `one colour pair is written in all three places`() {
+        func `one colour pair is written in all three places, each with its color scheme`() {
             let override = DarkModeColor.Theme.StyleSheet.override([
                 (name: "accent", color: DarkModeColor(light: .named(.white), dark: .named(.black)))
             ])
@@ -82,6 +82,7 @@ extension `DarkModeColor.Theme.StyleSheet Tests` {
             #expect(
                 override == """
                     :root {
+                        color-scheme: light dark;
                         --accent: white;
                     }
 
@@ -91,7 +92,12 @@ extension `DarkModeColor.Theme.StyleSheet Tests` {
                         }
                     }
 
+                    :root[data-theme="light"] {
+                        color-scheme: light;
+                    }
+
                     :root[data-theme="dark"] {
+                        color-scheme: dark;
                         --accent: black;
                     }
                     """

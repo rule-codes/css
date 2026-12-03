@@ -131,6 +131,10 @@ extension DarkModeColor.Theme.StyleSheet {
     /// follows the system setting. A page that sets `data-theme="light"` or
     /// `data-theme="dark"` on its root element uses that scheme.
     ///
+    /// `:root` also declares `color-scheme: light dark`, and each `data-theme` the one scheme it
+    /// chooses (CSS Color Adjustment Level 1, section 2.1), so that form controls, scroll bars and
+    /// the page's canvas follow the same scheme as the variables.
+    ///
     /// A name is written after `--`, so `"text-primary"` declares `--text-primary`.
     public static func override(_ variables: [(name: String, color: DarkModeColor)]) -> String {
         let light = declarations(variables, \.light, indent: "    ")
@@ -138,6 +142,7 @@ extension DarkModeColor.Theme.StyleSheet {
         let nested = declarations(variables, \.dark, indent: "        ")
         return """
             :root {
+                color-scheme: light dark;
             \(light)
             }
 
@@ -147,7 +152,12 @@ extension DarkModeColor.Theme.StyleSheet {
                 }
             }
 
+            :root[data-theme="light"] {
+                color-scheme: light;
+            }
+
             :root[data-theme="dark"] {
+                color-scheme: dark;
             \(dark)
             }
             """

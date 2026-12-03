@@ -26,31 +26,9 @@ extension HTML.CSS {
                         RawProperty<W3C_CSS_Backgrounds.Border>("\(borderStyle) \(lightColor)")
                     )
                 } else {
-
-                    let ctx = HTML.Style.Rule.Context.current
-                    let darkMedia = W3C_CSS_MediaQueries.Media.prefersColorScheme(.dark)
-                    let darkAtRule: HTML.AtRule = {
-                        guard let existingAtRule = ctx.atRule else {
-                            return HTML.AtRule.Media(darkMedia)
-                        }
-
-                        let enclosingText = existingAtRule.rawValue
-                        let enclosing = enclosingText.dropFirst("@media ".count)
-                        return HTML.AtRule(rawValue: "\(darkMedia.rawValue) and \(enclosing)")
-                    }()
-
-                    HTML.Styled(
-                        HTML.Styled(
-                            base,
-                            RawProperty<W3C_CSS_Backgrounds.Border>("\(borderStyle) \(lightColor)"),
-                            atRule: ctx.atRule,
-                            selector: ctx.selector,
-                            pseudo: ctx.pseudo
-                        ),
-                        RawProperty<W3C_CSS_Backgrounds.Border>("\(borderStyle) \(darkColor)"),
-                        atRule: darkAtRule,
-                        selector: ctx.selector,
-                        pseudo: ctx.pseudo
+                    base.inlineStyle(
+                        light: RawProperty<W3C_CSS_Backgrounds.Border>("\(borderStyle) \(lightColor)"),
+                        dark: RawProperty<W3C_CSS_Backgrounds.Border>("\(borderStyle) \(darkColor)")
                     )
                 }
             } else {
@@ -143,31 +121,9 @@ extension HTML.View {
             if isSingleColor {
                 self.inlineStyle(RawProperty<P>("\(borderStyle) \(lightColor)"))
             } else {
-
-                let ctx = HTML.Style.Rule.Context.current
-                let darkMedia = W3C_CSS_MediaQueries.Media.prefersColorScheme(.dark)
-                let darkAtRule: HTML.AtRule = {
-                    guard let existingAtRule = ctx.atRule else {
-                        return HTML.AtRule.Media(darkMedia)
-                    }
-
-                    let enclosingText = existingAtRule.rawValue
-                    let enclosing = enclosingText.dropFirst("@media ".count)
-                    return HTML.AtRule(rawValue: "\(darkMedia.rawValue) and \(enclosing)")
-                }()
-
-                HTML.Styled(
-                    HTML.Styled(
-                        self,
-                        RawProperty<P>("\(borderStyle) \(lightColor)"),
-                        atRule: ctx.atRule,
-                        selector: ctx.selector,
-                        pseudo: ctx.pseudo
-                    ),
-                    RawProperty<P>("\(borderStyle) \(darkColor)"),
-                    atRule: darkAtRule,
-                    selector: ctx.selector,
-                    pseudo: ctx.pseudo
+                self.inlineStyle(
+                    light: RawProperty<P>("\(borderStyle) \(lightColor)"),
+                    dark: RawProperty<P>("\(borderStyle) \(darkColor)")
                 )
             }
         } else {
