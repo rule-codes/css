@@ -1,5 +1,5 @@
 public import CSS_HTML_Rendering
-import CSS_Standard
+import W3C_CSS
 import HTML_Rendering
 
 // The grouped helpers by flow-relative side (CSS Logical Properties Level 1): block is the
@@ -7,7 +7,7 @@ import HTML_Rendering
 // page, block start is the top and inline start the left; in right-to-left text, inline start
 // is the right. Each side given is one declaration; a side not given is not declared.
 
-extension HTML.CSS {
+extension WHATWG.HTML.CSS {
 
     /// `margin-block` and `margin-inline`: the same margin at both ends of each axis.
     @discardableResult
@@ -15,8 +15,8 @@ extension HTML.CSS {
     public func margin(
         block: LengthPercentage? = nil,
         inline: LengthPercentage? = nil
-    ) -> HTML.CSS<HTML.Styled<HTML.Styled<Base, MarginBlock>, MarginInline>> {
-        HTML.CSS<_>(base: base
+    ) -> WHATWG.HTML.CSS<WHATWG.HTML.Styled<WHATWG.HTML.Styled<Base, MarginBlock>, MarginInline>> {
+        WHATWG.HTML.CSS<_>(base: base
             .inlineStyle(block.map { MarginBlock.uniform($0) })
             .inlineStyle(inline.map { MarginInline.single(.lengthPercentage($0)) })
         )
@@ -29,8 +29,8 @@ extension HTML.CSS {
         blockEnd: LengthPercentage? = nil,
         inlineStart: LengthPercentage? = nil,
         inlineEnd: LengthPercentage? = nil
-    ) -> HTML.CSS<HTML.Styled<HTML.Styled<HTML.Styled<HTML.Styled<Base, MarginBlockStart>, MarginBlockEnd>, MarginInlineStart>, MarginInlineEnd>> {
-        HTML.CSS<_>(base: base
+    ) -> WHATWG.HTML.CSS<WHATWG.HTML.Styled<WHATWG.HTML.Styled<WHATWG.HTML.Styled<WHATWG.HTML.Styled<Base, MarginBlockStart>, MarginBlockEnd>, MarginInlineStart>, MarginInlineEnd>> {
+        WHATWG.HTML.CSS<_>(base: base
             .inlineStyle(blockStart.map { MarginBlockStart.lengthPercentage($0) })
             .inlineStyle(blockEnd.map { MarginBlockEnd.lengthPercentage($0) })
             .inlineStyle(inlineStart.map { MarginInlineStart.lengthPercentage($0) })
@@ -44,8 +44,8 @@ extension HTML.CSS {
     public func padding(
         block: LengthPercentage? = nil,
         inline: LengthPercentage? = nil
-    ) -> HTML.CSS<HTML.Styled<HTML.Styled<Base, PaddingBlock>, PaddingInline>> {
-        HTML.CSS<_>(base: base
+    ) -> WHATWG.HTML.CSS<WHATWG.HTML.Styled<WHATWG.HTML.Styled<Base, PaddingBlock>, PaddingInline>> {
+        WHATWG.HTML.CSS<_>(base: base
             .inlineStyle(block.map { PaddingBlock.uniform($0) })
             .inlineStyle(inline.map { PaddingInline.uniform($0) })
         )
@@ -58,8 +58,8 @@ extension HTML.CSS {
         blockEnd: LengthPercentage? = nil,
         inlineStart: LengthPercentage? = nil,
         inlineEnd: LengthPercentage? = nil
-    ) -> HTML.CSS<HTML.Styled<HTML.Styled<HTML.Styled<HTML.Styled<Base, PaddingBlockStart>, PaddingBlockEnd>, PaddingInlineStart>, PaddingInlineEnd>> {
-        HTML.CSS<_>(base: base
+    ) -> WHATWG.HTML.CSS<WHATWG.HTML.Styled<WHATWG.HTML.Styled<WHATWG.HTML.Styled<WHATWG.HTML.Styled<Base, PaddingBlockStart>, PaddingBlockEnd>, PaddingInlineStart>, PaddingInlineEnd>> {
+        WHATWG.HTML.CSS<_>(base: base
             .inlineStyle(blockStart.map { PaddingBlockStart.lengthPercentage($0) })
             .inlineStyle(blockEnd.map { PaddingBlockEnd.lengthPercentage($0) })
             .inlineStyle(inlineStart.map { PaddingInlineStart.lengthPercentage($0) })
@@ -68,7 +68,7 @@ extension HTML.CSS {
     }
 }
 
-extension HTML.CSS {
+extension WHATWG.HTML.CSS {
 
     /// The position, and the insets from the flow-relative sides of the containing block.
     @discardableResult
@@ -80,8 +80,8 @@ extension HTML.CSS {
         insetInlineStart: InsetInlineStart? = nil,
         insetInlineEnd: InsetInlineEnd? = nil,
         zIndex: ZIndex? = nil
-    ) -> HTML.CSS<HTML.Styled<HTML.Styled<HTML.Styled<HTML.Styled<HTML.Styled<HTML.Styled<Base, W3C_CSS_Positioning.Position>, InsetBlockStart>, InsetBlockEnd>, InsetInlineStart>, InsetInlineEnd>, ZIndex>> {
-        HTML.CSS<_>(base: base
+    ) -> WHATWG.HTML.CSS<WHATWG.HTML.Styled<WHATWG.HTML.Styled<WHATWG.HTML.Styled<WHATWG.HTML.Styled<WHATWG.HTML.Styled<WHATWG.HTML.Styled<Base, W3C_CSS_Positioning.Position>, InsetBlockStart>, InsetBlockEnd>, InsetInlineStart>, InsetInlineEnd>, ZIndex>> {
+        WHATWG.HTML.CSS<_>(base: base
             .inlineStyle(position)
             .inlineStyle(insetBlockStart)
             .inlineStyle(insetBlockEnd)
@@ -101,8 +101,8 @@ extension HTML.CSS {
         minBlockSize: MinBlockSize? = nil,
         maxInlineSize: MaxInlineSize? = nil,
         maxBlockSize: MaxBlockSize? = nil
-    ) -> HTML.CSS<HTML.Styled<HTML.Styled<HTML.Styled<HTML.Styled<HTML.Styled<HTML.Styled<Base, InlineSize>, BlockSize>, MinInlineSize>, MinBlockSize>, MaxInlineSize>, MaxBlockSize>> {
-        HTML.CSS<_>(base: base
+    ) -> WHATWG.HTML.CSS<WHATWG.HTML.Styled<WHATWG.HTML.Styled<WHATWG.HTML.Styled<WHATWG.HTML.Styled<WHATWG.HTML.Styled<WHATWG.HTML.Styled<Base, InlineSize>, BlockSize>, MinInlineSize>, MinBlockSize>, MaxInlineSize>, MaxBlockSize>> {
+        WHATWG.HTML.CSS<_>(base: base
             .inlineStyle(inlineSize)
             .inlineStyle(blockSize)
             .inlineStyle(minInlineSize)

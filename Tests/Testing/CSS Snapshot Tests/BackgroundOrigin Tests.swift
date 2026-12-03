@@ -7,7 +7,7 @@ extension `Snapshot Tests` {
         @Test
         func `HTML element renders with background-origin border-box properly`() throws {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div.css.backgroundOrigin(.borderBox)
                 }
             } matches: {
@@ -31,7 +31,7 @@ extension `Snapshot Tests` {
         @Test
         func `HTML element renders with background-origin padding-box properly`() throws {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div.css.backgroundOrigin(.paddingBox)
                 }
             } matches: {
@@ -55,7 +55,7 @@ extension `Snapshot Tests` {
         @Test
         func `HTML element renders with background-origin content-box properly`() throws {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div.css.backgroundOrigin(.contentBox)
                 }
             } matches: {
@@ -79,7 +79,7 @@ extension `Snapshot Tests` {
         @Test
         func `HTML background-origin with global value renders properly`() throws {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div.css.backgroundOrigin(.inherit)
                 }
             } matches: {
@@ -103,7 +103,7 @@ extension `Snapshot Tests` {
         @Test
         func `HTML background-origin with media query renders properly`() throws {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div.css.print { $0.backgroundOrigin(.contentBox) }
                 }
             } matches: {
@@ -129,7 +129,7 @@ extension `Snapshot Tests` {
         @Test
         func `HTML background-origin with pseudo-class renders properly`() throws {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div.css.hover { $0.backgroundOrigin(.contentBox) }
                 }
             } matches: {
@@ -153,7 +153,7 @@ extension `Snapshot Tests` {
         @Test
         func `HTML background-origin with prefix renders properly`() throws {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div.css.selector("my-component") { $0.backgroundOrigin(.contentBox) }
                 }
             } matches: {

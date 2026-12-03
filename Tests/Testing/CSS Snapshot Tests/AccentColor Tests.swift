@@ -8,7 +8,7 @@ extension `Snapshot Tests` {
         @Test
         func `HTML element renders with accent-color properly`() throws {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div.css.accentColor(.color(.named(.red)))
                 }
             } matches: {
@@ -32,7 +32,7 @@ extension `Snapshot Tests` {
         @Test
         func `HTML element renders with accent-color using hex color properly`() throws {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div.css.accentColor(.color(.hex("FF0000")))
                 }
             } matches: {
@@ -56,7 +56,7 @@ extension `Snapshot Tests` {
         @Test
         func `HTML accent-color with global value renders properly`() throws {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div.css.accentColor(.inherit)
                 }
             } matches: {
@@ -80,7 +80,7 @@ extension `Snapshot Tests` {
         @Test
         func `HTML accent-color with media query renders properly`() throws {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div.css.print { $0.accentColor(.color(.hex("FF0000"))) }
                 }
             } matches: {
@@ -106,7 +106,7 @@ extension `Snapshot Tests` {
         @Test
         func `HTML accent-color with pseudo-class renders properly`() throws {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div.css.hover { $0.accentColor(.color(.hex("FF0000"))) }
                 }
             } matches: {
@@ -130,7 +130,7 @@ extension `Snapshot Tests` {
         @Test
         func `HTML accent-color with prefix renders properly`() throws {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div.css.selector("my-component") { $0.accentColor(.color(.hex("FF0000"))) }
                 }
             } matches: {

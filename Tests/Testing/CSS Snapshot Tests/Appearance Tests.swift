@@ -7,7 +7,7 @@ extension `Snapshot Tests` {
         @Test
         func `HTML element renders with appearance properly`() throws {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div.css.appearance(Appearance.none)
                 }
             } matches: {
@@ -31,7 +31,7 @@ extension `Snapshot Tests` {
         @Test
         func `HTML element renders with different appearance value properly`() throws {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div.css.appearance(.auto)
                 }
             } matches: {
@@ -55,7 +55,7 @@ extension `Snapshot Tests` {
         @Test
         func `HTML appearance with global value renders properly`() throws {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div.css.appearance(.inherit)
                 }
             } matches: {
@@ -79,7 +79,7 @@ extension `Snapshot Tests` {
         @Test
         func `HTML appearance with media query renders properly`() throws {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div.css.print { $0.appearance(Appearance.none) }
                 }
             } matches: {
@@ -105,7 +105,7 @@ extension `Snapshot Tests` {
         @Test
         func `HTML appearance with pseudo-class renders properly`() throws {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div.css.hover { $0.appearance(Appearance.none) }
                 }
             } matches: {
@@ -129,7 +129,7 @@ extension `Snapshot Tests` {
         @Test
         func `HTML appearance with prefix renders properly`() throws {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div.css.selector("my-component") { $0.appearance(Appearance.none) }
                 }
             } matches: {

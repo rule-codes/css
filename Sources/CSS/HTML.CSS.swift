@@ -1,9 +1,9 @@
 public import CSS_HTML_Rendering
-import CSS_Standard
+import W3C_CSS
 import HTML_Rendering
 public import W3C_CSS_Values
 
-extension HTML.CSS {
+extension WHATWG.HTML.CSS {
 
     @inlinable
     @discardableResult
@@ -13,7 +13,7 @@ extension HTML.CSS {
         decoration: TextDecoration? = nil,
         transform: TextTransform? = nil,
         overflow: TextOverflow? = nil
-    ) -> HTML.CSS<some HTML.View> {
+    ) -> WHATWG.HTML.CSS<some WHATWG.HTML.View> {
         base
             .inlineStyle(align)
             .inlineStyle(decoration)
@@ -22,35 +22,35 @@ extension HTML.CSS {
     }
 }
 
-extension HTML.CSS {
+extension WHATWG.HTML.CSS {
 
     @discardableResult
     public func color(
         _ darkModeColor: DarkModeColor
-    ) -> HTML.CSS<HTML.Styled<Base, W3C_CSS_Color.Color>> {
+    ) -> WHATWG.HTML.CSS<WHATWG.HTML.Styled<Base, W3C_CSS_Color.Color>> {
         inlineStyle(W3C_CSS_Color.Color.color(darkModeColor.value))
     }
 
     @discardableResult
     public func color(
-        light: CSS_Standard::Color.Value,
-        dark: CSS_Standard::Color.Value
-    ) -> HTML.CSS<HTML.Styled<Base, W3C_CSS_Color.Color>> {
+        light: W3C_CSS_Values::Color,
+        dark: W3C_CSS_Values::Color
+    ) -> WHATWG.HTML.CSS<WHATWG.HTML.Styled<Base, W3C_CSS_Color.Color>> {
         color(DarkModeColor(light: light, dark: dark))
     }
 
     @discardableResult
     public func backgroundColor(
         _ darkModeColor: DarkModeColor
-    ) -> HTML.CSS<HTML.Styled<Base, W3C_CSS_Backgrounds.BackgroundColor>> {
+    ) -> WHATWG.HTML.CSS<WHATWG.HTML.Styled<Base, W3C_CSS_Backgrounds.BackgroundColor>> {
         inlineStyle(W3C_CSS_Backgrounds.BackgroundColor.color(darkModeColor.value))
     }
 
     @discardableResult
     public func backgroundColor(
-        light: CSS_Standard::Color.Value,
-        dark: CSS_Standard::Color.Value
-    ) -> HTML.CSS<HTML.Styled<Base, W3C_CSS_Backgrounds.BackgroundColor>> {
+        light: W3C_CSS_Values::Color,
+        dark: W3C_CSS_Values::Color
+    ) -> WHATWG.HTML.CSS<WHATWG.HTML.Styled<Base, W3C_CSS_Backgrounds.BackgroundColor>> {
         backgroundColor(DarkModeColor(light: light, dark: dark))
     }
 
@@ -59,445 +59,445 @@ extension HTML.CSS {
         width: W3C_CSS_Backgrounds.BorderWidth,
         style: W3C_CSS_Values::LineStyle,
         color: DarkModeColor
-    ) -> HTML.CSS<HTML.Styled<Base, W3C_CSS_Backgrounds.Border>> {
+    ) -> WHATWG.HTML.CSS<WHATWG.HTML.Styled<Base, W3C_CSS_Backgrounds.Border>> {
         inlineStyle(W3C_CSS_Backgrounds.Border(width: width, style: style, color: color.value))
     }
 }
 
-extension HTML.CSS {
+extension WHATWG.HTML.CSS {
 
     @discardableResult
     public func accentColor(
         _ darkModeColor: DarkModeColor
-    ) -> HTML.CSS<HTML.Styled<Base, CSS_Standard::AccentColor>> {
-        inlineStyle(CSS_Standard::AccentColor.color(darkModeColor.value))
+    ) -> WHATWG.HTML.CSS<WHATWG.HTML.Styled<Base, W3C_CSS::AccentColor>> {
+        inlineStyle(W3C_CSS::AccentColor.color(darkModeColor.value))
     }
 
     @discardableResult
     public func accentColor(
-        light: CSS_Standard::Color.Value,
-        dark: CSS_Standard::Color.Value
-    ) -> HTML.CSS<HTML.Styled<Base, CSS_Standard::AccentColor>> {
+        light: W3C_CSS_Values::Color,
+        dark: W3C_CSS_Values::Color
+    ) -> WHATWG.HTML.CSS<WHATWG.HTML.Styled<Base, W3C_CSS::AccentColor>> {
         accentColor(DarkModeColor(light: light, dark: dark))
     }
 }
 
-extension HTML.CSS {
+extension WHATWG.HTML.CSS {
 
     @discardableResult
     public func borderBlockColor(
         _ darkModeColor: DarkModeColor
-    ) -> HTML.CSS<HTML.Styled<Base, CSS_Standard::BorderBlockColor>> {
-        inlineStyle(CSS_Standard::BorderBlockColor.color(darkModeColor.value))
+    ) -> WHATWG.HTML.CSS<WHATWG.HTML.Styled<Base, W3C_CSS::BorderBlockColor>> {
+        inlineStyle(W3C_CSS::BorderBlockColor.color(darkModeColor.value))
     }
 
     @discardableResult
     public func borderBlockColor(
-        light: CSS_Standard::Color.Value,
-        dark: CSS_Standard::Color.Value
-    ) -> HTML.CSS<HTML.Styled<Base, CSS_Standard::BorderBlockColor>> {
+        light: W3C_CSS_Values::Color,
+        dark: W3C_CSS_Values::Color
+    ) -> WHATWG.HTML.CSS<WHATWG.HTML.Styled<Base, W3C_CSS::BorderBlockColor>> {
         borderBlockColor(DarkModeColor(light: light, dark: dark))
     }
 }
 
-extension HTML.CSS {
+extension WHATWG.HTML.CSS {
 
     @discardableResult
     public func borderBlockEndColor(
         _ darkModeColor: DarkModeColor
-    ) -> HTML.CSS<HTML.Styled<Base, CSS_Standard::BorderBlockEndColor>> {
-        inlineStyle(CSS_Standard::BorderBlockEndColor.color(darkModeColor.value))
+    ) -> WHATWG.HTML.CSS<WHATWG.HTML.Styled<Base, W3C_CSS::BorderBlockEndColor>> {
+        inlineStyle(W3C_CSS::BorderBlockEndColor.color(darkModeColor.value))
     }
 
     @discardableResult
     public func borderBlockEndColor(
-        light: CSS_Standard::Color.Value,
-        dark: CSS_Standard::Color.Value
-    ) -> HTML.CSS<HTML.Styled<Base, CSS_Standard::BorderBlockEndColor>> {
+        light: W3C_CSS_Values::Color,
+        dark: W3C_CSS_Values::Color
+    ) -> WHATWG.HTML.CSS<WHATWG.HTML.Styled<Base, W3C_CSS::BorderBlockEndColor>> {
         borderBlockEndColor(DarkModeColor(light: light, dark: dark))
     }
 }
 
-extension HTML.CSS {
+extension WHATWG.HTML.CSS {
 
     @discardableResult
     public func borderBlockStartColor(
         _ darkModeColor: DarkModeColor
-    ) -> HTML.CSS<HTML.Styled<Base, CSS_Standard::BorderBlockStartColor>> {
-        inlineStyle(CSS_Standard::BorderBlockStartColor.color(darkModeColor.value))
+    ) -> WHATWG.HTML.CSS<WHATWG.HTML.Styled<Base, W3C_CSS::BorderBlockStartColor>> {
+        inlineStyle(W3C_CSS::BorderBlockStartColor.color(darkModeColor.value))
     }
 
     @discardableResult
     public func borderBlockStartColor(
-        light: CSS_Standard::Color.Value,
-        dark: CSS_Standard::Color.Value
-    ) -> HTML.CSS<HTML.Styled<Base, CSS_Standard::BorderBlockStartColor>> {
+        light: W3C_CSS_Values::Color,
+        dark: W3C_CSS_Values::Color
+    ) -> WHATWG.HTML.CSS<WHATWG.HTML.Styled<Base, W3C_CSS::BorderBlockStartColor>> {
         borderBlockStartColor(DarkModeColor(light: light, dark: dark))
     }
 }
 
-extension HTML.CSS {
+extension WHATWG.HTML.CSS {
 
     @discardableResult
     public func borderBottomColor(
         _ darkModeColor: DarkModeColor
-    ) -> HTML.CSS<HTML.Styled<Base, CSS_Standard::BorderBottomColor>> {
-        inlineStyle(CSS_Standard::BorderBottomColor.color(darkModeColor.value))
+    ) -> WHATWG.HTML.CSS<WHATWG.HTML.Styled<Base, W3C_CSS::BorderBottomColor>> {
+        inlineStyle(W3C_CSS::BorderBottomColor.color(darkModeColor.value))
     }
 
     @discardableResult
     public func borderBottomColor(
-        light: CSS_Standard::Color.Value,
-        dark: CSS_Standard::Color.Value
-    ) -> HTML.CSS<HTML.Styled<Base, CSS_Standard::BorderBottomColor>> {
+        light: W3C_CSS_Values::Color,
+        dark: W3C_CSS_Values::Color
+    ) -> WHATWG.HTML.CSS<WHATWG.HTML.Styled<Base, W3C_CSS::BorderBottomColor>> {
         borderBottomColor(DarkModeColor(light: light, dark: dark))
     }
 }
 
-extension HTML.CSS {
+extension WHATWG.HTML.CSS {
 
     @discardableResult
     public func borderColor(
         _ darkModeColor: DarkModeColor
-    ) -> HTML.CSS<HTML.Styled<Base, CSS_Standard::BorderColor>> {
-        inlineStyle(CSS_Standard::BorderColor.color(darkModeColor.value))
+    ) -> WHATWG.HTML.CSS<WHATWG.HTML.Styled<Base, W3C_CSS::BorderColor>> {
+        inlineStyle(W3C_CSS::BorderColor.color(darkModeColor.value))
     }
 
     @discardableResult
     public func borderColor(
-        light: CSS_Standard::Color.Value,
-        dark: CSS_Standard::Color.Value
-    ) -> HTML.CSS<HTML.Styled<Base, CSS_Standard::BorderColor>> {
+        light: W3C_CSS_Values::Color,
+        dark: W3C_CSS_Values::Color
+    ) -> WHATWG.HTML.CSS<WHATWG.HTML.Styled<Base, W3C_CSS::BorderColor>> {
         borderColor(DarkModeColor(light: light, dark: dark))
     }
 }
 
-extension HTML.CSS {
+extension WHATWG.HTML.CSS {
 
     @discardableResult
     public func borderInlineColor(
         _ darkModeColor: DarkModeColor
-    ) -> HTML.CSS<HTML.Styled<Base, CSS_Standard::BorderInlineColor>> {
-        inlineStyle(CSS_Standard::BorderInlineColor.color(darkModeColor.value))
+    ) -> WHATWG.HTML.CSS<WHATWG.HTML.Styled<Base, W3C_CSS::BorderInlineColor>> {
+        inlineStyle(W3C_CSS::BorderInlineColor.color(darkModeColor.value))
     }
 
     @discardableResult
     public func borderInlineColor(
-        light: CSS_Standard::Color.Value,
-        dark: CSS_Standard::Color.Value
-    ) -> HTML.CSS<HTML.Styled<Base, CSS_Standard::BorderInlineColor>> {
+        light: W3C_CSS_Values::Color,
+        dark: W3C_CSS_Values::Color
+    ) -> WHATWG.HTML.CSS<WHATWG.HTML.Styled<Base, W3C_CSS::BorderInlineColor>> {
         borderInlineColor(DarkModeColor(light: light, dark: dark))
     }
 }
 
-extension HTML.CSS {
+extension WHATWG.HTML.CSS {
 
     @discardableResult
     public func borderInlineEndColor(
         _ darkModeColor: DarkModeColor
-    ) -> HTML.CSS<HTML.Styled<Base, CSS_Standard::BorderInlineEndColor>> {
-        inlineStyle(CSS_Standard::BorderInlineEndColor.color(darkModeColor.value))
+    ) -> WHATWG.HTML.CSS<WHATWG.HTML.Styled<Base, W3C_CSS::BorderInlineEndColor>> {
+        inlineStyle(W3C_CSS::BorderInlineEndColor.color(darkModeColor.value))
     }
 
     @discardableResult
     public func borderInlineEndColor(
-        light: CSS_Standard::Color.Value,
-        dark: CSS_Standard::Color.Value
-    ) -> HTML.CSS<HTML.Styled<Base, CSS_Standard::BorderInlineEndColor>> {
+        light: W3C_CSS_Values::Color,
+        dark: W3C_CSS_Values::Color
+    ) -> WHATWG.HTML.CSS<WHATWG.HTML.Styled<Base, W3C_CSS::BorderInlineEndColor>> {
         borderInlineEndColor(DarkModeColor(light: light, dark: dark))
     }
 }
 
-extension HTML.CSS {
+extension WHATWG.HTML.CSS {
 
     @discardableResult
     public func borderInlineStartColor(
         _ darkModeColor: DarkModeColor
-    ) -> HTML.CSS<HTML.Styled<Base, CSS_Standard::BorderInlineStartColor>> {
-        inlineStyle(CSS_Standard::BorderInlineStartColor.color(darkModeColor.value))
+    ) -> WHATWG.HTML.CSS<WHATWG.HTML.Styled<Base, W3C_CSS::BorderInlineStartColor>> {
+        inlineStyle(W3C_CSS::BorderInlineStartColor.color(darkModeColor.value))
     }
 
     @discardableResult
     public func borderInlineStartColor(
-        light: CSS_Standard::Color.Value,
-        dark: CSS_Standard::Color.Value
-    ) -> HTML.CSS<HTML.Styled<Base, CSS_Standard::BorderInlineStartColor>> {
+        light: W3C_CSS_Values::Color,
+        dark: W3C_CSS_Values::Color
+    ) -> WHATWG.HTML.CSS<WHATWG.HTML.Styled<Base, W3C_CSS::BorderInlineStartColor>> {
         borderInlineStartColor(DarkModeColor(light: light, dark: dark))
     }
 }
 
-extension HTML.CSS {
+extension WHATWG.HTML.CSS {
 
     @discardableResult
     public func borderLeftColor(
         _ darkModeColor: DarkModeColor
-    ) -> HTML.CSS<HTML.Styled<Base, CSS_Standard::BorderLeftColor>> {
-        inlineStyle(CSS_Standard::BorderLeftColor.color(darkModeColor.value))
+    ) -> WHATWG.HTML.CSS<WHATWG.HTML.Styled<Base, W3C_CSS::BorderLeftColor>> {
+        inlineStyle(W3C_CSS::BorderLeftColor.color(darkModeColor.value))
     }
 
     @discardableResult
     public func borderLeftColor(
-        light: CSS_Standard::Color.Value,
-        dark: CSS_Standard::Color.Value
-    ) -> HTML.CSS<HTML.Styled<Base, CSS_Standard::BorderLeftColor>> {
+        light: W3C_CSS_Values::Color,
+        dark: W3C_CSS_Values::Color
+    ) -> WHATWG.HTML.CSS<WHATWG.HTML.Styled<Base, W3C_CSS::BorderLeftColor>> {
         borderLeftColor(DarkModeColor(light: light, dark: dark))
     }
 }
 
-extension HTML.CSS {
+extension WHATWG.HTML.CSS {
 
     @discardableResult
     public func borderRightColor(
         _ darkModeColor: DarkModeColor
-    ) -> HTML.CSS<HTML.Styled<Base, CSS_Standard::BorderRightColor>> {
-        inlineStyle(CSS_Standard::BorderRightColor.color(darkModeColor.value))
+    ) -> WHATWG.HTML.CSS<WHATWG.HTML.Styled<Base, W3C_CSS::BorderRightColor>> {
+        inlineStyle(W3C_CSS::BorderRightColor.color(darkModeColor.value))
     }
 
     @discardableResult
     public func borderRightColor(
-        light: CSS_Standard::Color.Value,
-        dark: CSS_Standard::Color.Value
-    ) -> HTML.CSS<HTML.Styled<Base, CSS_Standard::BorderRightColor>> {
+        light: W3C_CSS_Values::Color,
+        dark: W3C_CSS_Values::Color
+    ) -> WHATWG.HTML.CSS<WHATWG.HTML.Styled<Base, W3C_CSS::BorderRightColor>> {
         borderRightColor(DarkModeColor(light: light, dark: dark))
     }
 }
 
-extension HTML.CSS {
+extension WHATWG.HTML.CSS {
 
     @discardableResult
     public func borderTopColor(
         _ darkModeColor: DarkModeColor
-    ) -> HTML.CSS<HTML.Styled<Base, CSS_Standard::BorderTopColor>> {
-        inlineStyle(CSS_Standard::BorderTopColor.color(darkModeColor.value))
+    ) -> WHATWG.HTML.CSS<WHATWG.HTML.Styled<Base, W3C_CSS::BorderTopColor>> {
+        inlineStyle(W3C_CSS::BorderTopColor.color(darkModeColor.value))
     }
 
     @discardableResult
     public func borderTopColor(
-        light: CSS_Standard::Color.Value,
-        dark: CSS_Standard::Color.Value
-    ) -> HTML.CSS<HTML.Styled<Base, CSS_Standard::BorderTopColor>> {
+        light: W3C_CSS_Values::Color,
+        dark: W3C_CSS_Values::Color
+    ) -> WHATWG.HTML.CSS<WHATWG.HTML.Styled<Base, W3C_CSS::BorderTopColor>> {
         borderTopColor(DarkModeColor(light: light, dark: dark))
     }
 }
 
-extension HTML.CSS {
+extension WHATWG.HTML.CSS {
 
     @discardableResult
     public func caretColor(
         _ darkModeColor: DarkModeColor
-    ) -> HTML.CSS<HTML.Styled<Base, CSS_Standard::CaretColor>> {
-        inlineStyle(CSS_Standard::CaretColor.color(darkModeColor.value))
+    ) -> WHATWG.HTML.CSS<WHATWG.HTML.Styled<Base, W3C_CSS::CaretColor>> {
+        inlineStyle(W3C_CSS::CaretColor.color(darkModeColor.value))
     }
 
     @discardableResult
     public func caretColor(
-        light: CSS_Standard::Color.Value,
-        dark: CSS_Standard::Color.Value
-    ) -> HTML.CSS<HTML.Styled<Base, CSS_Standard::CaretColor>> {
+        light: W3C_CSS_Values::Color,
+        dark: W3C_CSS_Values::Color
+    ) -> WHATWG.HTML.CSS<WHATWG.HTML.Styled<Base, W3C_CSS::CaretColor>> {
         caretColor(DarkModeColor(light: light, dark: dark))
     }
 }
 
-extension HTML.CSS {
+extension WHATWG.HTML.CSS {
 
     @discardableResult
     public func columnRuleColor(
         _ darkModeColor: DarkModeColor
-    ) -> HTML.CSS<HTML.Styled<Base, CSS_Standard::ColumnRuleColor>> {
-        inlineStyle(CSS_Standard::ColumnRuleColor.color(darkModeColor.value))
+    ) -> WHATWG.HTML.CSS<WHATWG.HTML.Styled<Base, W3C_CSS::ColumnRuleColor>> {
+        inlineStyle(W3C_CSS::ColumnRuleColor.color(darkModeColor.value))
     }
 
     @discardableResult
     public func columnRuleColor(
-        light: CSS_Standard::Color.Value,
-        dark: CSS_Standard::Color.Value
-    ) -> HTML.CSS<HTML.Styled<Base, CSS_Standard::ColumnRuleColor>> {
+        light: W3C_CSS_Values::Color,
+        dark: W3C_CSS_Values::Color
+    ) -> WHATWG.HTML.CSS<WHATWG.HTML.Styled<Base, W3C_CSS::ColumnRuleColor>> {
         columnRuleColor(DarkModeColor(light: light, dark: dark))
     }
 }
 
-extension HTML.CSS {
+extension WHATWG.HTML.CSS {
 
     @discardableResult
     public func fill(
         _ darkModeColor: DarkModeColor
-    ) -> HTML.CSS<HTML.Styled<Base, CSS_Standard::Fill>> {
-        inlineStyle(CSS_Standard::Fill.color(darkModeColor.value))
+    ) -> WHATWG.HTML.CSS<WHATWG.HTML.Styled<Base, W3C_CSS::Fill>> {
+        inlineStyle(W3C_CSS::Fill.color(darkModeColor.value))
     }
 
     @discardableResult
     public func fill(
-        light: CSS_Standard::Color.Value,
-        dark: CSS_Standard::Color.Value
-    ) -> HTML.CSS<HTML.Styled<Base, CSS_Standard::Fill>> {
+        light: W3C_CSS_Values::Color,
+        dark: W3C_CSS_Values::Color
+    ) -> WHATWG.HTML.CSS<WHATWG.HTML.Styled<Base, W3C_CSS::Fill>> {
         fill(DarkModeColor(light: light, dark: dark))
     }
 }
 
-extension HTML.CSS {
+extension WHATWG.HTML.CSS {
 
     @discardableResult
     public func floodColor(
         _ darkModeColor: DarkModeColor
-    ) -> HTML.CSS<HTML.Styled<Base, CSS_Standard::FloodColor>> {
-        inlineStyle(CSS_Standard::FloodColor.color(darkModeColor.value))
+    ) -> WHATWG.HTML.CSS<WHATWG.HTML.Styled<Base, W3C_CSS::FloodColor>> {
+        inlineStyle(W3C_CSS::FloodColor.color(darkModeColor.value))
     }
 
     @discardableResult
     public func floodColor(
-        light: CSS_Standard::Color.Value,
-        dark: CSS_Standard::Color.Value
-    ) -> HTML.CSS<HTML.Styled<Base, CSS_Standard::FloodColor>> {
+        light: W3C_CSS_Values::Color,
+        dark: W3C_CSS_Values::Color
+    ) -> WHATWG.HTML.CSS<WHATWG.HTML.Styled<Base, W3C_CSS::FloodColor>> {
         floodColor(DarkModeColor(light: light, dark: dark))
     }
 }
 
-extension HTML.CSS {
+extension WHATWG.HTML.CSS {
 
     @discardableResult
     public func lightingColor(
         _ darkModeColor: DarkModeColor
-    ) -> HTML.CSS<HTML.Styled<Base, CSS_Standard::LightingColor>> {
-        inlineStyle(CSS_Standard::LightingColor.color(darkModeColor.value))
+    ) -> WHATWG.HTML.CSS<WHATWG.HTML.Styled<Base, W3C_CSS::LightingColor>> {
+        inlineStyle(W3C_CSS::LightingColor.color(darkModeColor.value))
     }
 
     @discardableResult
     public func lightingColor(
-        light: CSS_Standard::Color.Value,
-        dark: CSS_Standard::Color.Value
-    ) -> HTML.CSS<HTML.Styled<Base, CSS_Standard::LightingColor>> {
+        light: W3C_CSS_Values::Color,
+        dark: W3C_CSS_Values::Color
+    ) -> WHATWG.HTML.CSS<WHATWG.HTML.Styled<Base, W3C_CSS::LightingColor>> {
         lightingColor(DarkModeColor(light: light, dark: dark))
     }
 }
 
-extension HTML.CSS {
+extension WHATWG.HTML.CSS {
 
     @discardableResult
     public func outlineColor(
         _ darkModeColor: DarkModeColor
-    ) -> HTML.CSS<HTML.Styled<Base, CSS_Standard::OutlineColor>> {
-        inlineStyle(CSS_Standard::OutlineColor.color(darkModeColor.value))
+    ) -> WHATWG.HTML.CSS<WHATWG.HTML.Styled<Base, W3C_CSS::OutlineColor>> {
+        inlineStyle(W3C_CSS::OutlineColor.color(darkModeColor.value))
     }
 
     @discardableResult
     public func outlineColor(
-        light: CSS_Standard::Color.Value,
-        dark: CSS_Standard::Color.Value
-    ) -> HTML.CSS<HTML.Styled<Base, CSS_Standard::OutlineColor>> {
+        light: W3C_CSS_Values::Color,
+        dark: W3C_CSS_Values::Color
+    ) -> WHATWG.HTML.CSS<WHATWG.HTML.Styled<Base, W3C_CSS::OutlineColor>> {
         outlineColor(DarkModeColor(light: light, dark: dark))
     }
 }
 
-extension HTML.CSS {
+extension WHATWG.HTML.CSS {
 
     @discardableResult
     public func stopColor(
         _ darkModeColor: DarkModeColor
-    ) -> HTML.CSS<HTML.Styled<Base, CSS_Standard::StopColor>> {
-        inlineStyle(CSS_Standard::StopColor.color(darkModeColor.value))
+    ) -> WHATWG.HTML.CSS<WHATWG.HTML.Styled<Base, W3C_CSS::StopColor>> {
+        inlineStyle(W3C_CSS::StopColor.color(darkModeColor.value))
     }
 
     @discardableResult
     public func stopColor(
-        light: CSS_Standard::Color.Value,
-        dark: CSS_Standard::Color.Value
-    ) -> HTML.CSS<HTML.Styled<Base, CSS_Standard::StopColor>> {
+        light: W3C_CSS_Values::Color,
+        dark: W3C_CSS_Values::Color
+    ) -> WHATWG.HTML.CSS<WHATWG.HTML.Styled<Base, W3C_CSS::StopColor>> {
         stopColor(DarkModeColor(light: light, dark: dark))
     }
 }
 
-extension HTML.CSS {
+extension WHATWG.HTML.CSS {
 
     @discardableResult
     public func stroke(
         _ darkModeColor: DarkModeColor
-    ) -> HTML.CSS<HTML.Styled<Base, CSS_Standard::Stroke>> {
-        inlineStyle(CSS_Standard::Stroke.color(darkModeColor.value))
+    ) -> WHATWG.HTML.CSS<WHATWG.HTML.Styled<Base, W3C_CSS::Stroke>> {
+        inlineStyle(W3C_CSS::Stroke.color(darkModeColor.value))
     }
 
     @discardableResult
     public func stroke(
-        light: CSS_Standard::Color.Value,
-        dark: CSS_Standard::Color.Value
-    ) -> HTML.CSS<HTML.Styled<Base, CSS_Standard::Stroke>> {
+        light: W3C_CSS_Values::Color,
+        dark: W3C_CSS_Values::Color
+    ) -> WHATWG.HTML.CSS<WHATWG.HTML.Styled<Base, W3C_CSS::Stroke>> {
         stroke(DarkModeColor(light: light, dark: dark))
     }
 }
 
-extension HTML.CSS {
+extension WHATWG.HTML.CSS {
 
     @discardableResult
     public func textDecorationColor(
         _ darkModeColor: DarkModeColor
-    ) -> HTML.CSS<HTML.Styled<Base, CSS_Standard::TextDecorationColor>> {
-        inlineStyle(CSS_Standard::TextDecorationColor.color(darkModeColor.value))
+    ) -> WHATWG.HTML.CSS<WHATWG.HTML.Styled<Base, W3C_CSS::TextDecorationColor>> {
+        inlineStyle(W3C_CSS::TextDecorationColor.color(darkModeColor.value))
     }
 
     @discardableResult
     public func textDecorationColor(
-        light: CSS_Standard::Color.Value,
-        dark: CSS_Standard::Color.Value
-    ) -> HTML.CSS<HTML.Styled<Base, CSS_Standard::TextDecorationColor>> {
+        light: W3C_CSS_Values::Color,
+        dark: W3C_CSS_Values::Color
+    ) -> WHATWG.HTML.CSS<WHATWG.HTML.Styled<Base, W3C_CSS::TextDecorationColor>> {
         textDecorationColor(DarkModeColor(light: light, dark: dark))
     }
 }
 
-extension HTML.CSS {
+extension WHATWG.HTML.CSS {
 
     @discardableResult
     public func textEmphasisColor(
         _ darkModeColor: DarkModeColor
-    ) -> HTML.CSS<HTML.Styled<Base, CSS_Standard::TextEmphasisColor>> {
-        inlineStyle(CSS_Standard::TextEmphasisColor.color(darkModeColor.value))
+    ) -> WHATWG.HTML.CSS<WHATWG.HTML.Styled<Base, W3C_CSS::TextEmphasisColor>> {
+        inlineStyle(W3C_CSS::TextEmphasisColor.color(darkModeColor.value))
     }
 
     @discardableResult
     public func textEmphasisColor(
-        light: CSS_Standard::Color.Value,
-        dark: CSS_Standard::Color.Value
-    ) -> HTML.CSS<HTML.Styled<Base, CSS_Standard::TextEmphasisColor>> {
+        light: W3C_CSS_Values::Color,
+        dark: W3C_CSS_Values::Color
+    ) -> WHATWG.HTML.CSS<WHATWG.HTML.Styled<Base, W3C_CSS::TextEmphasisColor>> {
         textEmphasisColor(DarkModeColor(light: light, dark: dark))
     }
 }
 
-extension HTML.CSS {
+extension WHATWG.HTML.CSS {
 
     @inlinable
     @discardableResult
     public func frame(
-        width: CSS_Standard::Width? = nil,
-        height: CSS_Standard::Height? = nil,
+        width: W3C_CSS::Width? = nil,
+        height: W3C_CSS::Height? = nil,
         minWidth: MinWidth? = nil,
         minHeight: MinHeight? = nil,
         maxWidth: MaxWidth? = nil,
         maxHeight: MaxHeight? = nil
-    ) -> HTML.CSS<some HTML.View> {
-        var result = HTML.AnyView(base)
+    ) -> WHATWG.HTML.CSS<some WHATWG.HTML.View> {
+        var result = WHATWG.HTML.AnyView(base)
 
         if let width {
-            result = HTML.AnyView(result.inlineStyle(width))
+            result = WHATWG.HTML.AnyView(result.inlineStyle(width))
         }
         if let height {
-            result = HTML.AnyView(result.inlineStyle(height))
+            result = WHATWG.HTML.AnyView(result.inlineStyle(height))
         }
         if let minWidth {
-            result = HTML.AnyView(result.inlineStyle(minWidth))
+            result = WHATWG.HTML.AnyView(result.inlineStyle(minWidth))
         }
         if let minHeight {
-            result = HTML.AnyView(result.inlineStyle(minHeight))
+            result = WHATWG.HTML.AnyView(result.inlineStyle(minHeight))
         }
         if let maxWidth {
-            result = HTML.AnyView(result.inlineStyle(maxWidth))
+            result = WHATWG.HTML.AnyView(result.inlineStyle(maxWidth))
         }
         if let maxHeight {
-            result = HTML.AnyView(result.inlineStyle(maxHeight))
+            result = WHATWG.HTML.AnyView(result.inlineStyle(maxHeight))
         }
 
-        return HTML.CSS<HTML.AnyView>(base: result)
+        return WHATWG.HTML.CSS<WHATWG.HTML.AnyView>(base: result)
     }
 }
 
-extension HTML.CSS {
+extension WHATWG.HTML.CSS {
 
     @inlinable
     @discardableResult
@@ -509,36 +509,36 @@ extension HTML.CSS {
         columnGap: ColumnGap? = nil,
         justifyItems: JustifyItems? = nil,
         alignItems: AlignItems? = nil
-    ) -> HTML.CSS<some HTML.View> {
-        var result = HTML.AnyView(base.inlineStyle(Display.grid))
+    ) -> WHATWG.HTML.CSS<some WHATWG.HTML.View> {
+        var result = WHATWG.HTML.AnyView(base.inlineStyle(Display.grid))
 
         if let columns {
-            result = HTML.AnyView(result.inlineStyle(columns))
+            result = WHATWG.HTML.AnyView(result.inlineStyle(columns))
         }
         if let rows {
-            result = HTML.AnyView(result.inlineStyle(rows))
+            result = WHATWG.HTML.AnyView(result.inlineStyle(rows))
         }
         if let gap {
-            result = HTML.AnyView(result.inlineStyle(gap))
+            result = WHATWG.HTML.AnyView(result.inlineStyle(gap))
         }
         if let rowGap {
-            result = HTML.AnyView(result.inlineStyle(rowGap))
+            result = WHATWG.HTML.AnyView(result.inlineStyle(rowGap))
         }
         if let columnGap {
-            result = HTML.AnyView(result.inlineStyle(columnGap))
+            result = WHATWG.HTML.AnyView(result.inlineStyle(columnGap))
         }
         if let justifyItems {
-            result = HTML.AnyView(result.inlineStyle(justifyItems))
+            result = WHATWG.HTML.AnyView(result.inlineStyle(justifyItems))
         }
         if let alignItems {
-            result = HTML.AnyView(result.inlineStyle(alignItems))
+            result = WHATWG.HTML.AnyView(result.inlineStyle(alignItems))
         }
 
-        return HTML.CSS<HTML.AnyView>(base: result)
+        return WHATWG.HTML.CSS<WHATWG.HTML.AnyView>(base: result)
     }
 }
 
-extension HTML.CSS {
+extension WHATWG.HTML.CSS {
 
     @inlinable
     @discardableResult
@@ -551,39 +551,39 @@ extension HTML.CSS {
         rowEnd: GridRowEnd? = nil,
         justifySelf: JustifySelf? = nil,
         alignSelf: AlignSelf? = nil
-    ) -> HTML.CSS<some HTML.View> {
-        var result = HTML.AnyView(base)
+    ) -> WHATWG.HTML.CSS<some WHATWG.HTML.View> {
+        var result = WHATWG.HTML.AnyView(base)
 
         if let column {
-            result = HTML.AnyView(result.inlineStyle(column))
+            result = WHATWG.HTML.AnyView(result.inlineStyle(column))
         }
         if let row {
-            result = HTML.AnyView(result.inlineStyle(row))
+            result = WHATWG.HTML.AnyView(result.inlineStyle(row))
         }
         if let columnStart {
-            result = HTML.AnyView(result.inlineStyle(columnStart))
+            result = WHATWG.HTML.AnyView(result.inlineStyle(columnStart))
         }
         if let columnEnd {
-            result = HTML.AnyView(result.inlineStyle(columnEnd))
+            result = WHATWG.HTML.AnyView(result.inlineStyle(columnEnd))
         }
         if let rowStart {
-            result = HTML.AnyView(result.inlineStyle(rowStart))
+            result = WHATWG.HTML.AnyView(result.inlineStyle(rowStart))
         }
         if let rowEnd {
-            result = HTML.AnyView(result.inlineStyle(rowEnd))
+            result = WHATWG.HTML.AnyView(result.inlineStyle(rowEnd))
         }
         if let justifySelf {
-            result = HTML.AnyView(result.inlineStyle(justifySelf))
+            result = WHATWG.HTML.AnyView(result.inlineStyle(justifySelf))
         }
         if let alignSelf {
-            result = HTML.AnyView(result.inlineStyle(alignSelf))
+            result = WHATWG.HTML.AnyView(result.inlineStyle(alignSelf))
         }
 
-        return HTML.CSS<HTML.AnyView>(base: result)
+        return WHATWG.HTML.CSS<WHATWG.HTML.AnyView>(base: result)
     }
 }
 
-extension HTML.CSS {
+extension WHATWG.HTML.CSS {
 
     @inlinable
     @discardableResult
@@ -594,31 +594,31 @@ extension HTML.CSS {
         bottom: Bottom? = nil,
         left: Left? = nil,
         zIndex: ZIndex? = nil
-    ) -> HTML.CSS<some HTML.View> {
-        var result = HTML.AnyView(base.inlineStyle(position))
+    ) -> WHATWG.HTML.CSS<some WHATWG.HTML.View> {
+        var result = WHATWG.HTML.AnyView(base.inlineStyle(position))
 
         if let top {
-            result = HTML.AnyView(result.inlineStyle(top))
+            result = WHATWG.HTML.AnyView(result.inlineStyle(top))
         }
         if let right {
-            result = HTML.AnyView(result.inlineStyle(right))
+            result = WHATWG.HTML.AnyView(result.inlineStyle(right))
         }
         if let bottom {
-            result = HTML.AnyView(result.inlineStyle(bottom))
+            result = WHATWG.HTML.AnyView(result.inlineStyle(bottom))
         }
         if let left {
-            result = HTML.AnyView(result.inlineStyle(left))
+            result = WHATWG.HTML.AnyView(result.inlineStyle(left))
         }
         if let zIndex {
-            result = HTML.AnyView(result.inlineStyle(zIndex))
+            result = WHATWG.HTML.AnyView(result.inlineStyle(zIndex))
         }
 
-        return HTML.CSS<HTML.AnyView>(base: result)
+        return WHATWG.HTML.CSS<WHATWG.HTML.AnyView>(base: result)
     }
 
     @inlinable
     @discardableResult
-    public func absoluteFill() -> HTML.CSS<some HTML.View> {
+    public func absoluteFill() -> WHATWG.HTML.CSS<some WHATWG.HTML.View> {
         self.positioned(
             .absolute,
             top: .px(0),
@@ -629,28 +629,28 @@ extension HTML.CSS {
     }
 }
 
-extension HTML.CSS {
+extension WHATWG.HTML.CSS {
 
     @inlinable
     @discardableResult
     public func spacing(
         padding: Padding? = nil,
         margin: Margin? = nil
-    ) -> HTML.CSS<some HTML.View> {
-        var result = HTML.AnyView(base)
+    ) -> WHATWG.HTML.CSS<some WHATWG.HTML.View> {
+        var result = WHATWG.HTML.AnyView(base)
 
         if let padding {
-            result = HTML.AnyView(result.inlineStyle(padding))
+            result = WHATWG.HTML.AnyView(result.inlineStyle(padding))
         }
         if let margin {
-            result = HTML.AnyView(result.inlineStyle(margin))
+            result = WHATWG.HTML.AnyView(result.inlineStyle(margin))
         }
 
-        return HTML.CSS<HTML.AnyView>(base: result)
+        return WHATWG.HTML.CSS<WHATWG.HTML.AnyView>(base: result)
     }
 }
 
-extension HTML.CSS {
+extension WHATWG.HTML.CSS {
 
     @discardableResult
     @inlinable
@@ -662,13 +662,13 @@ extension HTML.CSS {
         rowGap: RowGap? = nil,
         columnGap: ColumnGap? = nil
     )
-        -> HTML.CSS<
-            HTML.Styled<
-                HTML.Styled<
-                    HTML.Styled<
-                        HTML.Styled<
-                            HTML.Styled<
-                                HTML.Styled<HTML.Styled<Base, Display>, FlexDirection>, FlexWrap
+        -> WHATWG.HTML.CSS<
+            WHATWG.HTML.Styled<
+                WHATWG.HTML.Styled<
+                    WHATWG.HTML.Styled<
+                        WHATWG.HTML.Styled<
+                            WHATWG.HTML.Styled<
+                                WHATWG.HTML.Styled<WHATWG.HTML.Styled<Base, Display>, FlexDirection>, FlexWrap
                             >, JustifyContent
                         >, AlignItems
                     >, RowGap
@@ -692,7 +692,7 @@ extension HTML.CSS {
         grow: FlexGrow? = nil,
         shrink: FlexShrink? = nil,
         basis: FlexBasis? = nil
-    ) -> HTML.CSS<HTML.Styled<HTML.Styled<HTML.Styled<Base, FlexGrow>, FlexShrink>, FlexBasis>> {
+    ) -> WHATWG.HTML.CSS<WHATWG.HTML.Styled<WHATWG.HTML.Styled<WHATWG.HTML.Styled<Base, FlexGrow>, FlexShrink>, FlexBasis>> {
         self
             .inlineStyle(grow)
             .inlineStyle(shrink)
@@ -700,7 +700,7 @@ extension HTML.CSS {
     }
 }
 
-extension HTML.CSS {
+extension WHATWG.HTML.CSS {
 
     /// A position with its insets, each declared only where it is given.
     @discardableResult
@@ -712,11 +712,11 @@ extension HTML.CSS {
         bottom: Bottom? = nil,
         left: Left? = nil
     )
-        -> HTML.CSS<
-            HTML.Styled<
-                HTML.Styled<
-                    HTML.Styled<
-                        HTML.Styled<HTML.Styled<Base, W3C_CSS_Positioning.Position>, Top>, Left
+        -> WHATWG.HTML.CSS<
+            WHATWG.HTML.Styled<
+                WHATWG.HTML.Styled<
+                    WHATWG.HTML.Styled<
+                        WHATWG.HTML.Styled<WHATWG.HTML.Styled<Base, W3C_CSS_Positioning.Position>, Top>, Left
                     >, Right
                 >, Bottom
             >

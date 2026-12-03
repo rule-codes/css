@@ -1,8 +1,8 @@
 public import CSS_HTML_Rendering
-public import CSS_Standard
+public import W3C_CSS
 import HTML_Rendering
 
-extension HTML.CSS {
+extension WHATWG.HTML.CSS {
     /// The border on the sides it names, all four where it names none. A dark-mode colour is
     /// written as one `light-dark()` value, so each side is one declaration.
     @inlinable
@@ -10,7 +10,7 @@ extension HTML.CSS {
     @CSS_HTML_Rendering::CSS.Builder
     public func border(
         _ border: Border?
-    ) -> HTML.CSS<some HTML.View> {
+    ) -> WHATWG.HTML.CSS<some WHATWG.HTML.View> {
         if let border {
             let value = [border.width?.description, border.style?.description, border.color?.value.description]
                 .compactMap { $0 }
@@ -36,21 +36,21 @@ extension HTML.CSS {
     public func border(
         _ sides: [Border.Side] = Border.Side.allCases,
         width: BorderWidth? = nil,
-        style: CSS_Standard::LineStyle? = .solid,
+        style: W3C_CSS::LineStyle? = .solid,
         color: DarkModeColor? = nil
-    ) -> HTML.CSS<some HTML.View> {
+    ) -> WHATWG.HTML.CSS<some WHATWG.HTML.View> {
         self.border(Border(sides: .init(sides), width: width, style: style, color: color))
     }
 }
 
-extension HTML.CSS {
+extension WHATWG.HTML.CSS {
     @inlinable
     @discardableResult
     public func borderTop(
         width: BorderWidth? = nil,
-        style: CSS_Standard::LineStyle? = .solid,
+        style: W3C_CSS::LineStyle? = .solid,
         color: DarkModeColor? = nil
-    ) -> HTML.CSS<some HTML.View> {
+    ) -> WHATWG.HTML.CSS<some WHATWG.HTML.View> {
         self.border([.top], width: width, style: style, color: color)
     }
 
@@ -58,9 +58,9 @@ extension HTML.CSS {
     @discardableResult
     public func borderBottom(
         width: BorderWidth? = nil,
-        style: CSS_Standard::LineStyle? = .solid,
+        style: W3C_CSS::LineStyle? = .solid,
         color: DarkModeColor? = nil
-    ) -> HTML.CSS<some HTML.View> {
+    ) -> WHATWG.HTML.CSS<some WHATWG.HTML.View> {
         self.border([.bottom], width: width, style: style, color: color)
     }
 
@@ -68,9 +68,9 @@ extension HTML.CSS {
     @discardableResult
     public func borderLeft(
         width: BorderWidth? = nil,
-        style: CSS_Standard::LineStyle? = .solid,
+        style: W3C_CSS::LineStyle? = .solid,
         color: DarkModeColor? = nil
-    ) -> HTML.CSS<some HTML.View> {
+    ) -> WHATWG.HTML.CSS<some WHATWG.HTML.View> {
         self.border([.left], width: width, style: style, color: color)
     }
 
@@ -78,9 +78,9 @@ extension HTML.CSS {
     @discardableResult
     public func borderRight(
         width: BorderWidth? = nil,
-        style: CSS_Standard::LineStyle? = .solid,
+        style: W3C_CSS::LineStyle? = .solid,
         color: DarkModeColor? = nil
-    ) -> HTML.CSS<some HTML.View> {
+    ) -> WHATWG.HTML.CSS<some WHATWG.HTML.View> {
         self.border([.right], width: width, style: style, color: color)
     }
 }

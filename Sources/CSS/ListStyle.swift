@@ -1,24 +1,24 @@
 public import CSS_HTML_Rendering
-public import CSS_Standard
+public import W3C_CSS
 import HTML_Rendering
 
 /// A list's markers. `reset` removes them and the indent a browser gives lists, which its default
 /// style sheet sets as `padding-inline-start` (HTML, section 15.3.8), whichever way the text runs.
 public enum ListStyle: Sendable {
     case reset
-    case cssPropertyTypesListStyle(CSS_Standard::ListStyle)
+    case cssPropertyTypesListStyle(W3C_CSS::ListStyle)
 }
 
-extension HTML.CSS {
+extension WHATWG.HTML.CSS {
     @discardableResult
     @inlinable
     public func listStyle(
         _ listStyle: ListStyle
-    ) -> HTML.CSS<HTML.Styled<HTML.Styled<Base, CSS_Standard::ListStyle>, PaddingInlineStart>> {
+    ) -> WHATWG.HTML.CSS<WHATWG.HTML.Styled<WHATWG.HTML.Styled<Base, W3C_CSS::ListStyle>, PaddingInlineStart>> {
         switch listStyle {
         case .reset:
             self
-                .listStyle(CSS_Standard::ListStyle.none)
+                .listStyle(W3C_CSS::ListStyle.none)
                 .paddingInlineStart(.zero)
 
         case .cssPropertyTypesListStyle(let cssListStyle):

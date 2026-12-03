@@ -7,7 +7,7 @@ extension `Snapshot Tests` {
         @Test
         func `HTML element renders with anchor-name string value properly`() throws {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div.css.anchorName(.single(.init("--section-header")))
                 }
             } matches: {
@@ -31,7 +31,7 @@ extension `Snapshot Tests` {
         @Test
         func `HTML element renders with anchor-name none value`() throws {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div.css.anchorName(AnchorName.none)
                 }
             } matches: {
@@ -55,7 +55,7 @@ extension `Snapshot Tests` {
         @Test
         func `HTML anchor-name with global value renders properly`() throws {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div.css.anchorName(.inherit)
                 }
             } matches: {
@@ -79,7 +79,7 @@ extension `Snapshot Tests` {
         @Test
         func `HTML anchor-name with media query renders properly`() throws {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div.css.print { $0.anchorName(.single(.init("--section-intro"))) }
                 }
             } matches: {
@@ -105,7 +105,7 @@ extension `Snapshot Tests` {
         @Test
         func `HTML anchor-name with pseudo-class renders properly`() throws {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div.css.hover { $0.anchorName(.single(.init("--heading"))) }
                 }
             } matches: {
@@ -129,7 +129,7 @@ extension `Snapshot Tests` {
         @Test
         func `HTML anchor-name with prefix renders properly`() throws {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div.css.selector("my-component") { $0.anchorName(.single(.init("--footer"))) }
                 }
             } matches: {

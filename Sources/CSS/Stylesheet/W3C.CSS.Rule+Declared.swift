@@ -1,5 +1,5 @@
 public import CSS_HTML_Rendering
-public import CSS_Standard
+public import W3C_CSS
 public import HTML_Rendering_Core
 
 extension W3C.CSS.Rule {
@@ -11,9 +11,9 @@ extension W3C.CSS.Rule {
     /// declarations of one modifier share one nested rule, in the order the modifiers are first written.
     public init<Declarations: __CSSDeclared>(
         _ selectors: W3C.CSS.Selector...,
-        declarations: (HTML.CSS<HTML.Empty>) -> Declarations
+        declarations: (WHATWG.HTML.CSS<WHATWG.HTML.Empty>) -> Declarations
     ) {
-        let declared = declarations(HTML.Empty().css).declared
+        let declared = declarations(WHATWG.HTML.Empty().css).declared
         self = .style(
             .init(
                 .init(selectors),
@@ -24,11 +24,11 @@ extension W3C.CSS.Rule {
     }
 
     /// One nested rule for each context the declarations were written in.
-    static func nested(_ declared: [HTML.Style.Declared]) -> [W3C.CSS.Rule] {
+    static func nested(_ declared: [WHATWG.HTML.Style.Declared]) -> [W3C.CSS.Rule] {
         struct Context: Hashable {
-            let atRule: HTML.AtRule?
-            let selector: HTML.Selector?
-            let pseudo: HTML.Pseudo?
+            let atRule: WHATWG.HTML.AtRule?
+            let selector: WHATWG.HTML.Selector?
+            let pseudo: WHATWG.HTML.Pseudo?
         }
         var order: [Context] = []
         var groups: [Context: [W3C_CSS_Shared.Declaration]] = [:]
@@ -55,7 +55,7 @@ extension W3C.CSS.Rule {
     }
 
     /// An at-rule's name and prelude: `@media print` is `media` and `print`.
-    static func head(_ atRule: HTML.AtRule) -> (name: String, prelude: String) {
+    static func head(_ atRule: WHATWG.HTML.AtRule) -> (name: String, prelude: String) {
         if let media = atRule.media { return (W3C_CSS_MediaQueries.Media.identifier, media.prelude) }
         let text = atRule.rawValue.drop(while: { $0 == "@" })
         let name = text.prefix(while: { $0 != " " })
@@ -74,9 +74,9 @@ extension W3C.CSS.Rule {
     /// nested rules, so a declaration written under a modifier is left out.
     public static func keyframe<Declarations: __CSSDeclared>(
         _ selectors: W3C_CSS_Animations.Keyframes.KeyframeSelector...,
-        declarations: (HTML.CSS<HTML.Empty>) -> Declarations
+        declarations: (WHATWG.HTML.CSS<WHATWG.HTML.Empty>) -> Declarations
     ) -> Self {
-        .keyframe(selectors, declarations(HTML.Empty().css).declared.filter(\.isContextFree).map(\.declaration))
+        .keyframe(selectors, declarations(WHATWG.HTML.Empty().css).declared.filter(\.isContextFree).map(\.declaration))
     }
 
     /// A conditional group rule: the rules hold where the media query does.

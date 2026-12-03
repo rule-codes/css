@@ -1,4 +1,4 @@
-public import CSS_Standard
+public import W3C_CSS
 
 extension W3C.CSS.Stylesheet {
     /// Writes a style sheet as text. `description` is the form for reading; which form a page is

@@ -7,7 +7,7 @@ extension `Snapshot Tests` {
         @Test
         func `HTML element renders with background color properly`() throws {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div.css.background(.red)
                 }
             } matches: {
@@ -31,7 +31,7 @@ extension `Snapshot Tests` {
         @Test
         func `HTML element renders with background image properly`() throws {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div.css.background(.image(.init("https://example.com/bg.png")))
                 }
             } matches: {
@@ -55,7 +55,7 @@ extension `Snapshot Tests` {
         @Test
         func `HTML background with none value renders properly`() throws {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div.css.background(Background.none)
                 }
             } matches: {
@@ -79,7 +79,7 @@ extension `Snapshot Tests` {
         @Test
         func `HTML background with global value renders properly`() throws {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div.css.background(.inherit)
                 }
             } matches: {
@@ -103,7 +103,7 @@ extension `Snapshot Tests` {
         @Test
         func `HTML background with media query renders properly`() throws {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div.css.print { $0.background(.red) }
                 }
             } matches: {
@@ -129,7 +129,7 @@ extension `Snapshot Tests` {
         @Test
         func `HTML background with pseudo-class renders properly`() throws {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div.css.hover { $0.background(.red) }
                 }
             } matches: {
@@ -153,7 +153,7 @@ extension `Snapshot Tests` {
         @Test
         func `HTML background with prefix renders properly`() throws {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div.css.selector("my-component") { $0.background(.red) }
                 }
             } matches: {

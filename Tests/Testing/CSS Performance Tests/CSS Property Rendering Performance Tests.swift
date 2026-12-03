@@ -9,7 +9,7 @@ extension `Performance Tests` {
         func `simple color - rgb rendering 1K times`() throws {
             for _ in 0..<1_000 {
                 _ = try String(
-                    HTML.Document {
+                    WHATWG.HTML.Document {
                         tag("div")
                             .css.backgroundColor(.rgb(255, 0, 0))
                     }
@@ -21,7 +21,7 @@ extension `Performance Tests` {
         func `simple color - hex rendering 1K times`() throws {
             for _ in 0..<1_000 {
                 _ = try String(
-                    HTML.Document {
+                    WHATWG.HTML.Document {
                         tag("div")
                             .css.backgroundColor(.hex(.init(0xFF0000)))
                     }
@@ -33,7 +33,7 @@ extension `Performance Tests` {
         func `simple color - named rendering 1K times`() throws {
             for _ in 0..<1_000 {
                 _ = try String(
-                    HTML.Document {
+                    WHATWG.HTML.Document {
                         tag("div")
                             .css.backgroundColor(.red)
                     }
@@ -45,7 +45,7 @@ extension `Performance Tests` {
         func `multiple properties - 5 properties 1K times`() throws {
             for _ in 0..<1_000 {
                 _ = try String(
-                    HTML.Document {
+                    WHATWG.HTML.Document {
                         tag("div")
                             .css.backgroundColor(.rgb(255, 0, 0))
                             .width(.px(200))
@@ -61,7 +61,7 @@ extension `Performance Tests` {
         func `multiple properties - 10 properties 500 times`() throws {
             for _ in 0..<500 {
                 _ = try String(
-                    HTML.Document {
+                    WHATWG.HTML.Document {
                         tag("div")
                             .css.backgroundColor(.rgb(255, 255, 255))
                             .width(.px(400))
@@ -72,7 +72,7 @@ extension `Performance Tests` {
                             .paddingLeft(.px(20))
                             .marginTop(.px(10))
                             .marginBottom(.px(10))
-                            .color(CSS_Standard.Color.named(.black))
+                            .color(W3C_CSS_Color::Color.named(.black))
                     }
                 )
             }
@@ -82,7 +82,7 @@ extension `Performance Tests` {
         func `complex values - rgba with alpha 1K times`() throws {
             for _ in 0..<1_000 {
                 _ = try String(
-                    HTML.Document {
+                    WHATWG.HTML.Document {
                         tag("div")
                             .css.backgroundColor(.rgba(128, 128, 128, 0.5))
                     }
@@ -94,7 +94,7 @@ extension `Performance Tests` {
         func `many elements - 50 styled divs 50 times`() throws {
             for _ in 0..<50 {
                 _ = try String(
-                    HTML.Document {
+                    WHATWG.HTML.Document {
                         tag("div") {
                             (0..<50).map { i in
                                 tag("div")
@@ -112,7 +112,7 @@ extension `Performance Tests` {
         func `many elements - heavily styled 100 times`() throws {
             for _ in 0..<100 {
                 _ = try String(
-                    HTML.Document {
+                    WHATWG.HTML.Document {
                         tag("div") {
                             (0..<20).map { i in
                                 tag("div")
@@ -133,7 +133,7 @@ extension `Performance Tests` {
         func `property types - length properties 1K times`() throws {
             for _ in 0..<1_000 {
                 _ = try String(
-                    HTML.Document {
+                    WHATWG.HTML.Document {
                         tag("div")
                             .css.width(.px(100))
                             .height(.rem(5))
@@ -147,7 +147,7 @@ extension `Performance Tests` {
         func `property types - color properties 1K times`() throws {
             for _ in 0..<1_000 {
                 _ = try String(
-                    HTML.Document {
+                    WHATWG.HTML.Document {
                         tag("div")
                             .css.backgroundColor(.rgb(200, 100, 50))
                             .color(.hex(.init(0x123456)))
@@ -160,12 +160,12 @@ extension `Performance Tests` {
         func `real-world - card component 500 times`() throws {
             for _ in 0..<500 {
                 _ = try String(
-                    HTML.Document {
+                    WHATWG.HTML.Document {
                         tag("div") {
                             tag("div")
                                 .attribute("class", "card-header")
                                 .css.backgroundColor(.hex(.init(0x007BFF)))
-                                .color(CSS_Standard.Color.named(.white))
+                                .color(W3C_CSS_Color::Color.named(.white))
                                 .padding(.px(16))
 
                             tag("div")
@@ -188,7 +188,7 @@ extension `Performance Tests` {
         func `baseline - unstyled elements 1K times`() throws {
             for _ in 0..<1_000 {
                 _ = try String(
-                    HTML.Document {
+                    WHATWG.HTML.Document {
                         tag("div") {
                             tag("div") { "Hello World" }
                         }
@@ -201,7 +201,7 @@ extension `Performance Tests` {
         func `baseline - 50 unstyled divs 50 times`() throws {
             for _ in 0..<50 {
                 _ = try String(
-                    HTML.Document {
+                    WHATWG.HTML.Document {
                         tag("div") {
                             (0..<50).forEach { i in
                                 tag("div")

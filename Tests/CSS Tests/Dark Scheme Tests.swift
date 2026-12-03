@@ -12,7 +12,7 @@ extension `Dark Scheme Tests` {
 
         @Test
         func `a colour pair is one light-dark declaration`() throws {
-            let html = try String(HTML.Document { tag("p").css.color(Self.pair) })
+            let html = try String(WHATWG.HTML.Document { tag("p").css.color(Self.pair) })
             #expect(html.contains("color:light-dark(black, white)"))
             #expect(!html.contains("prefers-color-scheme"))
         }
@@ -20,7 +20,7 @@ extension `Dark Scheme Tests` {
         @Test
         func `a colour pair inside print stays under print alone`() throws {
             let html = try String(
-                HTML.Document {
+                WHATWG.HTML.Document {
                     tag("p").css.media(.print) { $0.color(Self.pair) }
                 }
             )
@@ -32,7 +32,7 @@ extension `Dark Scheme Tests` {
         @Test
         func `a border pair is one declaration with the colour as light-dark`() throws {
             let html = try String(
-                HTML.Document { tag("p").css.border(width: .px(1), color: Self.pair) }
+                WHATWG.HTML.Document { tag("p").css.border(width: .px(1), color: Self.pair) }
             )
             #expect(html.contains("light-dark(black, white)"))
             #expect(!html.contains("prefers-color-scheme"))
@@ -40,7 +40,7 @@ extension `Dark Scheme Tests` {
 
         @Test
         func `a single colour declares one plain value`() throws {
-            let html = try String(HTML.Document { tag("p").css.color(DarkModeColor(.named(.black))) })
+            let html = try String(WHATWG.HTML.Document { tag("p").css.color(DarkModeColor(.named(.black))) })
             #expect(html.contains("color:black"))
             #expect(!html.contains("light-dark"))
         }
@@ -54,7 +54,7 @@ extension `Dark Scheme Tests` {
         @Test
         func `a dark modifier inside print joins the two queries`() throws {
             let html = try String(
-                HTML.Document {
+                WHATWG.HTML.Document {
                     tag("p").css.media(.print) { $0.dark { $0.opacity(0.5) } }
                 }
             )
@@ -69,17 +69,17 @@ extension `Dark Scheme Tests` {
 
         @Test
         func `retina is the standard resolution query`() {
-            #expect(HTML.AtRule.Media.retina.rawValue == "@media (min-resolution: 2dppx)")
+            #expect(WHATWG.HTML.AtRule.Media.retina.rawValue == "@media (min-resolution: 2dppx)")
         }
 
         @Test
         func `the presets are the typed media queries, written the same`() {
-            #expect(HTML.AtRule.Media.desktop.rawValue == "@media only screen and (min-width: 832px)")
+            #expect(WHATWG.HTML.AtRule.Media.desktop.rawValue == "@media only screen and (min-width: 832px)")
             #expect(
-                HTML.AtRule.Media.tablet.rawValue
+                WHATWG.HTML.AtRule.Media.tablet.rawValue
                     == "@media only screen and (min-width: 768px) and (max-width: 1024px)"
             )
-            #expect(HTML.AtRule.Media.dark.rawValue == "@media (prefers-color-scheme: dark)")
+            #expect(WHATWG.HTML.AtRule.Media.dark.rawValue == "@media (prefers-color-scheme: dark)")
         }
     }
 }

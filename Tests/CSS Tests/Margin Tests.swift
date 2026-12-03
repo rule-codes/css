@@ -11,7 +11,7 @@ extension `Margin Tests` {
         @Test
         func `equal left and right margins leave top and bottom untouched`() throws {
             let html = try String(
-                HTML.Document {
+                WHATWG.HTML.Document {
                     tag("div").css.margin(right: .px(8), left: .px(8))
                 }
             )

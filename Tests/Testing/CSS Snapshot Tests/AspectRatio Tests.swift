@@ -8,7 +8,7 @@ extension `Snapshot Tests` {
         func `HTML element renders with aspect-ratio properly`() throws {
             let ratio = try AspectRatio.ratio(16, 9)
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div.css.aspectRatio(ratio)
                 }
             } matches: {
@@ -33,7 +33,7 @@ extension `Snapshot Tests` {
         func `HTML element renders with different aspect-ratio value properly`() throws {
             let ratio = try AspectRatio.ratio(4, 3)
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div.css.aspectRatio(ratio)
                 }
             } matches: {
@@ -58,7 +58,7 @@ extension `Snapshot Tests` {
         func `HTML element renders with auto aspect-ratio properly`() throws {
             let ratio = try AspectRatio.auto
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div.css.aspectRatio(ratio)
                 }
             } matches: {
@@ -83,7 +83,7 @@ extension `Snapshot Tests` {
         func `HTML aspect-ratio with global value renders properly`() throws {
             let ratio = try AspectRatio.inherit
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div.css.aspectRatio(ratio)
                 }
             } matches: {
@@ -108,7 +108,7 @@ extension `Snapshot Tests` {
         func `HTML aspect-ratio with media query renders properly`() throws {
             let ratio = try AspectRatio.ratio(16, 9)
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div.css.print { $0.aspectRatio(ratio) }
                 }
             } matches: {
@@ -135,7 +135,7 @@ extension `Snapshot Tests` {
         func `HTML aspect-ratio with pseudo-class renders properly`() throws {
             let ratio = try AspectRatio.ratio(16, 9)
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div.css.hover { $0.aspectRatio(ratio) }
                 }
             } matches: {
@@ -160,7 +160,7 @@ extension `Snapshot Tests` {
         func `HTML aspect-ratio with prefix renders properly`() throws {
             let ratio = try AspectRatio.ratio(16, 9)
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div.css.selector("my-component") { $0.aspectRatio(ratio) }
                 }
             } matches: {

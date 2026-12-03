@@ -1,24 +1,24 @@
 public import CSS
-public import CSS_Standard
+public import W3C_CSS
 import HTML_Rendering
 
 public struct Font: Hashable, Sendable {
-    public let family: CSS_Standard::FontFamily
-    public let size: CSS_Standard::FontSize
-    public let stretch: CSS_Standard::FontStretch
-    public let style: CSS_Standard::FontStyle
-    public let variant: CSS_Standard::FontVariant
-    public let weight: CSS_Standard::FontWeight
-    public let lineHeight: CSS_Standard::LineHeight
+    public let family: W3C_CSS::FontFamily
+    public let size: W3C_CSS::FontSize
+    public let stretch: W3C_CSS::FontStretch
+    public let style: W3C_CSS::FontStyle
+    public let variant: W3C_CSS::FontVariant
+    public let weight: W3C_CSS::FontWeight
+    public let lineHeight: W3C_CSS::LineHeight
 
     public init(
-        family: CSS_Standard::FontFamily,
-        size: CSS_Standard::FontSize,
-        stretch: CSS_Standard::FontStretch,
-        style: CSS_Standard::FontStyle,
-        variant: CSS_Standard::FontVariant,
-        weight: CSS_Standard::FontWeight,
-        lineHeight: CSS_Standard::LineHeight
+        family: W3C_CSS::FontFamily,
+        size: W3C_CSS::FontSize,
+        stretch: W3C_CSS::FontStretch,
+        style: W3C_CSS::FontStyle,
+        variant: W3C_CSS::FontVariant,
+        weight: W3C_CSS::FontWeight,
+        lineHeight: W3C_CSS::LineHeight
     ) {
         self.family = family
         self.size = size
@@ -30,21 +30,21 @@ public struct Font: Hashable, Sendable {
     }
 }
 
-extension HTML.CSS {
+extension WHATWG.HTML.CSS {
     @discardableResult
     @inlinable
     public func font(
         _ font: Font
     )
-        -> HTML.CSS<
-            HTML.Styled<
-                HTML.Styled<
-                    HTML.Styled<
-                        HTML.Styled<
-                            HTML.Styled<
-                                HTML.Styled<
-                                    HTML.Styled<Base, FontFamily>,
-                                    CSS_Standard::FontSize
+        -> WHATWG.HTML.CSS<
+            WHATWG.HTML.Styled<
+                WHATWG.HTML.Styled<
+                    WHATWG.HTML.Styled<
+                        WHATWG.HTML.Styled<
+                            WHATWG.HTML.Styled<
+                                WHATWG.HTML.Styled<
+                                    WHATWG.HTML.Styled<Base, FontFamily>,
+                                    W3C_CSS::FontSize
                                 >,
                                 FontStretch
                             >,

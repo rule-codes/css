@@ -1,4 +1,4 @@
-import CSS_Standard
+import W3C_CSS
 import Synchronization
 
 extension DarkModeColor {

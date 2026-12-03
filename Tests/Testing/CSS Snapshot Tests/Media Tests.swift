@@ -7,7 +7,7 @@ extension `Snapshot Tests` {
         @Test
         func `htmlElementRenderingWithBasicMediaQuery`() throws {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div.css.media(.screen) {
                         $0.backgroundColor(BackgroundColor.color(.named(.blue)))
                     }
@@ -35,7 +35,7 @@ extension `Snapshot Tests` {
         @Test
         func `HTML element rendering with complex media query`() throws {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div.css.media(
                         Media.screen
                             .and(.maxWidth(.px(500)))
@@ -65,7 +65,7 @@ extension `Snapshot Tests` {
         @Test
         func `HTML element rendering with negated media query`() throws {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div.css.media(!Media.print) {
                         $0.backgroundColor(BackgroundColor.color(.named(.blue)))
                     }
@@ -93,7 +93,7 @@ extension `Snapshot Tests` {
         @Test
         func `HTML element rendering with media OR query`() throws {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div.css.media(Media.screen || Media.print) {
                         $0.backgroundColor(BackgroundColor.color(.named(.blue)))
                     }
@@ -121,7 +121,7 @@ extension `Snapshot Tests` {
         @Test
         func `HTML element rendering with only operator`() throws {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div.css.media(Media.screen.only()) {
                         $0.backgroundColor(BackgroundColor.color(.named(.blue)))
                     }
@@ -149,7 +149,7 @@ extension `Snapshot Tests` {
         @Test
         func `HTML element rendering with feature-only media query`() throws {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div.css.dark { $0.backgroundColor(BackgroundColor.color(.named(.blue))) }
                 }
             } matches: {
@@ -175,7 +175,7 @@ extension `Snapshot Tests` {
         @Test
         func `HTML element rendering with multiple properties in media query`() throws {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div
                         .css.media(Media.screen && .maxWidth(.px(768))) {
                             $0.backgroundColor(BackgroundColor.color(.named(.blue)))
@@ -208,7 +208,7 @@ extension `Snapshot Tests` {
         @Test
         func `HTML element rendering with media query and pseudo-class`() throws {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div
                         .css.media(.screen && .minWidth(.px(768))) {
                             $0.backgroundColor(BackgroundColor.color(.named(.blue)))
@@ -239,7 +239,7 @@ extension `Snapshot Tests` {
         @Test
         func `HTML element rendering with multiple media queries`() throws {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div
                         .css
                         .media(.screen && .minWidth(.px(768))) {

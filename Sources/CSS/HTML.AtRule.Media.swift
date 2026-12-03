@@ -1,8 +1,8 @@
 public import CSS_HTML_Rendering
-public import CSS_Standard
+public import W3C_CSS
 public import HTML_Rendering
 
-extension HTML.AtRule.Media {
+extension WHATWG.HTML.AtRule.Media {
 
     public static let dark = Self(W3C_CSS_MediaQueries.Media.dark)
 

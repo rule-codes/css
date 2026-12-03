@@ -173,7 +173,7 @@ extension `Performance Tests` {
             let value = "simple-value-123"
             for _ in 0..<5_000 {
                 _ = try String(
-                    HTML.Document {
+                    WHATWG.HTML.Document {
                         tag("div").attribute("data-value", value)
                     }
                 )
@@ -185,7 +185,7 @@ extension `Performance Tests` {
             let value = "He said \"Hello\" and 'goodbye'"
             for _ in 0..<5_000 {
                 _ = try String(
-                    HTML.Document {
+                    WHATWG.HTML.Document {
                         tag("div").attribute("data-value", value)
                     }
                 )

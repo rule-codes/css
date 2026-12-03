@@ -7,7 +7,7 @@ extension `Snapshot Tests` {
         @Test
         func `HTML element renders with backface-visibility hidden properly`() throws {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div.css.backfaceVisibility(.hidden)
                 }
             } matches: {
@@ -31,7 +31,7 @@ extension `Snapshot Tests` {
         @Test
         func `HTML element renders with backface-visibility visible properly`() throws {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div.css.backfaceVisibility(.visible)
                 }
             } matches: {
@@ -55,7 +55,7 @@ extension `Snapshot Tests` {
         @Test
         func `HTML backface-visibility with global value renders properly`() throws {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div.css.backfaceVisibility(.inherit)
                 }
             } matches: {
@@ -79,7 +79,7 @@ extension `Snapshot Tests` {
         @Test
         func `HTML backface-visibility with media query renders properly`() throws {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div.css.print { $0.backfaceVisibility(.hidden) }
                 }
             } matches: {
@@ -105,7 +105,7 @@ extension `Snapshot Tests` {
         @Test
         func `HTML backface-visibility with pseudo-class renders properly`() throws {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div.css.hover { $0.backfaceVisibility(.hidden) }
                 }
             } matches: {
@@ -129,7 +129,7 @@ extension `Snapshot Tests` {
         @Test
         func `HTML backface-visibility with prefix renders properly`() throws {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div.css.selector("my-component") { $0.backfaceVisibility(.hidden) }
                 }
             } matches: {

@@ -1,8 +1,8 @@
-public import CSS_Standard
+public import W3C_CSS
 
-extension CSS_Standard::Color {
+extension W3C_CSS_Color::Color {
 
-    public func opacity(_ alpha: Double) -> CSS_Standard::Color {
+    public func opacity(_ alpha: Double) -> W3C_CSS_Color::Color {
         switch self {
         case .color(let color):
             return .color(color.opacity(alpha))
@@ -12,7 +12,7 @@ extension CSS_Standard::Color {
         }
     }
 
-    public func darker(by percent: Double = 0.2) -> CSS_Standard::Color {
+    public func darker(by percent: Double = 0.2) -> W3C_CSS_Color::Color {
         switch self {
         case .color(let color):
             return .color(color.darker(by: percent))
@@ -22,7 +22,7 @@ extension CSS_Standard::Color {
         }
     }
 
-    public func lighter(by percent: Double = 0.2) -> CSS_Standard::Color {
+    public func lighter(by percent: Double = 0.2) -> W3C_CSS_Color::Color {
         switch self {
         case .color(let color):
             return .color(color.lighter(by: percent))
@@ -32,7 +32,7 @@ extension CSS_Standard::Color {
         }
     }
 
-    public func adjustBrightness(by percent: Double) -> CSS_Standard::Color {
+    public func adjustBrightness(by percent: Double) -> W3C_CSS_Color::Color {
         switch self {
         case .color(let color):
             return .color(color.adjustBrightness(by: percent))

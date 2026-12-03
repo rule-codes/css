@@ -60,7 +60,8 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/text", branch: "main", traits: ["Byte", "Casing"]),
         .package(url: "https://github.com/rule-codes/time", branch: "main", traits: ["Affine"]),
         .package(url: "https://github.com/rule-codes/translation", branch: "main", traits: ["Affine"]),
-        .package(url: "https://github.com/rule-codes/css-standard", branch: "main"),
+        .package(url: "https://github.com/rule-codes/color", branch: "main", traits: ["W3cCss"]),
+        .package(url: "https://github.com/rule-codes/iec-61966", branch: "main"),
         .package(url: "https://github.com/rule-codes/w3c-css", branch: "main"),
     ],
     targets: [
@@ -70,8 +71,10 @@ let package = Package(
                 .product(name: "CSS HTML Rendering", package: "css-html-render"),
                 .product(name: "CSS HTML Layout Rendering", package: "css-html-layout-render"),
                 .product(name: "HTML Rendering", package: "html-render"),
-                .product(name: "CSS Standard", package: "css-standard"),
+                .product(name: "W3C CSS", package: "w3c-css"),
                 .product(name: "W3C CSS Values", package: "w3c-css"),
+                .product(name: "Color W3C CSS", package: "color"),
+                .product(name: "IEC 61966", package: "iec-61966"),
             ]
         ),
         .target(
@@ -80,7 +83,7 @@ let package = Package(
                 .target(name: "CSS"),
                 .product(name: "CSS HTML Rendering", package: "css-html-render"),
                 .product(name: "HTML Rendering", package: "html-render"),
-                .product(name: "CSS Standard", package: "css-standard"),
+                .product(name: "W3C CSS", package: "w3c-css"),
             ]
         ),
         .target(

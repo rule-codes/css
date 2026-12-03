@@ -1,4 +1,4 @@
-public import CSS_Standard
+public import W3C_CSS
 
 extension W3C.CSS.Stylesheet {
     /// Collects rules in the order they are written.

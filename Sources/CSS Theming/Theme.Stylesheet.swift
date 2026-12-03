@@ -1,5 +1,5 @@
 import CSS
-import CSS_Standard
+import W3C_CSS
 
 extension DarkModeColor.Theme {
 

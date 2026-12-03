@@ -104,7 +104,7 @@ extension `Snapshot Tests` {
         @Test
         func `Gray500 renders with dark mode`() {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div { "Gray" }
                         .css.backgroundColor(.gray500)
                 }
@@ -132,7 +132,7 @@ extension `Snapshot Tests` {
         @Test
         func `Blue500 renders with dark mode`() {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div { "Blue" }
                         .css.color(.blue500)
                 }
@@ -160,7 +160,7 @@ extension `Snapshot Tests` {
         @Test
         func `Red500 renders with dark mode`() {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div { "Red" }
                         .css.borderColor(.red500)
                 }
@@ -188,7 +188,7 @@ extension `Snapshot Tests` {
         @Test
         func `Themed red uses theme color with dark mode`() {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div { "Themed Red" }
                         .css.color(.red)
                 }
@@ -216,7 +216,7 @@ extension `Snapshot Tests` {
         @Test
         func `Single color DarkModeColor does not generate dark mode CSS`() {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div { "Single" }
                         .css.color(DarkModeColor(.hex("FF0000")))
                 }
@@ -241,7 +241,7 @@ extension `Snapshot Tests` {
         @Test
         func `Transparent does not generate dark mode CSS`() {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div { "Transparent" }
                         .css.backgroundColor(.transparent)
                 }

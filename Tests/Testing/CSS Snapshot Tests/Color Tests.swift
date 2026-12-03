@@ -7,7 +7,7 @@ extension `Snapshot Tests` {
         @Test
         func `HTML element renders with named color properly`() throws {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div
                         .css.color(Color.color(.named(.red)))
                 }
@@ -31,7 +31,7 @@ extension `Snapshot Tests` {
 
         @Test
         func `HTML color method with pseudo-class parameter`() throws {
-            let test = HTML.Document {
+            let test = WHATWG.HTML.Document {
                 div
                     .css.hover { $0.color(.hex("FF0000")) }
             }
@@ -44,7 +44,7 @@ extension `Snapshot Tests` {
         @Test
         func `HTML color with Color renders properly`() throws {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div
                         .css.color(Color.color(.hex("FF0000")))
                 }
@@ -69,7 +69,7 @@ extension `Snapshot Tests` {
         @Test
         func `HTML color with chained dark mode renders properly`() throws {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div
                         .css
                         .color(Color.color(.named(.red))).dark(Color.color(.named(.blue)))

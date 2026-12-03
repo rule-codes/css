@@ -7,7 +7,7 @@ extension `Snapshot Tests` {
         @Test
         func `HTML element renders with background-image url properly`() throws {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div.css.backgroundImage(.url(.init("https://example.com/image.png")))
                 }
             } matches: {
@@ -31,7 +31,7 @@ extension `Snapshot Tests` {
         @Test
         func `HTML background-image with none value renders properly`() throws {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div.css.backgroundImage(BackgroundImage.none)
                 }
             } matches: {
@@ -55,7 +55,7 @@ extension `Snapshot Tests` {
         @Test
         func `HTML background-image with global value renders properly`() throws {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div.css.backgroundImage(.inherit)
                 }
             } matches: {
@@ -79,7 +79,7 @@ extension `Snapshot Tests` {
         @Test
         func `HTML background-image with media query renders properly`() throws {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div.css.print {
                         $0.backgroundImage(.url(.init("https://example.com/image.png")))
                     }
@@ -107,7 +107,7 @@ extension `Snapshot Tests` {
         @Test
         func `HTML background-image with pseudo-class renders properly`() throws {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div.css.hover {
                         $0.backgroundImage(.url(.init("https://example.com/image.png")))
                     }
@@ -133,7 +133,7 @@ extension `Snapshot Tests` {
         @Test
         func `HTML background-image with prefix renders properly`() throws {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div.css.selector("my-component") {
                         $0.backgroundImage(.url(.init("https://example.com/image.png")))
                     }

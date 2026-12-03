@@ -7,7 +7,7 @@ extension `Snapshot Tests` {
         @Test
         func `HTML element renders with background-clip border-box properly`() throws {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div.css.backgroundClip(.borderBox)
                 }
             } matches: {
@@ -31,7 +31,7 @@ extension `Snapshot Tests` {
         @Test
         func `HTML element renders with background-clip padding-box properly`() throws {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div.css.backgroundClip(.paddingBox)
                 }
             } matches: {
@@ -55,7 +55,7 @@ extension `Snapshot Tests` {
         @Test
         func `HTML element renders with background-clip content-box properly`() throws {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div.css.backgroundClip(.contentBox)
                 }
             } matches: {
@@ -79,7 +79,7 @@ extension `Snapshot Tests` {
         @Test
         func `HTML element renders with background-clip text properly`() throws {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div.css.backgroundClip(.text)
                 }
             } matches: {
@@ -103,7 +103,7 @@ extension `Snapshot Tests` {
         @Test
         func `HTML background-clip with global value renders properly`() throws {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div.css.backgroundClip(.inherit)
                 }
             } matches: {
@@ -127,7 +127,7 @@ extension `Snapshot Tests` {
         @Test
         func `HTML background-clip with media query renders properly`() throws {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div.css.print { $0.backgroundClip(.contentBox) }
                 }
             } matches: {
@@ -153,7 +153,7 @@ extension `Snapshot Tests` {
         @Test
         func `HTML background-clip with pseudo-class renders properly`() throws {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div.css.hover { $0.backgroundClip(.contentBox) }
                 }
             } matches: {
@@ -177,7 +177,7 @@ extension `Snapshot Tests` {
         @Test
         func `HTML background-clip with prefix renders properly`() throws {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div.css.selector("my-component") { $0.backgroundClip(.contentBox) }
                 }
             } matches: {

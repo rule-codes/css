@@ -8,7 +8,7 @@ extension `Snapshot Tests` {
         @Test
         func `dark mode closure syntax`() throws {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div.css.dark { $0.color(Color.color(.named(.white))) }
                 }
             } matches: {
@@ -34,7 +34,7 @@ extension `Snapshot Tests` {
         @Test
         func `chained dark mode for color`() throws {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div.css.color(.red).dark(.blue)
                 }
             } matches: {
@@ -61,7 +61,7 @@ extension `Snapshot Tests` {
         @Test
         func `chained dark mode for backgroundColor`() throws {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div.css.backgroundColor(.white).dark(.black)
                 }
             } matches: {
@@ -88,7 +88,7 @@ extension `Snapshot Tests` {
         @Test
         func `multiple chained dark modes`() throws {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div.css
                         .color(.red).dark(.blue)
                         .backgroundColor(.white).dark(.black)
@@ -119,7 +119,7 @@ extension `Snapshot Tests` {
         @Test
         func `light mode closure syntax`() throws {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div.css.light { $0.color(Color.color(.named(.black))) }
                 }
             } matches: {
@@ -145,7 +145,7 @@ extension `Snapshot Tests` {
         @Test
         func `chained light mode`() throws {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div.css.color(.black).light(.white)
                 }
             } matches: {
@@ -172,7 +172,7 @@ extension `Snapshot Tests` {
         @Test
         func `hover closure syntax`() throws {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div.css.hover { $0.backgroundColor(BackgroundColor.color(.named(.blue))) }
                 }
             } matches: {
@@ -196,7 +196,7 @@ extension `Snapshot Tests` {
         @Test
         func `chained hover`() throws {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div.css.backgroundColor(.blue).hover(.red)
                 }
             } matches: {
@@ -221,7 +221,7 @@ extension `Snapshot Tests` {
         @Test
         func `focus closure syntax`() throws {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div.css.focus { $0.borderColor(BorderColor.color(.named(.blue))) }
                 }
             } matches: {
@@ -245,7 +245,7 @@ extension `Snapshot Tests` {
         @Test
         func `chained focus`() throws {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div.css.borderColor(.gray).focus(.blue)
                 }
             } matches: {
@@ -270,7 +270,7 @@ extension `Snapshot Tests` {
         @Test
         func `active closure syntax`() throws {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div.css.active { $0.backgroundColor(BackgroundColor.color(.named(.red))) }
                 }
             } matches: {
@@ -294,7 +294,7 @@ extension `Snapshot Tests` {
         @Test
         func `chained active`() throws {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div.css.backgroundColor(.blue).active(.red)
                 }
             } matches: {
@@ -319,7 +319,7 @@ extension `Snapshot Tests` {
         @Test
         func `print media query`() throws {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div.css.print { $0.color(Color.color(.named(.black))) }
                 }
             } matches: {
@@ -345,7 +345,7 @@ extension `Snapshot Tests` {
         @Test
         func `screen media query`() throws {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div.css.screen { $0.color(Color.color(.named(.blue))) }
                 }
             } matches: {
@@ -371,7 +371,7 @@ extension `Snapshot Tests` {
         @Test
         func `desktop media query`() throws {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div.css.desktop { $0.flexDirection(.row) }
                 }
             } matches: {
@@ -397,7 +397,7 @@ extension `Snapshot Tests` {
         @Test
         func `mobile media query`() throws {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div.css.mobile { $0.flexDirection(.column) }
                 }
             } matches: {
@@ -423,7 +423,7 @@ extension `Snapshot Tests` {
         @Test
         func `selector modifier`() throws {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div.css.selector("my-component") { $0.color(Color.color(.named(.red))) }
                 }
             } matches: {
@@ -447,7 +447,7 @@ extension `Snapshot Tests` {
         @Test
         func `nested dark and hover`() throws {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div.css.dark { $0.hover { $0.color(Color.color(.named(.white))) } }
                 }
             } matches: {
@@ -473,7 +473,7 @@ extension `Snapshot Tests` {
         @Test
         func `nested mobile and dark`() throws {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div.css.mobile {
                         $0.dark { $0.backgroundColor(BackgroundColor.color(.named(.black))) }
                     }
@@ -501,7 +501,7 @@ extension `Snapshot Tests` {
         @Test
         func `base style with dark and hover variants`() throws {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div.css
                         .color(Color.color(.named(.black)))
                         .dark { $0.color(Color.color(.named(.white))) }

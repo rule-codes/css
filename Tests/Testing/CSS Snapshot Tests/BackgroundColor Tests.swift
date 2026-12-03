@@ -7,7 +7,7 @@ extension `Snapshot Tests` {
         @Test
         func `HTML element renders with background-color named color properly`() throws {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div.css.backgroundColor(.color(.named(.red)))
                 }
             } matches: {
@@ -31,7 +31,7 @@ extension `Snapshot Tests` {
         @Test
         func `HTML element renders with background-color hex color properly`() throws {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div.css.backgroundColor(.color(.hex("FF0000")))
                 }
             } matches: {
@@ -55,7 +55,7 @@ extension `Snapshot Tests` {
         @Test
         func `HTML element renders with background-color rgb color properly`() throws {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div.css.backgroundColor(.color(.rgb(255, 0, 0)))
                 }
             } matches: {
@@ -79,7 +79,7 @@ extension `Snapshot Tests` {
         @Test
         func `HTML element renders with background-color rgba color properly`() throws {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div.css.backgroundColor(.color(.rgba(255, 0, 0, 0.5)))
                 }
             } matches: {
@@ -103,7 +103,7 @@ extension `Snapshot Tests` {
         @Test
         func `HTML element renders with background-color transparent properly`() throws {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div.css.backgroundColor(.transparent)
                 }
             } matches: {
@@ -127,7 +127,7 @@ extension `Snapshot Tests` {
         @Test
         func `HTML background-color with global value renders properly`() throws {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div.css.backgroundColor(BackgroundColor.inherit)
                 }
             } matches: {
@@ -151,7 +151,7 @@ extension `Snapshot Tests` {
         @Test
         func `HTML background-color with media query renders properly`() throws {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div.css.print { $0.backgroundColor(.color(.named(.red))) }
                 }
             } matches: {
@@ -177,7 +177,7 @@ extension `Snapshot Tests` {
         @Test
         func `HTML background-color with pseudo-class renders properly`() throws {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div.css.hover { $0.backgroundColor(.color(.named(.red))) }
                 }
             } matches: {
@@ -201,7 +201,7 @@ extension `Snapshot Tests` {
         @Test
         func `HTML background-color with prefix renders properly`() throws {
             snapshot(as: .html) {
-                HTML.Document {
+                WHATWG.HTML.Document {
                     div.css.selector("my-component") { $0.backgroundColor(.color(.named(.red))) }
                 }
             } matches: {

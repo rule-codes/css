@@ -1,22 +1,22 @@
-public import CSS_Standard
+public import W3C_CSS
 
 public struct DarkModeColor: Sendable, Hashable {
 
-    public let light: CSS_Standard::Color.Value
+    public let light: W3C_CSS_Values::Color
 
-    public let dark: CSS_Standard::Color.Value
+    public let dark: W3C_CSS_Values::Color
 
     @inlinable
     public init(
-        light: CSS_Standard::Color.Value,
-        dark: CSS_Standard::Color.Value? = nil
+        light: W3C_CSS_Values::Color,
+        dark: W3C_CSS_Values::Color? = nil
     ) {
         self.light = light
         self.dark = dark ?? light.darker()
     }
 
     @inlinable
-    public init(_ color: CSS_Standard::Color.Value) {
+    public init(_ color: W3C_CSS_Values::Color) {
         self.light = color
         self.dark = color
     }
@@ -38,7 +38,7 @@ extension DarkModeColor {
     /// light colour where the two are the same. Which one a browser uses follows the element's
     /// `color-scheme`; the theme stylesheet sets it on the root, and `data-theme` chooses one.
     @inlinable
-    public var value: CSS_Standard::Color.Value {
+    public var value: W3C_CSS_Values::Color {
         isSingleColor ? light : .lightDark(light, dark)
     }
 }
@@ -47,7 +47,7 @@ extension DarkModeColor {
 
     @inlinable
     public func map(
-        _ transform: (CSS_Standard::Color.Value) -> CSS_Standard::Color.Value
+        _ transform: (W3C_CSS_Values::Color) -> W3C_CSS_Values::Color
     ) -> DarkModeColor {
         DarkModeColor(
             light: transform(light),
@@ -56,7 +56,7 @@ extension DarkModeColor {
     }
 
     @inlinable
-    public func flatMap(_ transform: (CSS_Standard::Color.Value) -> DarkModeColor) -> DarkModeColor {
+    public func flatMap(_ transform: (W3C_CSS_Values::Color) -> DarkModeColor) -> DarkModeColor {
         let lightTransformed = transform(light)
         let darkTransformed = transform(dark)
         return DarkModeColor(
@@ -92,15 +92,15 @@ extension DarkModeColor {
 extension DarkModeColor {
 
     @inlinable
-    public func withDarkColor(_ dark: CSS_Standard::Color.Value) -> DarkModeColor {
+    public func withDarkColor(_ dark: W3C_CSS_Values::Color) -> DarkModeColor {
         DarkModeColor(light: self.light, dark: dark)
     }
 }
 
-extension CSS_Standard::Color.Value {
+extension W3C_CSS_Values::Color {
 
     @inlinable
-    public func withDarkColor(_ dark: CSS_Standard::Color.Value) -> DarkModeColor {
+    public func withDarkColor(_ dark: W3C_CSS_Values::Color) -> DarkModeColor {
         DarkModeColor(light: self, dark: dark)
     }
 }

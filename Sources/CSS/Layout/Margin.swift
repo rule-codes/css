@@ -1,12 +1,12 @@
 public import CSS_HTML_Rendering
-import CSS_Standard
+import W3C_CSS
 import HTML_Rendering
 
 extension Margin {
     public typealias Variant = Side
 }
 
-extension HTML.CSS {
+extension WHATWG.HTML.CSS {
 
     @discardableResult
     @inlinable
@@ -16,7 +16,7 @@ extension HTML.CSS {
         right: LengthPercentage? = nil,
         bottom: LengthPercentage? = nil,
         left: LengthPercentage? = nil
-    ) -> HTML.CSS<some HTML.View> {
+    ) -> WHATWG.HTML.CSS<some WHATWG.HTML.View> {
 
         if let top, let right, let bottom, let left {
 
@@ -59,7 +59,7 @@ extension HTML.CSS {
     public func margin(
         vertical: LengthPercentage? = nil,
         horizontal: LengthPercentage? = nil
-    ) -> HTML.CSS<some HTML.View> {
+    ) -> WHATWG.HTML.CSS<some WHATWG.HTML.View> {
 
         if let vertical, let horizontal {
             base.inlineStyle(
@@ -87,7 +87,7 @@ extension HTML.CSS {
         top: LengthPercentage? = nil,
         horizontal: LengthPercentage? = nil,
         bottom: LengthPercentage? = nil
-    ) -> HTML.CSS<some HTML.View> {
+    ) -> WHATWG.HTML.CSS<some WHATWG.HTML.View> {
 
         if let top, let horizontal, let bottom {
             base.inlineStyle(

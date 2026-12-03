@@ -143,7 +143,7 @@ struct `DarkModeColor Tests` {
 
     @Test
     func `Color Value withDarkColor creates DarkModeColor`() {
-        let darkMode = CSS_Standard.Color.Value.hex("FF0000").withDarkColor(.hex("00FF00"))
+        let darkMode = W3C_CSS_Values::Color.hex("FF0000").withDarkColor(.hex("00FF00"))
         #expect(darkMode.light.description == "#FF0000")
         #expect(darkMode.dark.description == "#00FF00")
     }

@@ -1,4 +1,4 @@
-import CSS_Standard
+import W3C_CSS
 
 extension DarkModeColor.Theme {
     public struct Text: Sendable {

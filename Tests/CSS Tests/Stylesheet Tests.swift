@@ -115,7 +115,7 @@ struct `Overload Tests` {
 
     @Test
     func `a colour by name takes the form that follows dark mode`() throws {
-        let html = try String(HTML.Document { tag("p").css.color(.red) })
+        let html = try String(WHATWG.HTML.Document { tag("p").css.color(.red) })
         #expect(html.contains("color:light-dark("))
     }
 

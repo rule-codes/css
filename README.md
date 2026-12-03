@@ -1,6 +1,6 @@
 # css
 
-Use this package when you style HTML views in Swift with typed CSS and want colors that switch with dark mode, grouped layout helpers, and a color and font theme you can swap. Start from `DarkModeColor` for a light and dark color pair. For named palettes and font defaults, start from `DarkModeColor.Theme` and `Font.Defaults` in the `CSS Theming` product. If you only need the typed `.css` property methods on HTML views, use swift-css-html-render. If you only need CSS values without rendering, use swift-css-standard.
+Use this package when you style HTML views in Swift with typed CSS and want colors that switch with dark mode, grouped layout helpers, and a color and font theme you can swap. Start from `DarkModeColor` for a light and dark color pair. For named palettes and font defaults, start from `DarkModeColor.Theme` and `Font.Defaults` in the `CSS Theming` product. If you only need the typed `.css` property methods on HTML views, use swift-css-html-render. If you only need CSS values without rendering, use rule-codes/w3c-css.
 
 ## Laws
 
