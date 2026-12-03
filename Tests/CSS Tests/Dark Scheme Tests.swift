@@ -6,86 +6,59 @@ enum `Dark Scheme Tests` {}
 
 extension `Dark Scheme Tests` {
     @Suite
-    struct `Joining The Enclosing Media Query` {
+    struct `One Declaration With light-dark` {
 
-        func joined(_ enclosing: String?) -> String {
-            HTML.AtRule.darkScheme(within: enclosing.map { HTML.AtRule(rawValue: $0) }).rawValue
+        static let pair = DarkModeColor(light: .named(.black), dark: .named(.white))
+
+        @Test
+        func `a colour pair is one light-dark declaration`() throws {
+            let html = try String(HTML.Document { tag("p").css.color(Self.pair) })
+            #expect(html.contains("color:light-dark(black, white)"))
+            #expect(!html.contains("prefers-color-scheme"))
         }
 
         @Test
-        func `with no enclosing rule the dark query stands alone`() {
-            #expect(joined(nil) == "@media (prefers-color-scheme: dark)")
-        }
-
-        @Test
-        func `a media type leads, so the dark condition comes after it`() {
-            #expect(joined("@media print") == "@media print and (prefers-color-scheme: dark)")
-            #expect(
-                joined("@media only screen and (min-width: 832px)")
-                    == "@media only screen and (min-width: 832px) and (prefers-color-scheme: dark)"
-            )
-        }
-
-        @Test
-        func `each query of a list gets the dark condition`() {
-            #expect(
-                joined("@media print, (min-resolution: 2dppx)")
-                    == "@media print and (prefers-color-scheme: dark), (min-resolution: 2dppx) and (prefers-color-scheme: dark)"
-            )
-        }
-
-        @Test
-        func `a condition with or, or one that starts with not, is put in parentheses`() {
-            #expect(
-                joined("@media (hover: hover) or (pointer: fine)")
-                    == "@media ((hover: hover) or (pointer: fine)) and (prefers-color-scheme: dark)"
-            )
-            #expect(
-                joined("@media not (hover: hover)")
-                    == "@media (not (hover: hover)) and (prefers-color-scheme: dark)"
-            )
-        }
-
-        @Test
-        func `an enclosing rule that is not media leaves the dark query alone`() {
-            #expect(joined("@supports (display: grid)") == "@media (prefers-color-scheme: dark)")
-        }
-    }
-}
-
-extension `Dark Scheme Tests` {
-    @Suite
-    struct `Rendering Inside A Media Query` {
-
-        @Test
-        func `a colour pair inside print keeps print for its dark value`() throws {
+        func `a colour pair inside print stays under print alone`() throws {
             let html = try String(
                 HTML.Document {
-                    tag("p").css.media(.print) {
-                        $0.color(DarkModeColor(light: .named(.black), dark: .named(.white)))
-                    }
+                    tag("p").css.media(.print) { $0.color(Self.pair) }
+                }
+            )
+            #expect(html.contains("@media print{"))
+            #expect(html.contains("color:light-dark(black, white)"))
+            #expect(!html.contains("prefers-color-scheme"))
+        }
+
+        @Test
+        func `a border pair is one declaration with the colour as light-dark`() throws {
+            let html = try String(
+                HTML.Document { tag("p").css.border(width: .px(1), color: Self.pair) }
+            )
+            #expect(html.contains("light-dark(black, white)"))
+            #expect(!html.contains("prefers-color-scheme"))
+        }
+
+        @Test
+        func `a single colour declares one plain value`() throws {
+            let html = try String(HTML.Document { tag("p").css.color(DarkModeColor(.named(.black))) })
+            #expect(html.contains("color:black"))
+            #expect(!html.contains("light-dark"))
+        }
+
+        @Test
+        func `a colour pair describes itself as a valid CSS value`() {
+            #expect(Self.pair.description == "light-dark(black, white)")
+            #expect(Self.pair.opacity(0.5).value.description.hasPrefix("light-dark(rgba(0, 0, 0, 0.5), "))
+        }
+
+        @Test
+        func `a dark modifier inside print joins the two queries`() throws {
+            let html = try String(
+                HTML.Document {
+                    tag("p").css.media(.print) { $0.dark { $0.opacity(0.5) } }
                 }
             )
             #expect(html.contains("@media print and (prefers-color-scheme: dark)"))
-            #expect(!html.contains("(prefers-color-scheme: dark) and print"))
-        }
-
-        @Test
-        func `a border pair inside a breakpoint keeps the breakpoint for its dark value`() throws {
-            let html = try String(
-                HTML.Document {
-                    tag("p").css.media(.desktop) {
-                        $0.border(width: .px(1), color: DarkModeColor(light: .named(.black), dark: .named(.white)))
-                    }
-                }
-            )
-            #expect(html.contains("@media only screen and (min-width: 832px) and (prefers-color-scheme: dark)"))
-        }
-
-        @Test
-        func `a single colour declares one value and no dark rule`() throws {
-            let html = try String(HTML.Document { tag("p").css.color(DarkModeColor(.named(.black))) })
-            #expect(!html.contains("prefers-color-scheme"))
         }
     }
 }

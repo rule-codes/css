@@ -265,6 +265,9 @@ extension CSS_Standard::Color.Value {
         )
 
         switch self {
+        case .lightDark(let light, let dark):
+            return .lightDark(light.opacity(alpha), dark.opacity(alpha))
+
         case .rgb(let r, let g, let b):
             return .rgba(r, g, b, clampedAlpha)
 
@@ -374,6 +377,9 @@ extension CSS_Standard::Color.Value {
         }
 
         switch self {
+        case .lightDark(let light, let dark):
+            return .lightDark(light.adjustBrightness(by: percent), dark.adjustBrightness(by: percent))
+
         case .rgb(let r, let g, let b):
             return .rgb(adjustComponent(r), adjustComponent(g), adjustComponent(b))
 

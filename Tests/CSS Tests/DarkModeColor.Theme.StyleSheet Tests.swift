@@ -17,7 +17,7 @@ extension `DarkModeColor.Theme.StyleSheet Tests` {
 
             #expect(!css.contains("#fff33"))
 
-            let expected = theme.white.light.opacity(0.2).description
+            let expected = theme.white.opacity(0.2).description
             #expect(css.contains("--color-white-translucent: \(expected);"))
         }
 
@@ -29,11 +29,9 @@ extension `DarkModeColor.Theme.StyleSheet Tests` {
                 dark: .rgba(40, 50, 60, 0.5)
             )
             let css = theme.stylesheet.description
-
-            let expectedLight = theme.gray.light.opacity(0.2).description
-            let expectedDark = theme.gray.dark.opacity(0.2).description
-            #expect(css.contains("--color-gray-translucent: \(expectedLight);"))
-            #expect(css.contains("--color-gray-translucent: \(expectedDark);"))
+            #expect(
+                css.contains("--color-gray-translucent: light-dark(rgba(10, 20, 30, 0.2), rgba(40, 50, 60, 0.2));")
+            )
         }
 
         @Test
@@ -44,8 +42,7 @@ extension `DarkModeColor.Theme.StyleSheet Tests` {
 
             let expectedLight = theme.blue.light.opacity(0.2).description
             let expectedDark = theme.blue.dark.opacity(0.2).description
-            #expect(css.contains("--color-blue-translucent: \(expectedLight);"))
-            #expect(css.contains("--color-blue-translucent: \(expectedDark);"))
+            #expect(css.contains("--color-blue-translucent: light-dark(\(expectedLight), \(expectedDark));"))
         }
     }
 }
@@ -74,61 +71,42 @@ extension `DarkModeColor.Theme.StyleSheet Tests` {
     struct `Manual Light And Dark Override` {
 
         @Test
-        func `one colour pair is written in all three places, each with its color scheme`() {
+        func `one colour pair is one light-dark value, and data-theme sets the scheme`() {
             let override = DarkModeColor.Theme.StyleSheet.override([
                 (name: "accent", color: DarkModeColor(light: .named(.white), dark: .named(.black)))
             ])
 
             #expect(
-                override == """
-                    :root {
-                        color-scheme: light dark;
-                        --accent: white;
-                    }
-
-                    @media (prefers-color-scheme: dark) {
-                        :root:not([data-theme="light"]) {
-                            --accent: black;
-                        }
-                    }
-
-                    :root[data-theme="light"] {
-                        color-scheme: light;
-                    }
-
-                    :root[data-theme="dark"] {
-                        color-scheme: dark;
-                        --accent: black;
-                    }
+                W3C.CSS.Stylesheet.Formatter.readable(W3C.CSS.Stylesheet(override)) == """
+                    :root { color-scheme: light dark; --accent: light-dark(white, black); }
+                    :root[data-theme="light"] { color-scheme: light; }
+                    :root[data-theme="dark"] { color-scheme: dark; }
                     """
             )
         }
 
         @Test
-        func `the theme stylesheet writes the override for its colour pairs`() {
+        func `the theme stylesheet declares each colour pair once, before the utility classes`() {
             var theme = DarkModeColor.Theme.default
             theme.text.primary = DarkModeColor(
                 light: .rgb(red: 1, green: 2, blue: 3),
                 dark: .rgb(red: 4, green: 5, blue: 6)
             )
             let css = theme.stylesheet.description
-            let light = "--text-primary: \(theme.text.primary.light.description);"
-            let dark = "--text-primary: \(theme.text.primary.dark.description);"
+            let declaration = "--text-primary: light-dark(rgb(1, 2, 3), rgb(4, 5, 6));"
 
-            let root = css.range(of: ":root {")!
-            let media = css.range(of: "@media (prefers-color-scheme: dark) {")!
-            let notLight = css.range(of: ":root:not([data-theme=\"light\"]) {")!
-            let forcedDark = css.range(of: ":root[data-theme=\"dark\"] {")!
-            let lightDeclaration = css.range(of: light)!
+            #expect(css.hasPrefix(":root { color-scheme: light dark;"))
+            #expect(css.ranges(of: declaration).count == 1)
+            #expect(css.contains(".text-primary { color: var(--text-primary); }"))
+            #expect(css.contains(".bg-elevated { background-color: var(--background-elevated); }"))
+            #expect(css.contains(".border-error { border-color: var(--border-error); }"))
+            #expect(!css.contains("prefers-color-scheme"))
+        }
 
-            #expect(root.upperBound < lightDeclaration.lowerBound)
-            #expect(lightDeclaration.upperBound < media.lowerBound)
-            #expect(media.upperBound < notLight.lowerBound)
-            #expect(notLight.upperBound < forcedDark.lowerBound)
-            #expect(css.ranges(of: light).count == 1)
-            #expect(css.ranges(of: dark).count == 2)
-            #expect(css.range(of: dark, range: notLight.upperBound..<forcedDark.lowerBound) != nil)
-            #expect(css.range(of: dark, range: forcedDark.upperBound..<css.endIndex) != nil)
+        @Test
+        func `the theme stylesheet has a minified form`() {
+            let css = W3C.CSS.Stylesheet.Formatter()(DarkModeColor.Theme.default.stylesheet.sheet)
+            #expect(css.contains(":root[data-theme=\"dark\"]{color-scheme:dark}.text-primary{color:var(--text-primary)}"))
         }
     }
 }

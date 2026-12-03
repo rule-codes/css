@@ -3,6 +3,8 @@ public import CSS_Standard
 import HTML_Rendering
 
 extension HTML.CSS {
+    /// The border on the sides it names, all four where it names none. A dark-mode colour is
+    /// written as one `light-dark()` value, so each side is one declaration.
     @inlinable
     @discardableResult
     @CSS_HTML_Rendering::CSS.Builder
@@ -10,36 +12,19 @@ extension HTML.CSS {
         _ border: Border?
     ) -> HTML.CSS<some HTML.View> {
         if let border {
-
-            let borderStyle =
-                "\(border.width?.description ?? "") \(border.style?.description ?? "")"
-            let lightColor = border.color?.light.description ?? ""
-            let darkColor = border.color?.dark.description ?? ""
-            let isSingleColor = border.color?.isSingleColor ?? true
+            let value = [border.width?.description, border.style?.description, border.color?.value.description]
+                .compactMap { $0 }
+                .joined(separator: " ")
             let sides: Swift.Set<Border.Side> = border.sides ?? .init(Border.Side.allCases)
-            let isAllSides = sides.count == Border.Side.allCases.count
 
-            if isAllSides {
-
-                if isSingleColor {
-                    base.inlineStyle(
-                        RawProperty<W3C_CSS_Backgrounds.Border>("\(borderStyle) \(lightColor)")
-                    )
-                } else {
-                    base.inlineStyle(
-                        light: RawProperty<W3C_CSS_Backgrounds.Border>("\(borderStyle) \(lightColor)"),
-                        dark: RawProperty<W3C_CSS_Backgrounds.Border>("\(borderStyle) \(darkColor)")
-                    )
-                }
+            if sides.count == Border.Side.allCases.count {
+                base.inlineStyle(RawProperty<W3C_CSS_Backgrounds.Border>(value))
             } else {
-
-                borderSidesView(
-                    sides: sides,
-                    borderStyle: borderStyle,
-                    lightColor: lightColor,
-                    darkColor: darkColor,
-                    isSingleColor: isSingleColor
-                )
+                base
+                    .inlineStyle(sides.contains(.top) ? RawProperty<BorderTop>(value) : nil)
+                    .inlineStyle(sides.contains(.right) ? RawProperty<BorderRight>(value) : nil)
+                    .inlineStyle(sides.contains(.bottom) ? RawProperty<BorderBottom>(value) : nil)
+                    .inlineStyle(sides.contains(.left) ? RawProperty<BorderLeft>(value) : nil)
             }
         } else {
             base
@@ -55,80 +40,6 @@ extension HTML.CSS {
         color: DarkModeColor? = nil
     ) -> HTML.CSS<some HTML.View> {
         self.border(Border(sides: .init(sides), width: width, style: style, color: color))
-    }
-}
-
-extension HTML.CSS {
-
-    @usableFromInline
-    @CSS_HTML_Rendering::CSS.Builder
-    func borderSidesView(
-        sides: Swift.Set<Border.Side>,
-        borderStyle: String,
-        lightColor: String,
-        darkColor: String,
-        isSingleColor: Bool
-    ) -> HTML.CSS<some HTML.View> {
-        base
-            .applyBorderSide(
-                shouldApply: sides.contains(Border.Side.top),
-                property: BorderTop.self,
-                borderStyle: borderStyle,
-                lightColor: lightColor,
-                darkColor: darkColor,
-                isSingleColor: isSingleColor
-            )
-            .applyBorderSide(
-                shouldApply: sides.contains(Border.Side.right),
-                property: BorderRight.self,
-                borderStyle: borderStyle,
-                lightColor: lightColor,
-                darkColor: darkColor,
-                isSingleColor: isSingleColor
-            )
-            .applyBorderSide(
-                shouldApply: sides.contains(Border.Side.bottom),
-                property: BorderBottom.self,
-                borderStyle: borderStyle,
-                lightColor: lightColor,
-                darkColor: darkColor,
-                isSingleColor: isSingleColor
-            )
-            .applyBorderSide(
-                shouldApply: sides.contains(Border.Side.left),
-                property: BorderLeft.self,
-                borderStyle: borderStyle,
-                lightColor: lightColor,
-                darkColor: darkColor,
-                isSingleColor: isSingleColor
-            )
-    }
-}
-
-extension HTML.View {
-
-    @inlinable
-    @HTML.Builder
-    func applyBorderSide<P: W3C_CSS_Shared.Property>(
-        shouldApply: Bool,
-        property: P.Type,
-        borderStyle: String,
-        lightColor: String,
-        darkColor: String,
-        isSingleColor: Bool
-    ) -> some HTML.View {
-        if shouldApply {
-            if isSingleColor {
-                self.inlineStyle(RawProperty<P>("\(borderStyle) \(lightColor)"))
-            } else {
-                self.inlineStyle(
-                    light: RawProperty<P>("\(borderStyle) \(lightColor)"),
-                    dark: RawProperty<P>("\(borderStyle) \(darkColor)")
-                )
-            }
-        } else {
-            self
-        }
     }
 }
 

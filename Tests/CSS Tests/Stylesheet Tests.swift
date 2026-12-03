@@ -55,6 +55,59 @@ struct `Stylesheet Tests` {
         }
         #expect(sheet.rules.count == 3)
     }
+
+    @Test
+    func `a declaration under a modifier becomes a rule nested in the rule`() {
+        let rule = W3C.CSS.Rule(.class(Name.row)) {
+            $0.opacity(0)
+                .hover { $0.opacity(1) }
+                .media(.print) { $0.display(.none) }
+        }
+        #expect(
+            W3C.CSS.Stylesheet.Formatter()(rule)
+                == ".row{opacity:0;&:hover{opacity:1}@media print{display:none}}"
+        )
+        #expect(
+            W3C.CSS.Stylesheet.Formatter.readable(rule)
+                == ".row { opacity: 0;\n  &:hover { opacity: 1; }\n  @media print { display: none; }\n}"
+        )
+    }
+
+    @Test
+    func `a hover under a media query nests the one in the other`() {
+        let rule = W3C.CSS.Rule(.class(Name.row)) { $0.media(.print) { $0.hover { $0.opacity(1) } } }
+        #expect(W3C.CSS.Stylesheet.Formatter()(rule) == ".row{@media print{&:hover{opacity:1}}}")
+    }
+
+    @Test
+    func `a dark-mode colour in a rule is one declaration`() {
+        let rule = W3C.CSS.Rule(.class(Name.row)) {
+            $0.color(DarkModeColor(light: .named(.black), dark: .named(.white)))
+        }
+        #expect(W3C.CSS.Stylesheet.Formatter()(rule) == ".row{color:light-dark(black, white)}")
+    }
+
+    @Test
+    func `charset, import and namespace move to the top, the rest stay in order`() {
+        let sheet = W3C.CSS.Stylesheet {
+            W3C.CSS.Rule(.class(Name.row)) { $0.opacity(1) }
+            W3C_CSS_Syntax.Namespace(uri: "http://www.w3.org/2000/svg")
+            W3C_CSS_Cascade.Layer.declaring("base")
+            W3C_CSS_Syntax.Import("a.css")
+            W3C_CSS_Syntax.CharSet.utf8
+            W3C.CSS.Rule(.class(Name.label)) { $0.opacity(0) }
+        }
+        #expect(
+            sheet.rules.map { W3C.CSS.Stylesheet.Formatter()($0) } == [
+                "@charset \"UTF-8\";",
+                "@layer base;",
+                "@import url(\"a.css\");",
+                "@namespace url(\"http://www.w3.org/2000/svg\");",
+                ".row{opacity:1}",
+                ".label{opacity:0}",
+            ]
+        )
+    }
 }
 
 @Suite
@@ -63,7 +116,7 @@ struct `Overload Tests` {
     @Test
     func `a colour by name takes the form that follows dark mode`() throws {
         let html = try String(HTML.Document { tag("p").css.color(.red) })
-        #expect(html.contains("prefers-color-scheme: dark"))
+        #expect(html.contains("color:light-dark("))
     }
 
     @Test

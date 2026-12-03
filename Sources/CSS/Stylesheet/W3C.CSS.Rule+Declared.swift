@@ -4,11 +4,62 @@ public import HTML_Rendering_Core
 
 extension W3C.CSS.Rule {
     /// A style rule whose declarations are written with the same `.css` chain a view styles itself with.
+    ///
+    /// A declaration written under a modifier keeps it, as a rule nested in this one (CSS Nesting
+    /// Module Level 1): `.hover { }` gives `&:hover { }`, `.media(.print) { }` gives
+    /// `@media print { }`, and a modifier inside another gives the one nested in the other. The
+    /// declarations of one modifier share one nested rule, in the order the modifiers are first written.
     public init<Declarations: __CSSDeclared>(
         _ selectors: W3C.CSS.Selector...,
         declarations: (HTML.CSS<HTML.Empty>) -> Declarations
     ) {
-        self = .style(.init(.init(selectors), declarations(HTML.Empty().css).declarations))
+        let declared = declarations(HTML.Empty().css).declared
+        self = .style(
+            .init(
+                .init(selectors),
+                declared.filter(\.isContextFree).map(\.declaration),
+                rules: Self.nested(declared.filter { !$0.isContextFree })
+            )
+        )
+    }
+
+    /// One nested rule for each context the declarations were written in.
+    static func nested(_ declared: [HTML.Style.Declared]) -> [W3C.CSS.Rule] {
+        struct Context: Hashable {
+            let atRule: HTML.AtRule?
+            let selector: HTML.Selector?
+            let pseudo: HTML.Pseudo?
+        }
+        var order: [Context] = []
+        var groups: [Context: [W3C_CSS_Shared.Declaration]] = [:]
+        for item in declared {
+            let context = Context(atRule: item.atRule, selector: item.selector, pseudo: item.pseudo)
+            if groups[context] == nil { order.append(context) }
+            groups[context, default: []].append(item.declaration)
+        }
+        return order.map { context in
+            let declarations = groups[context] ?? []
+            let style: W3C.CSS.Rule? =
+                context.selector == nil && context.pseudo == nil
+                ? nil
+                : .qualified(
+                    .init(
+                        (context.selector.map { $0.rawValue + " " } ?? "") + "&" + (context.pseudo?.rawValue ?? ""),
+                        declarations
+                    )
+                )
+            guard let atRule = context.atRule else { return style ?? .style(.nesting, declarations) }
+            let (name, prelude) = Self.head(atRule)
+            return .at(.init(name, prelude, style.map { .rules([$0]) } ?? .declarations(declarations)))
+        }
+    }
+
+    /// An at-rule's name and prelude: `@media print` is `media` and `print`.
+    static func head(_ atRule: HTML.AtRule) -> (name: String, prelude: String) {
+        if let media = atRule.media { return (W3C_CSS_MediaQueries.Media.identifier, media.prelude) }
+        let text = atRule.rawValue.drop(while: { $0 == "@" })
+        let name = text.prefix(while: { $0 != " " })
+        return (String(name), String(text.dropFirst(name.count).drop(while: { $0 == " " })))
     }
 
     /// The `@keyframes` rule: a named animation whose keyframes are made with `keyframe`.
@@ -19,12 +70,13 @@ extension W3C.CSS.Rule {
         .keyframes(name, keyframes())
     }
 
-    /// One keyframe, declared with the same `.css` chain as a style rule.
+    /// One keyframe, declared with the same `.css` chain as a style rule. A keyframe cannot hold
+    /// nested rules, so a declaration written under a modifier is left out.
     public static func keyframe<Declarations: __CSSDeclared>(
         _ selectors: W3C_CSS_Animations.Keyframes.KeyframeSelector...,
         declarations: (HTML.CSS<HTML.Empty>) -> Declarations
     ) -> Self {
-        .keyframe(selectors, declarations(HTML.Empty().css).declarations)
+        .keyframe(selectors, declarations(HTML.Empty().css).declared.filter(\.isContextFree).map(\.declaration))
     }
 
     /// A conditional group rule: the rules hold where the media query does.

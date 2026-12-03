@@ -27,40 +27,30 @@ extension HTML.CSS {
     @discardableResult
     public func color(
         _ darkModeColor: DarkModeColor
-    ) -> HTML.CSS<some HTML.View> {
-        HTML.CSS<_>(
-            base: base.inlineStyle(
-                light: W3C_CSS_Color.Color.color(darkModeColor.light),
-                dark: W3C_CSS_Color.Color.color(darkModeColor.dark)
-            )
-        )
+    ) -> HTML.CSS<HTML.Styled<Base, W3C_CSS_Color.Color>> {
+        inlineStyle(W3C_CSS_Color.Color.color(darkModeColor.value))
     }
 
     @discardableResult
     public func color(
         light: CSS_Standard::Color.Value,
         dark: CSS_Standard::Color.Value
-    ) -> HTML.CSS<some HTML.View> {
+    ) -> HTML.CSS<HTML.Styled<Base, W3C_CSS_Color.Color>> {
         color(DarkModeColor(light: light, dark: dark))
     }
 
     @discardableResult
     public func backgroundColor(
         _ darkModeColor: DarkModeColor
-    ) -> HTML.CSS<some HTML.View> {
-        HTML.CSS<_>(
-            base: base.inlineStyle(
-                light: W3C_CSS_Backgrounds.BackgroundColor.color(darkModeColor.light),
-                dark: W3C_CSS_Backgrounds.BackgroundColor.color(darkModeColor.dark)
-            )
-        )
+    ) -> HTML.CSS<HTML.Styled<Base, W3C_CSS_Backgrounds.BackgroundColor>> {
+        inlineStyle(W3C_CSS_Backgrounds.BackgroundColor.color(darkModeColor.value))
     }
 
     @discardableResult
     public func backgroundColor(
         light: CSS_Standard::Color.Value,
         dark: CSS_Standard::Color.Value
-    ) -> HTML.CSS<some HTML.View> {
+    ) -> HTML.CSS<HTML.Styled<Base, W3C_CSS_Backgrounds.BackgroundColor>> {
         backgroundColor(DarkModeColor(light: light, dark: dark))
     }
 
@@ -69,13 +59,8 @@ extension HTML.CSS {
         width: W3C_CSS_Backgrounds.BorderWidth,
         style: W3C_CSS_Values::LineStyle,
         color: DarkModeColor
-    ) -> HTML.CSS<some HTML.View> {
-        HTML.CSS<_>(
-            base: base.inlineStyle(
-                light: W3C_CSS_Backgrounds.Border(width: width, style: style, color: color.light),
-                dark: W3C_CSS_Backgrounds.Border(width: width, style: style, color: color.dark)
-            )
-        )
+    ) -> HTML.CSS<HTML.Styled<Base, W3C_CSS_Backgrounds.Border>> {
+        inlineStyle(W3C_CSS_Backgrounds.Border(width: width, style: style, color: color.value))
     }
 }
 
@@ -84,20 +69,15 @@ extension HTML.CSS {
     @discardableResult
     public func accentColor(
         _ darkModeColor: DarkModeColor
-    ) -> HTML.CSS<some HTML.View> {
-        HTML.CSS<_>(
-            base: base.inlineStyle(
-                light: CSS_Standard::AccentColor.color(darkModeColor.light),
-                dark: CSS_Standard::AccentColor.color(darkModeColor.dark)
-            )
-        )
+    ) -> HTML.CSS<HTML.Styled<Base, CSS_Standard::AccentColor>> {
+        inlineStyle(CSS_Standard::AccentColor.color(darkModeColor.value))
     }
 
     @discardableResult
     public func accentColor(
         light: CSS_Standard::Color.Value,
         dark: CSS_Standard::Color.Value
-    ) -> HTML.CSS<some HTML.View> {
+    ) -> HTML.CSS<HTML.Styled<Base, CSS_Standard::AccentColor>> {
         accentColor(DarkModeColor(light: light, dark: dark))
     }
 }
@@ -107,20 +87,15 @@ extension HTML.CSS {
     @discardableResult
     public func borderBlockColor(
         _ darkModeColor: DarkModeColor
-    ) -> HTML.CSS<some HTML.View> {
-        HTML.CSS<_>(
-            base: base.inlineStyle(
-                light: CSS_Standard::BorderBlockColor.color(darkModeColor.light),
-                dark: CSS_Standard::BorderBlockColor.color(darkModeColor.dark)
-            )
-        )
+    ) -> HTML.CSS<HTML.Styled<Base, CSS_Standard::BorderBlockColor>> {
+        inlineStyle(CSS_Standard::BorderBlockColor.color(darkModeColor.value))
     }
 
     @discardableResult
     public func borderBlockColor(
         light: CSS_Standard::Color.Value,
         dark: CSS_Standard::Color.Value
-    ) -> HTML.CSS<some HTML.View> {
+    ) -> HTML.CSS<HTML.Styled<Base, CSS_Standard::BorderBlockColor>> {
         borderBlockColor(DarkModeColor(light: light, dark: dark))
     }
 }
@@ -130,20 +105,15 @@ extension HTML.CSS {
     @discardableResult
     public func borderBlockEndColor(
         _ darkModeColor: DarkModeColor
-    ) -> HTML.CSS<some HTML.View> {
-        HTML.CSS<_>(
-            base: base.inlineStyle(
-                light: CSS_Standard::BorderBlockEndColor.color(darkModeColor.light),
-                dark: CSS_Standard::BorderBlockEndColor.color(darkModeColor.dark)
-            )
-        )
+    ) -> HTML.CSS<HTML.Styled<Base, CSS_Standard::BorderBlockEndColor>> {
+        inlineStyle(CSS_Standard::BorderBlockEndColor.color(darkModeColor.value))
     }
 
     @discardableResult
     public func borderBlockEndColor(
         light: CSS_Standard::Color.Value,
         dark: CSS_Standard::Color.Value
-    ) -> HTML.CSS<some HTML.View> {
+    ) -> HTML.CSS<HTML.Styled<Base, CSS_Standard::BorderBlockEndColor>> {
         borderBlockEndColor(DarkModeColor(light: light, dark: dark))
     }
 }
@@ -153,20 +123,15 @@ extension HTML.CSS {
     @discardableResult
     public func borderBlockStartColor(
         _ darkModeColor: DarkModeColor
-    ) -> HTML.CSS<some HTML.View> {
-        HTML.CSS<_>(
-            base: base.inlineStyle(
-                light: CSS_Standard::BorderBlockStartColor.color(darkModeColor.light),
-                dark: CSS_Standard::BorderBlockStartColor.color(darkModeColor.dark)
-            )
-        )
+    ) -> HTML.CSS<HTML.Styled<Base, CSS_Standard::BorderBlockStartColor>> {
+        inlineStyle(CSS_Standard::BorderBlockStartColor.color(darkModeColor.value))
     }
 
     @discardableResult
     public func borderBlockStartColor(
         light: CSS_Standard::Color.Value,
         dark: CSS_Standard::Color.Value
-    ) -> HTML.CSS<some HTML.View> {
+    ) -> HTML.CSS<HTML.Styled<Base, CSS_Standard::BorderBlockStartColor>> {
         borderBlockStartColor(DarkModeColor(light: light, dark: dark))
     }
 }
@@ -176,20 +141,15 @@ extension HTML.CSS {
     @discardableResult
     public func borderBottomColor(
         _ darkModeColor: DarkModeColor
-    ) -> HTML.CSS<some HTML.View> {
-        HTML.CSS<_>(
-            base: base.inlineStyle(
-                light: CSS_Standard::BorderBottomColor.color(darkModeColor.light),
-                dark: CSS_Standard::BorderBottomColor.color(darkModeColor.dark)
-            )
-        )
+    ) -> HTML.CSS<HTML.Styled<Base, CSS_Standard::BorderBottomColor>> {
+        inlineStyle(CSS_Standard::BorderBottomColor.color(darkModeColor.value))
     }
 
     @discardableResult
     public func borderBottomColor(
         light: CSS_Standard::Color.Value,
         dark: CSS_Standard::Color.Value
-    ) -> HTML.CSS<some HTML.View> {
+    ) -> HTML.CSS<HTML.Styled<Base, CSS_Standard::BorderBottomColor>> {
         borderBottomColor(DarkModeColor(light: light, dark: dark))
     }
 }
@@ -199,20 +159,15 @@ extension HTML.CSS {
     @discardableResult
     public func borderColor(
         _ darkModeColor: DarkModeColor
-    ) -> HTML.CSS<some HTML.View> {
-        HTML.CSS<_>(
-            base: base.inlineStyle(
-                light: CSS_Standard::BorderColor.color(darkModeColor.light),
-                dark: CSS_Standard::BorderColor.color(darkModeColor.dark)
-            )
-        )
+    ) -> HTML.CSS<HTML.Styled<Base, CSS_Standard::BorderColor>> {
+        inlineStyle(CSS_Standard::BorderColor.color(darkModeColor.value))
     }
 
     @discardableResult
     public func borderColor(
         light: CSS_Standard::Color.Value,
         dark: CSS_Standard::Color.Value
-    ) -> HTML.CSS<some HTML.View> {
+    ) -> HTML.CSS<HTML.Styled<Base, CSS_Standard::BorderColor>> {
         borderColor(DarkModeColor(light: light, dark: dark))
     }
 }
@@ -222,20 +177,15 @@ extension HTML.CSS {
     @discardableResult
     public func borderInlineColor(
         _ darkModeColor: DarkModeColor
-    ) -> HTML.CSS<some HTML.View> {
-        HTML.CSS<_>(
-            base: base.inlineStyle(
-                light: CSS_Standard::BorderInlineColor.color(darkModeColor.light),
-                dark: CSS_Standard::BorderInlineColor.color(darkModeColor.dark)
-            )
-        )
+    ) -> HTML.CSS<HTML.Styled<Base, CSS_Standard::BorderInlineColor>> {
+        inlineStyle(CSS_Standard::BorderInlineColor.color(darkModeColor.value))
     }
 
     @discardableResult
     public func borderInlineColor(
         light: CSS_Standard::Color.Value,
         dark: CSS_Standard::Color.Value
-    ) -> HTML.CSS<some HTML.View> {
+    ) -> HTML.CSS<HTML.Styled<Base, CSS_Standard::BorderInlineColor>> {
         borderInlineColor(DarkModeColor(light: light, dark: dark))
     }
 }
@@ -245,20 +195,15 @@ extension HTML.CSS {
     @discardableResult
     public func borderInlineEndColor(
         _ darkModeColor: DarkModeColor
-    ) -> HTML.CSS<some HTML.View> {
-        HTML.CSS<_>(
-            base: base.inlineStyle(
-                light: CSS_Standard::BorderInlineEndColor.color(darkModeColor.light),
-                dark: CSS_Standard::BorderInlineEndColor.color(darkModeColor.dark)
-            )
-        )
+    ) -> HTML.CSS<HTML.Styled<Base, CSS_Standard::BorderInlineEndColor>> {
+        inlineStyle(CSS_Standard::BorderInlineEndColor.color(darkModeColor.value))
     }
 
     @discardableResult
     public func borderInlineEndColor(
         light: CSS_Standard::Color.Value,
         dark: CSS_Standard::Color.Value
-    ) -> HTML.CSS<some HTML.View> {
+    ) -> HTML.CSS<HTML.Styled<Base, CSS_Standard::BorderInlineEndColor>> {
         borderInlineEndColor(DarkModeColor(light: light, dark: dark))
     }
 }
@@ -268,20 +213,15 @@ extension HTML.CSS {
     @discardableResult
     public func borderInlineStartColor(
         _ darkModeColor: DarkModeColor
-    ) -> HTML.CSS<some HTML.View> {
-        HTML.CSS<_>(
-            base: base.inlineStyle(
-                light: CSS_Standard::BorderInlineStartColor.color(darkModeColor.light),
-                dark: CSS_Standard::BorderInlineStartColor.color(darkModeColor.dark)
-            )
-        )
+    ) -> HTML.CSS<HTML.Styled<Base, CSS_Standard::BorderInlineStartColor>> {
+        inlineStyle(CSS_Standard::BorderInlineStartColor.color(darkModeColor.value))
     }
 
     @discardableResult
     public func borderInlineStartColor(
         light: CSS_Standard::Color.Value,
         dark: CSS_Standard::Color.Value
-    ) -> HTML.CSS<some HTML.View> {
+    ) -> HTML.CSS<HTML.Styled<Base, CSS_Standard::BorderInlineStartColor>> {
         borderInlineStartColor(DarkModeColor(light: light, dark: dark))
     }
 }
@@ -291,20 +231,15 @@ extension HTML.CSS {
     @discardableResult
     public func borderLeftColor(
         _ darkModeColor: DarkModeColor
-    ) -> HTML.CSS<some HTML.View> {
-        HTML.CSS<_>(
-            base: base.inlineStyle(
-                light: CSS_Standard::BorderLeftColor.color(darkModeColor.light),
-                dark: CSS_Standard::BorderLeftColor.color(darkModeColor.dark)
-            )
-        )
+    ) -> HTML.CSS<HTML.Styled<Base, CSS_Standard::BorderLeftColor>> {
+        inlineStyle(CSS_Standard::BorderLeftColor.color(darkModeColor.value))
     }
 
     @discardableResult
     public func borderLeftColor(
         light: CSS_Standard::Color.Value,
         dark: CSS_Standard::Color.Value
-    ) -> HTML.CSS<some HTML.View> {
+    ) -> HTML.CSS<HTML.Styled<Base, CSS_Standard::BorderLeftColor>> {
         borderLeftColor(DarkModeColor(light: light, dark: dark))
     }
 }
@@ -314,20 +249,15 @@ extension HTML.CSS {
     @discardableResult
     public func borderRightColor(
         _ darkModeColor: DarkModeColor
-    ) -> HTML.CSS<some HTML.View> {
-        HTML.CSS<_>(
-            base: base.inlineStyle(
-                light: CSS_Standard::BorderRightColor.color(darkModeColor.light),
-                dark: CSS_Standard::BorderRightColor.color(darkModeColor.dark)
-            )
-        )
+    ) -> HTML.CSS<HTML.Styled<Base, CSS_Standard::BorderRightColor>> {
+        inlineStyle(CSS_Standard::BorderRightColor.color(darkModeColor.value))
     }
 
     @discardableResult
     public func borderRightColor(
         light: CSS_Standard::Color.Value,
         dark: CSS_Standard::Color.Value
-    ) -> HTML.CSS<some HTML.View> {
+    ) -> HTML.CSS<HTML.Styled<Base, CSS_Standard::BorderRightColor>> {
         borderRightColor(DarkModeColor(light: light, dark: dark))
     }
 }
@@ -337,20 +267,15 @@ extension HTML.CSS {
     @discardableResult
     public func borderTopColor(
         _ darkModeColor: DarkModeColor
-    ) -> HTML.CSS<some HTML.View> {
-        HTML.CSS<_>(
-            base: base.inlineStyle(
-                light: CSS_Standard::BorderTopColor.color(darkModeColor.light),
-                dark: CSS_Standard::BorderTopColor.color(darkModeColor.dark)
-            )
-        )
+    ) -> HTML.CSS<HTML.Styled<Base, CSS_Standard::BorderTopColor>> {
+        inlineStyle(CSS_Standard::BorderTopColor.color(darkModeColor.value))
     }
 
     @discardableResult
     public func borderTopColor(
         light: CSS_Standard::Color.Value,
         dark: CSS_Standard::Color.Value
-    ) -> HTML.CSS<some HTML.View> {
+    ) -> HTML.CSS<HTML.Styled<Base, CSS_Standard::BorderTopColor>> {
         borderTopColor(DarkModeColor(light: light, dark: dark))
     }
 }
@@ -360,20 +285,15 @@ extension HTML.CSS {
     @discardableResult
     public func caretColor(
         _ darkModeColor: DarkModeColor
-    ) -> HTML.CSS<some HTML.View> {
-        HTML.CSS<_>(
-            base: base.inlineStyle(
-                light: CSS_Standard::CaretColor.color(darkModeColor.light),
-                dark: CSS_Standard::CaretColor.color(darkModeColor.dark)
-            )
-        )
+    ) -> HTML.CSS<HTML.Styled<Base, CSS_Standard::CaretColor>> {
+        inlineStyle(CSS_Standard::CaretColor.color(darkModeColor.value))
     }
 
     @discardableResult
     public func caretColor(
         light: CSS_Standard::Color.Value,
         dark: CSS_Standard::Color.Value
-    ) -> HTML.CSS<some HTML.View> {
+    ) -> HTML.CSS<HTML.Styled<Base, CSS_Standard::CaretColor>> {
         caretColor(DarkModeColor(light: light, dark: dark))
     }
 }
@@ -383,20 +303,15 @@ extension HTML.CSS {
     @discardableResult
     public func columnRuleColor(
         _ darkModeColor: DarkModeColor
-    ) -> HTML.CSS<some HTML.View> {
-        HTML.CSS<_>(
-            base: base.inlineStyle(
-                light: CSS_Standard::ColumnRuleColor.color(darkModeColor.light),
-                dark: CSS_Standard::ColumnRuleColor.color(darkModeColor.dark)
-            )
-        )
+    ) -> HTML.CSS<HTML.Styled<Base, CSS_Standard::ColumnRuleColor>> {
+        inlineStyle(CSS_Standard::ColumnRuleColor.color(darkModeColor.value))
     }
 
     @discardableResult
     public func columnRuleColor(
         light: CSS_Standard::Color.Value,
         dark: CSS_Standard::Color.Value
-    ) -> HTML.CSS<some HTML.View> {
+    ) -> HTML.CSS<HTML.Styled<Base, CSS_Standard::ColumnRuleColor>> {
         columnRuleColor(DarkModeColor(light: light, dark: dark))
     }
 }
@@ -406,20 +321,15 @@ extension HTML.CSS {
     @discardableResult
     public func fill(
         _ darkModeColor: DarkModeColor
-    ) -> HTML.CSS<some HTML.View> {
-        HTML.CSS<_>(
-            base: base.inlineStyle(
-                light: CSS_Standard::Fill.color(darkModeColor.light),
-                dark: CSS_Standard::Fill.color(darkModeColor.dark)
-            )
-        )
+    ) -> HTML.CSS<HTML.Styled<Base, CSS_Standard::Fill>> {
+        inlineStyle(CSS_Standard::Fill.color(darkModeColor.value))
     }
 
     @discardableResult
     public func fill(
         light: CSS_Standard::Color.Value,
         dark: CSS_Standard::Color.Value
-    ) -> HTML.CSS<some HTML.View> {
+    ) -> HTML.CSS<HTML.Styled<Base, CSS_Standard::Fill>> {
         fill(DarkModeColor(light: light, dark: dark))
     }
 }
@@ -429,20 +339,15 @@ extension HTML.CSS {
     @discardableResult
     public func floodColor(
         _ darkModeColor: DarkModeColor
-    ) -> HTML.CSS<some HTML.View> {
-        HTML.CSS<_>(
-            base: base.inlineStyle(
-                light: CSS_Standard::FloodColor.color(darkModeColor.light),
-                dark: CSS_Standard::FloodColor.color(darkModeColor.dark)
-            )
-        )
+    ) -> HTML.CSS<HTML.Styled<Base, CSS_Standard::FloodColor>> {
+        inlineStyle(CSS_Standard::FloodColor.color(darkModeColor.value))
     }
 
     @discardableResult
     public func floodColor(
         light: CSS_Standard::Color.Value,
         dark: CSS_Standard::Color.Value
-    ) -> HTML.CSS<some HTML.View> {
+    ) -> HTML.CSS<HTML.Styled<Base, CSS_Standard::FloodColor>> {
         floodColor(DarkModeColor(light: light, dark: dark))
     }
 }
@@ -452,20 +357,15 @@ extension HTML.CSS {
     @discardableResult
     public func lightingColor(
         _ darkModeColor: DarkModeColor
-    ) -> HTML.CSS<some HTML.View> {
-        HTML.CSS<_>(
-            base: base.inlineStyle(
-                light: CSS_Standard::LightingColor.color(darkModeColor.light),
-                dark: CSS_Standard::LightingColor.color(darkModeColor.dark)
-            )
-        )
+    ) -> HTML.CSS<HTML.Styled<Base, CSS_Standard::LightingColor>> {
+        inlineStyle(CSS_Standard::LightingColor.color(darkModeColor.value))
     }
 
     @discardableResult
     public func lightingColor(
         light: CSS_Standard::Color.Value,
         dark: CSS_Standard::Color.Value
-    ) -> HTML.CSS<some HTML.View> {
+    ) -> HTML.CSS<HTML.Styled<Base, CSS_Standard::LightingColor>> {
         lightingColor(DarkModeColor(light: light, dark: dark))
     }
 }
@@ -475,20 +375,15 @@ extension HTML.CSS {
     @discardableResult
     public func outlineColor(
         _ darkModeColor: DarkModeColor
-    ) -> HTML.CSS<some HTML.View> {
-        HTML.CSS<_>(
-            base: base.inlineStyle(
-                light: CSS_Standard::OutlineColor.color(darkModeColor.light),
-                dark: CSS_Standard::OutlineColor.color(darkModeColor.dark)
-            )
-        )
+    ) -> HTML.CSS<HTML.Styled<Base, CSS_Standard::OutlineColor>> {
+        inlineStyle(CSS_Standard::OutlineColor.color(darkModeColor.value))
     }
 
     @discardableResult
     public func outlineColor(
         light: CSS_Standard::Color.Value,
         dark: CSS_Standard::Color.Value
-    ) -> HTML.CSS<some HTML.View> {
+    ) -> HTML.CSS<HTML.Styled<Base, CSS_Standard::OutlineColor>> {
         outlineColor(DarkModeColor(light: light, dark: dark))
     }
 }
@@ -498,20 +393,15 @@ extension HTML.CSS {
     @discardableResult
     public func stopColor(
         _ darkModeColor: DarkModeColor
-    ) -> HTML.CSS<some HTML.View> {
-        HTML.CSS<_>(
-            base: base.inlineStyle(
-                light: CSS_Standard::StopColor.color(darkModeColor.light),
-                dark: CSS_Standard::StopColor.color(darkModeColor.dark)
-            )
-        )
+    ) -> HTML.CSS<HTML.Styled<Base, CSS_Standard::StopColor>> {
+        inlineStyle(CSS_Standard::StopColor.color(darkModeColor.value))
     }
 
     @discardableResult
     public func stopColor(
         light: CSS_Standard::Color.Value,
         dark: CSS_Standard::Color.Value
-    ) -> HTML.CSS<some HTML.View> {
+    ) -> HTML.CSS<HTML.Styled<Base, CSS_Standard::StopColor>> {
         stopColor(DarkModeColor(light: light, dark: dark))
     }
 }
@@ -521,20 +411,15 @@ extension HTML.CSS {
     @discardableResult
     public func stroke(
         _ darkModeColor: DarkModeColor
-    ) -> HTML.CSS<some HTML.View> {
-        HTML.CSS<_>(
-            base: base.inlineStyle(
-                light: CSS_Standard::Stroke.color(darkModeColor.light),
-                dark: CSS_Standard::Stroke.color(darkModeColor.dark)
-            )
-        )
+    ) -> HTML.CSS<HTML.Styled<Base, CSS_Standard::Stroke>> {
+        inlineStyle(CSS_Standard::Stroke.color(darkModeColor.value))
     }
 
     @discardableResult
     public func stroke(
         light: CSS_Standard::Color.Value,
         dark: CSS_Standard::Color.Value
-    ) -> HTML.CSS<some HTML.View> {
+    ) -> HTML.CSS<HTML.Styled<Base, CSS_Standard::Stroke>> {
         stroke(DarkModeColor(light: light, dark: dark))
     }
 }
@@ -544,20 +429,15 @@ extension HTML.CSS {
     @discardableResult
     public func textDecorationColor(
         _ darkModeColor: DarkModeColor
-    ) -> HTML.CSS<some HTML.View> {
-        HTML.CSS<_>(
-            base: base.inlineStyle(
-                light: CSS_Standard::TextDecorationColor.color(darkModeColor.light),
-                dark: CSS_Standard::TextDecorationColor.color(darkModeColor.dark)
-            )
-        )
+    ) -> HTML.CSS<HTML.Styled<Base, CSS_Standard::TextDecorationColor>> {
+        inlineStyle(CSS_Standard::TextDecorationColor.color(darkModeColor.value))
     }
 
     @discardableResult
     public func textDecorationColor(
         light: CSS_Standard::Color.Value,
         dark: CSS_Standard::Color.Value
-    ) -> HTML.CSS<some HTML.View> {
+    ) -> HTML.CSS<HTML.Styled<Base, CSS_Standard::TextDecorationColor>> {
         textDecorationColor(DarkModeColor(light: light, dark: dark))
     }
 }
@@ -567,20 +447,15 @@ extension HTML.CSS {
     @discardableResult
     public func textEmphasisColor(
         _ darkModeColor: DarkModeColor
-    ) -> HTML.CSS<some HTML.View> {
-        HTML.CSS<_>(
-            base: base.inlineStyle(
-                light: CSS_Standard::TextEmphasisColor.color(darkModeColor.light),
-                dark: CSS_Standard::TextEmphasisColor.color(darkModeColor.dark)
-            )
-        )
+    ) -> HTML.CSS<HTML.Styled<Base, CSS_Standard::TextEmphasisColor>> {
+        inlineStyle(CSS_Standard::TextEmphasisColor.color(darkModeColor.value))
     }
 
     @discardableResult
     public func textEmphasisColor(
         light: CSS_Standard::Color.Value,
         dark: CSS_Standard::Color.Value
-    ) -> HTML.CSS<some HTML.View> {
+    ) -> HTML.CSS<HTML.Styled<Base, CSS_Standard::TextEmphasisColor>> {
         textEmphasisColor(DarkModeColor(light: light, dark: dark))
     }
 }

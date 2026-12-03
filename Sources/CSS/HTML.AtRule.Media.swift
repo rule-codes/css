@@ -14,7 +14,7 @@ extension HTML.AtRule.Media {
     public static let portrait = Self(W3C_CSS_MediaQueries.Media.portrait)
 
     /// Two or more device pixels to a CSS pixel (Media Queries Level 4, section 5.3).
-    public static let retina = Self(W3C_CSS_MediaQueries.Media.minResolution(.dppx(2)))
+    public static let retina = Self(W3C_CSS_MediaQueries.Media.retina)
 
     public static let smallMobile = Self(W3C_CSS_MediaQueries.Media.smallMobile)
     public static let largeMobile = Self(W3C_CSS_MediaQueries.Media.largeMobile)

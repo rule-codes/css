@@ -35,7 +35,7 @@ extension W3C.CSS.Stylesheet.Formatter {
     static func minified(_ rule: W3C.CSS.Rule) -> String {
         switch rule {
         case .style(let rule):
-            rule.selectors.selectors.map(tight).joined(separator: ",") + block(rule.declarations)
+            rule.selectors.selectors.map(tight).joined(separator: ",") + block(rule.declarations, rule.rules)
         case .qualified(let rule):
             rule.prelude + block(rule.declarations)
         case .at(let rule):
@@ -51,8 +51,12 @@ extension W3C.CSS.Stylesheet.Formatter {
         }
     }
 
-    static func block(_ declarations: [W3C_CSS_Shared.Declaration]) -> String {
-        "{" + declarations.map(\.description).joined(separator: ";") + "}"
+    /// Declarations separated by semicolons, then nested rules; a semicolon ends the last
+    /// declaration only where a nested rule follows it.
+    static func block(_ declarations: [W3C_CSS_Shared.Declaration], _ rules: [W3C.CSS.Rule] = []) -> String {
+        let separator = declarations.isEmpty || rules.isEmpty ? "" : ";"
+        return "{" + declarations.map(\.description).joined(separator: ";") + separator
+            + rules.map(minified).joined() + "}"
     }
 
     /// A selector with nothing around its combinators: `a>b`, and one space for a descendant.

@@ -44,16 +44,12 @@ struct `DarkModeColor Tests` {
     }
 
     @Test
-    func `Color description includes media queries for different light and dark`() {
+    func `Color description is one light-dark value for different light and dark`() {
         let color = DarkModeColor(
             light: .hex("FF0000"),
             dark: .hex("00FF00")
         )
-        let description = color.description
-        #expect(description.contains("@media (prefers-color-scheme: light)"))
-        #expect(description.contains("#FF0000"))
-        #expect(description.contains("@media (prefers-color-scheme: dark)"))
-        #expect(description.contains("#00FF00"))
+        #expect(color.description == "light-dark(#FF0000, #00FF00)")
     }
 
     @Test

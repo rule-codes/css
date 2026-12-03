@@ -33,6 +33,14 @@ extension DarkModeColor {
 
     @inlinable
     public var isSingleColor: Bool { light == dark }
+
+    /// The colour as one CSS value: `light-dark(light, dark)` (CSS Color Level 5, section 13), or the
+    /// light colour where the two are the same. Which one a browser uses follows the element's
+    /// `color-scheme`; the theme stylesheet sets it on the root, and `data-theme` chooses one.
+    @inlinable
+    public var value: CSS_Standard::Color.Value {
+        isSingleColor ? light : .lightDark(light, dark)
+    }
 }
 
 extension DarkModeColor {
@@ -98,12 +106,6 @@ extension CSS_Standard::Color.Value {
 }
 
 extension DarkModeColor: CustomStringConvertible {
-    public var description: String {
-        guard !isSingleColor else {
-            return light.description
-        }
-        let attribute = CSS_Standard::Color.property
-        return
-            "@media (prefers-color-scheme: light) { \(attribute):\(light) } @media (prefers-color-scheme: dark) { \(attribute):\(dark) }"
-    }
+    /// The colour as CSS writes it: see `value`.
+    public var description: String { value.description }
 }
