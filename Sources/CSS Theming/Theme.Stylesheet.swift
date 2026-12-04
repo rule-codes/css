@@ -151,7 +151,7 @@ extension DarkModeColor.Theme.StyleSheet {
         return [
             .style(
                 root,
-                [scheme(.schemes([.light, .dark], only: false))]
+                [scheme(.schemes([.light, .dark], override: .allowed))]
                     + variables.map {
                         W3C.CSS.Declaration(
                             name: .init(W3C.CSSOM.DashedIdent($0.name)),
