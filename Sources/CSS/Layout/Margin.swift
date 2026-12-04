@@ -1,6 +1,6 @@
 public import CSS_HTML_Rendering
-import W3C_CSS
 import HTML_Rendering
+import W3C_CSS
 
 extension W3C.CSS.Margin {
     public typealias Variant = Side
@@ -24,15 +24,11 @@ extension WHATWG.HTML.CSS {
                 base.inlineStyle(
                     W3C.CSS.Margin.all(top)
                 )
-            }
-
-            else if top == bottom && right == left {
+            } else if top == bottom && right == left {
                 base.inlineStyle(
                     W3C.CSS.Margin.verticalHorizontal(top, right)
                 )
-            }
-
-            else {
+            } else {
                 base.inlineStyle(
                     W3C.CSS.Margin.sides(
                         .lengthPercentage(top),
@@ -42,9 +38,7 @@ extension WHATWG.HTML.CSS {
                     )
                 )
             }
-        }
-
-        else {
+        } else {
             base
                 .inlineStyle(top.map { W3C.CSS.MarginTop.lengthPercentage($0) })
                 .inlineStyle(right.map { W3C.CSS.MarginRight.lengthPercentage($0) })

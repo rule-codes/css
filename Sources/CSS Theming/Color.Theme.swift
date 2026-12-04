@@ -1,5 +1,5 @@
-import W3C_CSS
 import Synchronization
+import W3C_CSS
 
 extension DarkModeColor {
     public struct Theme: Sendable {

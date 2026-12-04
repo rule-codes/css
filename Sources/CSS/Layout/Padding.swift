@@ -1,6 +1,6 @@
 public import CSS_HTML_Rendering
-import W3C_CSS
 import HTML_Rendering
+import W3C_CSS
 
 extension W3C.CSS.Padding {
     public typealias Variant = Side
@@ -24,22 +24,16 @@ extension WHATWG.HTML.CSS {
                 base.inlineStyle(
                     W3C.CSS.Padding.all(top)
                 )
-            }
-
-            else if top == bottom && right == left {
+            } else if top == bottom && right == left {
                 base.inlineStyle(
                     W3C.CSS.Padding.verticalHorizontal(top, right)
                 )
-            }
-
-            else {
+            } else {
                 base.inlineStyle(
                     W3C.CSS.Padding.sides(top, right, bottom, left)
                 )
             }
-        }
-
-        else {
+        } else {
             base
                 .inlineStyle(top.map { W3C.CSS.PaddingTop.lengthPercentage($0) })
                 .inlineStyle(right.map { W3C.CSS.PaddingRight.lengthPercentage($0) })

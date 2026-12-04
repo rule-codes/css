@@ -1,6 +1,6 @@
 public import CSS_HTML_Rendering
-public import W3C_CSS
 import HTML_Rendering
+public import W3C_CSS
 
 /// A list's markers. `reset` removes them and the indent a browser gives lists, which its default
 /// style sheet sets as `padding-inline-start` (HTML, section 15.3.8), whichever way the text runs.

@@ -1,6 +1,6 @@
 public import CSS_HTML_Rendering
-public import W3C_CSS
 public import HTML_Rendering_Core
+public import W3C_CSS
 
 extension W3C.CSS.Rule {
     /// A style rule whose declarations are written with the same `.css` chain a view styles itself with.

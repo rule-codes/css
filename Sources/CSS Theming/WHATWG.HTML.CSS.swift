@@ -1,6 +1,6 @@
 public import CSS_HTML_Rendering
-public import W3C_CSS
 import HTML_Rendering
+public import W3C_CSS
 
 extension WHATWG.HTML.CSS {
     /// The border on the sides it names, all four where it names none. A dark-mode colour is

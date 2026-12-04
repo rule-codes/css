@@ -1,5 +1,5 @@
-import W3C_CSS
 import Synchronization
+import W3C_CSS
 
 extension Font {
     public struct Defaults: Sendable {
