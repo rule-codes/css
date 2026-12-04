@@ -1,6 +1,6 @@
 public import CSS_HTML_Rendering
 import HTML_Rendering
-public import W3C_CSS
+import W3C_CSS
 
 extension WHATWG.HTML.CSS {
     /// The border on the sides it names, all four where it names none. A dark-mode colour is
@@ -44,6 +44,7 @@ extension WHATWG.HTML.CSS {
 }
 
 extension WHATWG.HTML.CSS {
+    @available(*, deprecated, message: "rewrite: border([.top], width: $0, style: $1, color: $2)")
     @inlinable
     @discardableResult
     public func borderTop(
@@ -54,6 +55,7 @@ extension WHATWG.HTML.CSS {
         self.border([.top], width: width, style: style, color: color)
     }
 
+    @available(*, deprecated, message: "rewrite: border([.bottom], width: $0, style: $1, color: $2)")
     @inlinable
     @discardableResult
     public func borderBottom(
@@ -64,6 +66,7 @@ extension WHATWG.HTML.CSS {
         self.border([.bottom], width: width, style: style, color: color)
     }
 
+    @available(*, deprecated, message: "rewrite: border([.left], width: $0, style: $1, color: $2)")
     @inlinable
     @discardableResult
     public func borderLeft(
@@ -74,6 +77,7 @@ extension WHATWG.HTML.CSS {
         self.border([.left], width: width, style: style, color: color)
     }
 
+    @available(*, deprecated, message: "rewrite: border([.right], width: $0, style: $1, color: $2)")
     @inlinable
     @discardableResult
     public func borderRight(

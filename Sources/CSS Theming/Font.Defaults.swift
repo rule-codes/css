@@ -81,7 +81,7 @@ extension Font {
 }
 
 extension Font {
-    public static func body(_ size: BodySize) -> Font {
+    public static func body(_ size: Size) -> Font {
         switch size {
         case .small: .caption
         case .regular: .body
@@ -221,49 +221,47 @@ extension Font.Defaults {
 
 extension Font.Defaults {
 
+    /// Runs `operation` with `font` as the current presets, for the current task and its child tasks.
+    public static func with<R, Failure: Swift.Error>(
+        _ font: Font.Defaults,
+        operation: () throws(Failure) -> R
+    ) throws(Failure) -> R {
+        try $_scoped.withValue(font) { Result { () throws(Failure) -> R in try operation() } }.get()
+    }
+
+    nonisolated(nonsending)
+        public static func with<R, Failure: Swift.Error>(
+            _ font: Font.Defaults,
+            operation: nonisolated(nonsending) () async throws(Failure) -> R
+        ) async throws(Failure) -> R
+    {
+        try await $_scoped.withValue(font) { () async -> Result<R, Failure> in
+            do throws(Failure) {
+                return .success(try await operation())
+            } catch {
+                return .failure(error)
+            }
+        }
+        .get()
+    }
+}
+
+extension Font.Defaults {
+    @available(*, deprecated, renamed: "with(_:operation:)")
     public static func withValue<R, Failure: Swift.Error>(
         _ font: Font.Defaults,
         operation: () throws(Failure) -> R
     ) throws(Failure) -> R {
-
-        let result: Result<R, Failure>
-
-        do {
-            result = .success(try $_scoped.withValue(font, operation: operation))
-        } catch {
-            guard let failure = error as? Failure else {
-                fatalError(
-                    "TaskLocal.withValue rethrew an error that was not \(Failure.self); "
-                        + "operation is the sole throwing source and is typed throws(Failure), "
-                        + "so this invariant should be unreachable."
-                )
-            }
-            result = .failure(failure)
-        }
-        return try result.get()
+        try with(font, operation: operation)
     }
 
+    @available(*, deprecated, renamed: "with(_:operation:)")
     nonisolated(nonsending)
         public static func withValue<R, Failure: Swift.Error>(
             _ font: Font.Defaults,
             operation: nonisolated(nonsending) () async throws(Failure) -> R
         ) async throws(Failure) -> R
     {
-
-        let result: Result<R, Failure>
-
-        do {
-            result = .success(try await $_scoped.withValue(font, operation: operation))
-        } catch {
-            guard let failure = error as? Failure else {
-                fatalError(
-                    "TaskLocal.withValue rethrew an error that was not \(Failure.self); "
-                        + "operation is the sole throwing source and is typed throws(Failure), "
-                        + "so this invariant should be unreachable."
-                )
-            }
-            result = .failure(failure)
-        }
-        return try result.get()
+        try await with(font, operation: operation)
     }
 }

@@ -18,7 +18,6 @@ let package = Package(
             name: "CSS Theming Foundation Integration",
             targets: ["CSS Theming Foundation Integration"]
         ),
-        .library(name: "CSS Test Support", targets: ["CSS Test Support"]),
     ],
     dependencies: [
         .package(
@@ -30,35 +29,6 @@ let package = Package(
             branch: "main"
         ),
         .package(url: "https://github.com/rule-codes/html-render", branch: "main"),
-        .package(url: "https://github.com/rule-codes/memory", branch: "main", traits: ["Lock", "Map", "Shared", "Cursor"]),
-        .package(url: "https://github.com/rule-codes/storage", branch: "main", traits: ["Generational", "Memory"]),
-        .package(url: "https://github.com/rule-codes/ascii", branch: "main", traits: ["Coder", "Parser", "Serializer"]),
-        .package(url: "https://github.com/rule-codes/coder", branch: "main", traits: ["Carrier", "Map"]),
-        .package(url: "https://github.com/rule-codes/ratio", branch: "main", traits: ["Ordinal", "Difference"]),
-        .package(url: "https://github.com/rule-codes/span", branch: "main", traits: ["Iterator", "Byte"]),
-        .package(url: "https://github.com/rule-codes/finite", branch: "main", traits: ["Tagged"]),
-        .package(url: "https://github.com/rule-codes/point", branch: "main", traits: ["Affine", "Tagged"]),
-        .package(url: "https://github.com/rule-codes/displacement", branch: "main", traits: ["Tagged"]),
-        .package(url: "https://github.com/rule-codes/affine", branch: "main", traits: ["Tagged", "Vector"]),
-        .package(url: "https://github.com/rule-codes/binary", branch: "main", traits: ["Serializer"]),
-        .package(url: "https://github.com/rule-codes/collection", branch: "main", traits: ["Repetition", "Search"]),
-        .package(url: "https://github.com/rule-codes/coordinate", branch: "main", traits: ["Tagged"]),
-        .package(url: "https://github.com/rule-codes/cyclic", branch: "main", traits: ["Index", "Tagged"]),
-        .package(url: "https://github.com/rule-codes/difference", branch: "main", traits: ["Tagged"]),
-        .package(url: "https://github.com/rule-codes/formatter", branch: "main", traits: ["Conversions", "Number", "Radix", "Tagged"]),
-        .package(url: "https://github.com/rule-codes/geometry", branch: "main", traits: ["Affine"]),
-        .package(url: "https://github.com/rule-codes/iterator", branch: "main", traits: ["Repetition", "Search"]),
-        .package(
-            url: "https://github.com/rule-codes/parser",
-            branch: "main",
-            traits: ["Always", "Append", "Choice", "Either", "Iterator", "IteratorLeaves", "Map", "Optic", "Pair", "Predicate", "Product", "Repetition", "Skip"]
-        ),
-        .package(url: "https://github.com/rule-codes/predicate", branch: "main", traits: ["Always"]),
-        .package(url: "https://github.com/rule-codes/renderer", branch: "main"),
-        .package(url: "https://github.com/rule-codes/serializer", branch: "main", traits: ["Always", "Byte", "Either", "Map", "Optic", "Pair", "Repetition"]),
-        .package(url: "https://github.com/rule-codes/text", branch: "main", traits: ["Byte", "Casing"]),
-        .package(url: "https://github.com/rule-codes/time", branch: "main", traits: ["Affine"]),
-        .package(url: "https://github.com/rule-codes/translation", branch: "main", traits: ["Affine"]),
         .package(url: "https://github.com/rule-codes/color", branch: "main", traits: ["W3cCss"]),
         .package(url: "https://github.com/rule-codes/iec-61966", branch: "main"),
         .package(url: "https://github.com/rule-codes/w3c-css", branch: "main"),
@@ -70,6 +40,7 @@ let package = Package(
                 .product(name: "CSS HTML Rendering", package: "css-html-render"),
                 .product(name: "CSS HTML Layout Render", package: "css-html-layout-render"),
                 .product(name: "HTML Rendering", package: "html-render"),
+                .product(name: "HTML Rendering Core", package: "html-render"),
                 .product(name: "W3C CSS", package: "w3c-css"),
                 .product(name: "W3C CSS Values", package: "w3c-css"),
                 .product(name: "Color W3C CSS", package: "color"),
@@ -92,21 +63,18 @@ let package = Package(
             ]
         ),
         .target(
-            name: "CSS Test Support",
+            name: "CSS SwiftUI",
             dependencies: [
-                .target(name: "CSS"),
-                .target(name: "CSS Theming"),
-                .product(name: "HTML Rendering Core Test Support", package: "html-render"),
-            ],
-            path: "Tests/Support"
+                .target(name: "CSS Theming")
+            ]
         ),
         .testTarget(
             name: "CSS Tests",
             dependencies: [
                 .target(name: "CSS"),
-                .target(name: "CSS Test Support"),
                 .target(name: "CSS Theming"),
                 .target(name: "CSS Theming Foundation Integration"),
+                .product(name: "HTML Rendering Core Test Support", package: "html-render"),
             ],
             path: "Tests/CSS Tests"
         ),

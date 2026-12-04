@@ -1,6 +1,6 @@
 public import CSS_HTML_Rendering
 public import HTML_Rendering_Core
-public import W3C_CSS
+import W3C_CSS
 
 extension W3C.CSS.Rule {
     /// A style rule whose declarations are written with the same `.css` chain a view styles itself with.
@@ -57,7 +57,8 @@ extension W3C.CSS.Rule {
     /// An at-rule's name and prelude: `@media print` is `media` and `print`.
     static func head(_ atRule: WHATWG.HTML.AtRule) -> (name: String, prelude: String) {
         if let media = atRule.media { return (W3C.CSS.Media.identifier, media.prelude) }
-        let text = atRule.rawValue.drop(while: { $0 == "@" })
+        let raw = atRule.rawValue
+        let text = raw.drop(while: { $0 == "@" })
         let name = text.prefix(while: { $0 != " " })
         return (String(name), String(text.dropFirst(name.count).drop(while: { $0 == " " })))
     }

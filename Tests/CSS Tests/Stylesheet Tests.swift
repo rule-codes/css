@@ -1,5 +1,6 @@
 import CSS
-import CSS_Test_Support
+import CSS_Theming
+import HTML_Rendering_Core_Test_Support
 import Testing
 
 enum Name: String {
