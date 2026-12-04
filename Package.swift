@@ -68,7 +68,7 @@ let package = Package(
             name: "CSS",
             dependencies: [
                 .product(name: "CSS HTML Rendering", package: "css-html-render"),
-                .product(name: "CSS HTML Layout Rendering", package: "css-html-layout-render"),
+                .product(name: "CSS HTML Layout Render", package: "css-html-layout-render"),
                 .product(name: "HTML Rendering", package: "html-render"),
                 .product(name: "W3C CSS", package: "w3c-css"),
                 .product(name: "W3C CSS Values", package: "w3c-css"),
