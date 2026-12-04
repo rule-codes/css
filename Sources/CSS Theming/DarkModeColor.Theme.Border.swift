@@ -53,7 +53,7 @@ extension DarkModeColor.Theme {
 }
 
 extension DarkModeColor.Theme.Border {
-    @available(*, deprecated, renamed: "init(primary:secondary:tertiary:selected:highlighted:hover:button:error:success:warning:info:neutral:muted:)")
+    @available(*, deprecated, message: "Write muted: .init(info:) after neutral: for infoMuted:.")
     @_disfavoredOverload
     public init(
         primary: DarkModeColor,

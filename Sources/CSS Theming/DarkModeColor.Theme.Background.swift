@@ -60,7 +60,11 @@ extension DarkModeColor.Theme {
 }
 
 extension DarkModeColor.Theme.Background {
-    @available(*, deprecated, renamed: "init(primary:secondary:tertiary:elevated:grouped:selected:highlighted:button:hover:error:success:warning:info:neutral:muted:)")
+    @available(
+        *,
+        deprecated,
+        message: "Write hover: for buttonHover:, and muted: .init(error:success:warning:info:) for the four muted colours."
+    )
     @_disfavoredOverload
     public init(
         primary: DarkModeColor,
