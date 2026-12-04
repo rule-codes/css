@@ -31,7 +31,7 @@ extension W3C.CSS.Rule {
             let pseudo: WHATWG.HTML.Pseudo?
         }
         var order: [Context] = []
-        var groups: [Context: [W3C_CSS_Shared.Declaration]] = [:]
+        var groups: [Context: [W3C.CSS.Declaration]] = [:]
         for item in declared {
             let context = Context(atRule: item.atRule, selector: item.selector, pseudo: item.pseudo)
             if groups[context] == nil { order.append(context) }
@@ -56,7 +56,7 @@ extension W3C.CSS.Rule {
 
     /// An at-rule's name and prelude: `@media print` is `media` and `print`.
     static func head(_ atRule: WHATWG.HTML.AtRule) -> (name: String, prelude: String) {
-        if let media = atRule.media { return (W3C_CSS_MediaQueries.Media.identifier, media.prelude) }
+        if let media = atRule.media { return (W3C.CSS.Media.identifier, media.prelude) }
         let text = atRule.rawValue.drop(while: { $0 == "@" })
         let name = text.prefix(while: { $0 != " " })
         return (String(name), String(text.dropFirst(name.count).drop(while: { $0 == " " })))
@@ -73,7 +73,7 @@ extension W3C.CSS.Rule {
     /// One keyframe, declared with the same `.css` chain as a style rule. A keyframe cannot hold
     /// nested rules, so a declaration written under a modifier is left out.
     public static func keyframe<Declarations: __CSSDeclared>(
-        _ selectors: W3C_CSS_Animations.Keyframes.KeyframeSelector...,
+        _ selectors: W3C.CSS.Keyframes.KeyframeSelector...,
         declarations: (WHATWG.HTML.CSS<WHATWG.HTML.Empty>) -> Declarations
     ) -> Self {
         .keyframe(selectors, declarations(WHATWG.HTML.Empty().css).declared.filter(\.isContextFree).map(\.declaration))
@@ -81,7 +81,7 @@ extension W3C.CSS.Rule {
 
     /// A conditional group rule: the rules hold where the media query does.
     public static func media(
-        _ query: W3C_CSS_MediaQueries.Media,
+        _ query: W3C.CSS.Media,
         @W3C.CSS.Stylesheet.Builder _ rules: () -> [W3C.CSS.Rule]
     ) -> Self {
         .at(.init(query, rules()))
@@ -89,7 +89,7 @@ extension W3C.CSS.Rule {
 
     /// A conditional group rule: the rules hold where the browser supports the condition.
     public static func supports(
-        _ condition: W3C_CSS_Cascade.Supports,
+        _ condition: W3C.CSS.Supports,
         @W3C.CSS.Stylesheet.Builder _ rules: () -> [W3C.CSS.Rule]
     ) -> Self {
         .at(.init(condition, rules()))
@@ -97,7 +97,7 @@ extension W3C.CSS.Rule {
 
     /// A conditional group rule: the rules hold where the nearest matching container meets the query.
     public static func container(
-        _ query: W3C_CSS_Containment.Container,
+        _ query: W3C.CSS.Container,
         @W3C.CSS.Stylesheet.Builder _ rules: () -> [W3C.CSS.Rule]
     ) -> Self {
         .at(.init(query, rules()))
@@ -105,7 +105,7 @@ extension W3C.CSS.Rule {
 
     /// A cascade layer block: the rules go into the named layer, or into an anonymous one.
     public static func layer(
-        _ layer: W3C_CSS_Cascade.Layer = .anonymous,
+        _ layer: W3C.CSS.Layer = .anonymous,
         @W3C.CSS.Stylesheet.Builder _ rules: () -> [W3C.CSS.Rule]
     ) -> Self {
         .at(.init(layer, rules()))
@@ -113,7 +113,7 @@ extension W3C.CSS.Rule {
 
     /// A scoped style rule block: the rules match only between the scope's roots and its limits.
     public static func scope(
-        _ scope: W3C_CSS_Syntax.Scope,
+        _ scope: W3C.CSS.Rule.Scope,
         @W3C.CSS.Stylesheet.Builder _ rules: () -> [W3C.CSS.Rule]
     ) -> Self {
         .at(.init(scope, rules()))
@@ -123,6 +123,6 @@ extension W3C.CSS.Rule {
     public static func startingStyle(
         @W3C.CSS.Stylesheet.Builder _ rules: () -> [W3C.CSS.Rule]
     ) -> Self {
-        .at(.init(W3C_CSS_Transitions.StartingStyle(), rules()))
+        .at(.init(W3C.CSS.StartingStyle(), rules()))
     }
 }

@@ -18,13 +18,13 @@ extension WHATWG.HTML.CSS {
             let sides: Swift.Set<Border.Side> = border.sides ?? .init(Border.Side.allCases)
 
             if sides.count == Border.Side.allCases.count {
-                base.inlineStyle(RawProperty<W3C_CSS_Backgrounds.Border>(value))
+                base.inlineStyle(RawProperty<W3C.CSS.Border>(value))
             } else {
                 base
-                    .inlineStyle(sides.contains(.top) ? RawProperty<BorderTop>(value) : nil)
-                    .inlineStyle(sides.contains(.right) ? RawProperty<BorderRight>(value) : nil)
-                    .inlineStyle(sides.contains(.bottom) ? RawProperty<BorderBottom>(value) : nil)
-                    .inlineStyle(sides.contains(.left) ? RawProperty<BorderLeft>(value) : nil)
+                    .inlineStyle(sides.contains(.top) ? RawProperty<W3C.CSS.BorderTop>(value) : nil)
+                    .inlineStyle(sides.contains(.right) ? RawProperty<W3C.CSS.BorderRight>(value) : nil)
+                    .inlineStyle(sides.contains(.bottom) ? RawProperty<W3C.CSS.BorderBottom>(value) : nil)
+                    .inlineStyle(sides.contains(.left) ? RawProperty<W3C.CSS.BorderLeft>(value) : nil)
             }
         } else {
             base
@@ -35,8 +35,8 @@ extension WHATWG.HTML.CSS {
     @discardableResult
     public func border(
         _ sides: [Border.Side] = Border.Side.allCases,
-        width: BorderWidth? = nil,
-        style: W3C_CSS::LineStyle? = .solid,
+        width: W3C.CSS.BorderWidth? = nil,
+        style: W3C.CSS.LineStyle? = .solid,
         color: DarkModeColor? = nil
     ) -> WHATWG.HTML.CSS<some WHATWG.HTML.View> {
         self.border(Border(sides: .init(sides), width: width, style: style, color: color))
@@ -47,8 +47,8 @@ extension WHATWG.HTML.CSS {
     @inlinable
     @discardableResult
     public func borderTop(
-        width: BorderWidth? = nil,
-        style: W3C_CSS::LineStyle? = .solid,
+        width: W3C.CSS.BorderWidth? = nil,
+        style: W3C.CSS.LineStyle? = .solid,
         color: DarkModeColor? = nil
     ) -> WHATWG.HTML.CSS<some WHATWG.HTML.View> {
         self.border([.top], width: width, style: style, color: color)
@@ -57,8 +57,8 @@ extension WHATWG.HTML.CSS {
     @inlinable
     @discardableResult
     public func borderBottom(
-        width: BorderWidth? = nil,
-        style: W3C_CSS::LineStyle? = .solid,
+        width: W3C.CSS.BorderWidth? = nil,
+        style: W3C.CSS.LineStyle? = .solid,
         color: DarkModeColor? = nil
     ) -> WHATWG.HTML.CSS<some WHATWG.HTML.View> {
         self.border([.bottom], width: width, style: style, color: color)
@@ -67,8 +67,8 @@ extension WHATWG.HTML.CSS {
     @inlinable
     @discardableResult
     public func borderLeft(
-        width: BorderWidth? = nil,
-        style: W3C_CSS::LineStyle? = .solid,
+        width: W3C.CSS.BorderWidth? = nil,
+        style: W3C.CSS.LineStyle? = .solid,
         color: DarkModeColor? = nil
     ) -> WHATWG.HTML.CSS<some WHATWG.HTML.View> {
         self.border([.left], width: width, style: style, color: color)
@@ -77,8 +77,8 @@ extension WHATWG.HTML.CSS {
     @inlinable
     @discardableResult
     public func borderRight(
-        width: BorderWidth? = nil,
-        style: W3C_CSS::LineStyle? = .solid,
+        width: W3C.CSS.BorderWidth? = nil,
+        style: W3C.CSS.LineStyle? = .solid,
         color: DarkModeColor? = nil
     ) -> WHATWG.HTML.CSS<some WHATWG.HTML.View> {
         self.border([.right], width: width, style: style, color: color)

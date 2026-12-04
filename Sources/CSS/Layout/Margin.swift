@@ -2,7 +2,7 @@ public import CSS_HTML_Rendering
 import W3C_CSS
 import HTML_Rendering
 
-extension Margin {
+extension W3C.CSS.Margin {
     public typealias Variant = Side
 }
 
@@ -12,29 +12,29 @@ extension WHATWG.HTML.CSS {
     @inlinable
     @CSS_HTML_Rendering::CSS.Builder
     public func margin(
-        top: LengthPercentage? = nil,
-        right: LengthPercentage? = nil,
-        bottom: LengthPercentage? = nil,
-        left: LengthPercentage? = nil
+        top: W3C.CSS.LengthPercentage? = nil,
+        right: W3C.CSS.LengthPercentage? = nil,
+        bottom: W3C.CSS.LengthPercentage? = nil,
+        left: W3C.CSS.LengthPercentage? = nil
     ) -> WHATWG.HTML.CSS<some WHATWG.HTML.View> {
 
         if let top, let right, let bottom, let left {
 
             if top == right && right == bottom && bottom == left {
                 base.inlineStyle(
-                    Margin.all(top)
+                    W3C.CSS.Margin.all(top)
                 )
             }
 
             else if top == bottom && right == left {
                 base.inlineStyle(
-                    Margin.verticalHorizontal(top, right)
+                    W3C.CSS.Margin.verticalHorizontal(top, right)
                 )
             }
 
             else {
                 base.inlineStyle(
-                    Margin.sides(
+                    W3C.CSS.Margin.sides(
                         .lengthPercentage(top),
                         .lengthPercentage(right),
                         .lengthPercentage(bottom),
@@ -46,10 +46,10 @@ extension WHATWG.HTML.CSS {
 
         else {
             base
-                .inlineStyle(top.map { MarginTop.lengthPercentage($0) })
-                .inlineStyle(right.map { MarginRight.lengthPercentage($0) })
-                .inlineStyle(bottom.map { MarginBottom.lengthPercentage($0) })
-                .inlineStyle(left.map { MarginLeft.lengthPercentage($0) })
+                .inlineStyle(top.map { W3C.CSS.MarginTop.lengthPercentage($0) })
+                .inlineStyle(right.map { W3C.CSS.MarginRight.lengthPercentage($0) })
+                .inlineStyle(bottom.map { W3C.CSS.MarginBottom.lengthPercentage($0) })
+                .inlineStyle(left.map { W3C.CSS.MarginLeft.lengthPercentage($0) })
         }
     }
 
@@ -57,24 +57,24 @@ extension WHATWG.HTML.CSS {
     @inlinable
     @CSS_HTML_Rendering::CSS.Builder
     public func margin(
-        vertical: LengthPercentage? = nil,
-        horizontal: LengthPercentage? = nil
+        vertical: W3C.CSS.LengthPercentage? = nil,
+        horizontal: W3C.CSS.LengthPercentage? = nil
     ) -> WHATWG.HTML.CSS<some WHATWG.HTML.View> {
 
         if let vertical, let horizontal {
             base.inlineStyle(
-                Margin.verticalHorizontal(vertical, horizontal)
+                W3C.CSS.Margin.verticalHorizontal(vertical, horizontal)
             )
         } else if let vertical {
 
             base
-                .inlineStyle(MarginTop.lengthPercentage(vertical))
-                .inlineStyle(MarginBottom.lengthPercentage(vertical))
+                .inlineStyle(W3C.CSS.MarginTop.lengthPercentage(vertical))
+                .inlineStyle(W3C.CSS.MarginBottom.lengthPercentage(vertical))
         } else if let horizontal {
 
             base
-                .inlineStyle(MarginRight.lengthPercentage(horizontal))
-                .inlineStyle(MarginLeft.lengthPercentage(horizontal))
+                .inlineStyle(W3C.CSS.MarginRight.lengthPercentage(horizontal))
+                .inlineStyle(W3C.CSS.MarginLeft.lengthPercentage(horizontal))
         } else {
             base
         }
@@ -84,14 +84,14 @@ extension WHATWG.HTML.CSS {
     @inlinable
     @CSS_HTML_Rendering::CSS.Builder
     public func margin(
-        top: LengthPercentage? = nil,
-        horizontal: LengthPercentage? = nil,
-        bottom: LengthPercentage? = nil
+        top: W3C.CSS.LengthPercentage? = nil,
+        horizontal: W3C.CSS.LengthPercentage? = nil,
+        bottom: W3C.CSS.LengthPercentage? = nil
     ) -> WHATWG.HTML.CSS<some WHATWG.HTML.View> {
 
         if let top, let horizontal, let bottom {
             base.inlineStyle(
-                Margin.topHorizontalBottom(
+                W3C.CSS.Margin.topHorizontalBottom(
                     .lengthPercentage(top),
                     horizontal,
                     .lengthPercentage(bottom)
@@ -100,10 +100,10 @@ extension WHATWG.HTML.CSS {
         } else {
 
             base
-                .inlineStyle(top.map { MarginTop.lengthPercentage($0) })
-                .inlineStyle(horizontal.map { MarginRight.lengthPercentage($0) })
-                .inlineStyle(bottom.map { MarginBottom.lengthPercentage($0) })
-                .inlineStyle(horizontal.map { MarginLeft.lengthPercentage($0) })
+                .inlineStyle(top.map { W3C.CSS.MarginTop.lengthPercentage($0) })
+                .inlineStyle(horizontal.map { W3C.CSS.MarginRight.lengthPercentage($0) })
+                .inlineStyle(bottom.map { W3C.CSS.MarginBottom.lengthPercentage($0) })
+                .inlineStyle(horizontal.map { W3C.CSS.MarginLeft.lengthPercentage($0) })
         }
     }
 }

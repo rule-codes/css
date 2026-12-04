@@ -9,19 +9,19 @@ extension `Color.Value Tests` {
 
         @Test
         func `opacity of a lab color becomes a mix with transparent`() {
-            let color = W3C_CSS_Values::Color.lab(50, 20, 30)
+            let color = W3C.CSS.Color.lab(50, 20, 30)
             #expect(color.opacity(0.25) == .mix(.rectangular(.srgb), color, .transparent, 75))
         }
 
         @Test
         func `lighter of a lab color becomes a mix with white`() {
-            let color = W3C_CSS_Values::Color.lab(50, 20, 30)
+            let color = W3C.CSS.Color.lab(50, 20, 30)
             #expect(color.lighter(by: 0.25) == .mix(.rectangular(.srgb), color, .named(.white), 25))
         }
 
         @Test
         func `darker of a lab color becomes a mix with black`() {
-            let color = W3C_CSS_Values::Color.lab(50, 20, 30)
+            let color = W3C.CSS.Color.lab(50, 20, 30)
             #expect(color.darker(by: 0.5) == .mix(.rectangular(.srgb), color, .named(.black), 50))
         }
     }
@@ -31,12 +31,12 @@ extension `Color.Value Tests` {
 
         @Test
         func `a brightness fraction above one clamps to white`() {
-            #expect(W3C_CSS_Values::Color.rgb(100, 100, 100).lighter(by: 2) == .rgb(255, 255, 255))
+            #expect(W3C.CSS.Color.rgb(100, 100, 100).lighter(by: 2) == .rgb(255, 255, 255))
         }
 
         @Test
         func `a brightness fraction below minus one clamps to black`() {
-            #expect(W3C_CSS_Values::Color.rgb(100, 100, 100).darker(by: 2) == .rgb(0, 0, 0))
+            #expect(W3C.CSS.Color.rgb(100, 100, 100).darker(by: 2) == .rgb(0, 0, 0))
         }
     }
 }

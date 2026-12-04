@@ -91,10 +91,10 @@ struct `Stylesheet Tests` {
     func `charset, import and namespace move to the top, the rest stay in order`() {
         let sheet = W3C.CSS.Stylesheet {
             W3C.CSS.Rule(.class(Name.row)) { $0.opacity(1) }
-            W3C_CSS_Syntax.Namespace(uri: "http://www.w3.org/2000/svg")
-            W3C_CSS_Cascade.Layer.declaring("base")
-            W3C_CSS_Syntax.Import("a.css")
-            W3C_CSS_Syntax.CharSet.utf8
+            W3C.CSS.Namespace(uri: "http://www.w3.org/2000/svg")
+            W3C.CSS.Layer.declaring("base")
+            W3C.CSS.Import("a.css")
+            W3C.CSS.CharSet.utf8
             W3C.CSS.Rule(.class(Name.label)) { $0.opacity(0) }
         }
         #expect(
@@ -157,9 +157,9 @@ struct `At-Rule Tests` {
     @Test
     func `a stylesheet takes the typed at-rules among its rules, in the order written`() {
         let sheet = W3C.CSS.Stylesheet {
-            W3C_CSS_Syntax.Import("reset.css")
-            W3C_CSS_Cascade.Layer.declaring("base", "components")
-            W3C_CSS_Fonts.FontFace().fontFamily("Inter").fontDisplay(.swap)
+            W3C.CSS.Import("reset.css")
+            W3C.CSS.Layer.declaring("base", "components")
+            W3C.CSS.FontFace().fontFamily("Inter").fontDisplay(.swap)
             W3C.CSS.Rule(.class(Name.row)) { $0.opacity(1) }
         }
         #expect(

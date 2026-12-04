@@ -110,8 +110,8 @@ struct `DarkModeColor Color Manipulation Tests` {
         )
         let mapped = color.map { $0.darker(by: 0.3) }
         let manual = DarkModeColor(
-            light: W3C_CSS_Values::Color.hex("FF0000").darker(by: 0.3),
-            dark: W3C_CSS_Values::Color.hex("00FF00").darker(by: 0.3)
+            light: W3C.CSS.Color.hex("FF0000").darker(by: 0.3),
+            dark: W3C.CSS.Color.hex("00FF00").darker(by: 0.3)
         )
         #expect(mapped.light == manual.light)
         #expect(mapped.dark == manual.dark)

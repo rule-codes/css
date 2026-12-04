@@ -3,22 +3,22 @@ public import W3C_CSS
 import HTML_Rendering
 
 public struct Font: Hashable, Sendable {
-    public let family: W3C_CSS::FontFamily
-    public let size: W3C_CSS::FontSize
-    public let stretch: W3C_CSS::FontStretch
-    public let style: W3C_CSS::FontStyle
-    public let variant: W3C_CSS::FontVariant
-    public let weight: W3C_CSS::FontWeight
-    public let lineHeight: W3C_CSS::LineHeight
+    public let family: W3C.CSS.FontFamily
+    public let size: W3C.CSS.FontSize
+    public let stretch: W3C.CSS.FontStretch
+    public let style: W3C.CSS.FontStyle
+    public let variant: W3C.CSS.FontVariant
+    public let weight: W3C.CSS.FontWeight
+    public let lineHeight: W3C.CSS.LineHeight
 
     public init(
-        family: W3C_CSS::FontFamily,
-        size: W3C_CSS::FontSize,
-        stretch: W3C_CSS::FontStretch,
-        style: W3C_CSS::FontStyle,
-        variant: W3C_CSS::FontVariant,
-        weight: W3C_CSS::FontWeight,
-        lineHeight: W3C_CSS::LineHeight
+        family: W3C.CSS.FontFamily,
+        size: W3C.CSS.FontSize,
+        stretch: W3C.CSS.FontStretch,
+        style: W3C.CSS.FontStyle,
+        variant: W3C.CSS.FontVariant,
+        weight: W3C.CSS.FontWeight,
+        lineHeight: W3C.CSS.LineHeight
     ) {
         self.family = family
         self.size = size
@@ -43,18 +43,18 @@ extension WHATWG.HTML.CSS {
                         WHATWG.HTML.Styled<
                             WHATWG.HTML.Styled<
                                 WHATWG.HTML.Styled<
-                                    WHATWG.HTML.Styled<Base, FontFamily>,
-                                    W3C_CSS::FontSize
+                                    WHATWG.HTML.Styled<Base, W3C.CSS.FontFamily>,
+                                    W3C.CSS.FontSize
                                 >,
-                                FontStretch
+                                W3C.CSS.FontStretch
                             >,
-                            FontStyle
+                            W3C.CSS.FontStyle
                         >,
-                        FontVariant
+                        W3C.CSS.FontVariant
                     >,
-                    FontWeight
+                    W3C.CSS.FontWeight
                 >,
-                LineHeight
+                W3C.CSS.LineHeight
             >
         >
     {

@@ -7,7 +7,7 @@ extension `Performance Tests` {
 
         @Test(.timed(threshold: .seconds(2)))
         func `type to string - Color.description 10K times`() {
-            let color = W3C_CSS_Values.Color.rgb(255, 128, 64)
+            let color = W3C.CSS.Color.rgb(255, 128, 64)
             for _ in 0..<10_000 {
                 _ = color.description
             }
@@ -15,7 +15,7 @@ extension `Performance Tests` {
 
         @Test(.timed(threshold: .seconds(2)))
         func `type to string - Length.description 10K times`() {
-            let length = W3C_CSS_Values.Length.px(100)
+            let length = W3C.CSS.Length.px(100)
             for _ in 0..<10_000 {
                 _ = length.description
             }
@@ -23,7 +23,7 @@ extension `Performance Tests` {
 
         @Test(.timed(threshold: .seconds(2)))
         func `type to string - complex Color.description 10K times`() {
-            let color = W3C_CSS_Values.Color.rgba(200, 150, 100, 0.75)
+            let color = W3C.CSS.Color.rgba(200, 150, 100, 0.75)
             for _ in 0..<10_000 {
                 _ = color.description
             }
@@ -55,7 +55,7 @@ extension `Performance Tests` {
 
         @Test(.timed(threshold: .seconds(2)))
         func `full chain - Color → String → Bytes 5K times`() {
-            let color = W3C_CSS_Values.Color.rgb(255, 128, 64)
+            let color = W3C.CSS.Color.rgb(255, 128, 64)
             for _ in 0..<5_000 {
                 let str = color.description
                 _ = Array(str.utf8)
@@ -64,7 +64,7 @@ extension `Performance Tests` {
 
         @Test(.timed(threshold: .seconds(2)))
         func `full chain - Length → String → Bytes 5K times`() {
-            let length = W3C_CSS_Values.Length.px(200)
+            let length = W3C.CSS.Length.px(200)
             for _ in 0..<5_000 {
                 let str = length.description
                 _ = Array(str.utf8)

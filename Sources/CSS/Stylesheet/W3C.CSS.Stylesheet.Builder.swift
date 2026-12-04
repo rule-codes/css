@@ -14,22 +14,22 @@ extension W3C.CSS.Stylesheet {
 
         public static func buildExpression(_ sheet: W3C.CSS.Stylesheet) -> [W3C.CSS.Rule] { sheet.rules }
 
-        public static func buildExpression<Rule: W3C_CSS_Syntax.DescriptorRule>(_ rule: Rule) -> [W3C.CSS.Rule] {
+        public static func buildExpression<Rule: W3C.CSS.DescriptorRule>(_ rule: Rule) -> [W3C.CSS.Rule] {
             [rule.rule]
         }
 
-        public static func buildExpression(_ rule: W3C_CSS_Syntax.CharSet) -> [W3C.CSS.Rule] { [rule.rule] }
+        public static func buildExpression(_ rule: W3C.CSS.CharSet) -> [W3C.CSS.Rule] { [rule.rule] }
 
-        public static func buildExpression(_ rule: W3C_CSS_Syntax.Import) -> [W3C.CSS.Rule] { [rule.rule] }
+        public static func buildExpression(_ rule: W3C.CSS.Import) -> [W3C.CSS.Rule] { [rule.rule] }
 
-        public static func buildExpression(_ rule: W3C_CSS_Syntax.Namespace) -> [W3C.CSS.Rule] { [rule.rule] }
+        public static func buildExpression(_ rule: W3C.CSS.Namespace) -> [W3C.CSS.Rule] { [rule.rule] }
 
         /// The statement that declares the order of layers: `@layer a, b;`.
-        public static func buildExpression(_ rule: W3C_CSS_Cascade.Layer) -> [W3C.CSS.Rule] { [rule.rule] }
+        public static func buildExpression(_ rule: W3C.CSS.Layer) -> [W3C.CSS.Rule] { [rule.rule] }
 
-        public static func buildExpression(_ rule: W3C_CSS_Animations.Keyframes) -> [W3C.CSS.Rule] { [rule.rule] }
+        public static func buildExpression(_ rule: W3C.CSS.Keyframes) -> [W3C.CSS.Rule] { [rule.rule] }
 
-        public static func buildExpression(_ rule: W3C_CSS_Fonts.FontFeatureValues) -> [W3C.CSS.Rule] {
+        public static func buildExpression(_ rule: W3C.CSS.FontFeatureValues) -> [W3C.CSS.Rule] {
             [rule.rule]
         }
 

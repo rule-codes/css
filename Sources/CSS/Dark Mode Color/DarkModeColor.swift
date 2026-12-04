@@ -2,21 +2,21 @@ public import W3C_CSS
 
 public struct DarkModeColor: Sendable, Hashable {
 
-    public let light: W3C_CSS_Values::Color
+    public let light: W3C.CSS.Color
 
-    public let dark: W3C_CSS_Values::Color
+    public let dark: W3C.CSS.Color
 
     @inlinable
     public init(
-        light: W3C_CSS_Values::Color,
-        dark: W3C_CSS_Values::Color? = nil
+        light: W3C.CSS.Color,
+        dark: W3C.CSS.Color? = nil
     ) {
         self.light = light
         self.dark = dark ?? light.darker()
     }
 
     @inlinable
-    public init(_ color: W3C_CSS_Values::Color) {
+    public init(_ color: W3C.CSS.Color) {
         self.light = color
         self.dark = color
     }
@@ -24,7 +24,7 @@ public struct DarkModeColor: Sendable, Hashable {
 
 extension DarkModeColor {
 
-    public static func color(_ color: W3C_CSS_Values.Color) -> DarkModeColor {
+    public static func color(_ color: W3C.CSS.Color) -> DarkModeColor {
         .init(light: color, dark: color)
     }
 }
@@ -38,7 +38,7 @@ extension DarkModeColor {
     /// light colour where the two are the same. Which one a browser uses follows the element's
     /// `color-scheme`; the theme stylesheet sets it on the root, and `data-theme` chooses one.
     @inlinable
-    public var value: W3C_CSS_Values::Color {
+    public var value: W3C.CSS.Color {
         isSingleColor ? light : .lightDark(light, dark)
     }
 }
@@ -47,7 +47,7 @@ extension DarkModeColor {
 
     @inlinable
     public func map(
-        _ transform: (W3C_CSS_Values::Color) -> W3C_CSS_Values::Color
+        _ transform: (W3C.CSS.Color) -> W3C.CSS.Color
     ) -> DarkModeColor {
         DarkModeColor(
             light: transform(light),
@@ -56,7 +56,7 @@ extension DarkModeColor {
     }
 
     @inlinable
-    public func flatMap(_ transform: (W3C_CSS_Values::Color) -> DarkModeColor) -> DarkModeColor {
+    public func flatMap(_ transform: (W3C.CSS.Color) -> DarkModeColor) -> DarkModeColor {
         let lightTransformed = transform(light)
         let darkTransformed = transform(dark)
         return DarkModeColor(
@@ -92,15 +92,15 @@ extension DarkModeColor {
 extension DarkModeColor {
 
     @inlinable
-    public func withDarkColor(_ dark: W3C_CSS_Values::Color) -> DarkModeColor {
+    public func withDarkColor(_ dark: W3C.CSS.Color) -> DarkModeColor {
         DarkModeColor(light: self.light, dark: dark)
     }
 }
 
-extension W3C_CSS_Values::Color {
+extension W3C.CSS.Color {
 
     @inlinable
-    public func withDarkColor(_ dark: W3C_CSS_Values::Color) -> DarkModeColor {
+    public func withDarkColor(_ dark: W3C.CSS.Color) -> DarkModeColor {
         DarkModeColor(light: self, dark: dark)
     }
 }

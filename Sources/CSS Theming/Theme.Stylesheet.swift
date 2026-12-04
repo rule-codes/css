@@ -95,18 +95,18 @@ extension DarkModeColor.Theme.StyleSheet {
         W3C.CSS.Stylesheet {
             Self.override(variables)
             Self.utilities(
-                W3C_CSS_Color.Color.self,
+                W3C.CSS.Color.Property.self,
                 prefix: "text",
                 ["primary", "secondary", "tertiary", "link", "error", "success", "warning"]
             ) { .color(.variable($0)) }
             Self.utilities(
-                W3C_CSS_Backgrounds.BackgroundColor.self,
+                W3C.CSS.BackgroundColor.self,
                 prefix: "bg",
                 variable: "background",
                 ["primary", "secondary", "tertiary", "elevated", "error", "success", "warning"]
             ) { .color(.variable($0)) }
             Self.utilities(
-                W3C_CSS_Backgrounds.BorderColor.self,
+                W3C.CSS.BorderColor.self,
                 prefix: "border",
                 ["primary", "secondary", "tertiary", "error", "success", "warning"]
             ) { .all(.variable($0)) }
@@ -120,15 +120,15 @@ extension DarkModeColor.Theme.StyleSheet {
     }
 
     /// A class `.<prefix>-<role>` for each role, setting the property to `var(--<variable>-<role>)`.
-    private static func utilities<P: W3C_CSS_Shared.Property>(
+    private static func utilities<P: W3C.CSS.Property>(
         _: P.Type,
         prefix: String,
         variable: String? = nil,
         _ roles: [String],
-        _ value: (W3C.CSS.Variable<W3C_CSS_Values.Color>) -> P
+        _ value: (W3C.CSS.Variable<W3C.CSS.Color>) -> P
     ) -> [W3C.CSS.Rule] {
         roles.map { role in
-            let name = W3C.CSS.Variable<W3C_CSS_Values.Color>(W3C.CSSOM.DashedIdent((variable ?? prefix) + "-" + role))
+            let name = W3C.CSS.Variable<W3C.CSS.Color>(W3C.CSSOM.DashedIdent((variable ?? prefix) + "-" + role))
             return .style(.class(prefix + "-" + role), [value(name).declaration])
         }
     }
@@ -147,13 +147,13 @@ extension DarkModeColor.Theme.StyleSheet {
     /// A name is written after `--`, so `"text-primary"` declares `--text-primary`.
     public static func override(_ variables: [(name: String, color: DarkModeColor)]) -> [W3C.CSS.Rule] {
         let root = W3C.CSS.Selector.pseudo(.root)
-        let scheme = { (value: W3C_CSS_Color.ColorScheme) in value.declaration }
+        let scheme = { (value: W3C.CSS.ColorScheme) in value.declaration }
         return [
             .style(
                 root,
                 [scheme(.schemes([.light, .dark], only: false))]
                     + variables.map {
-                        W3C_CSS_Shared.Declaration(
+                        W3C.CSS.Declaration(
                             name: .init(W3C.CSSOM.DashedIdent($0.name)),
                             value: $0.color.value.description
                         )

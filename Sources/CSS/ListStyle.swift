@@ -6,7 +6,7 @@ import HTML_Rendering
 /// style sheet sets as `padding-inline-start` (HTML, section 15.3.8), whichever way the text runs.
 public enum ListStyle: Sendable {
     case reset
-    case cssPropertyTypesListStyle(W3C_CSS::ListStyle)
+    case cssPropertyTypesListStyle(W3C.CSS.ListStyle)
 }
 
 extension WHATWG.HTML.CSS {
@@ -14,17 +14,17 @@ extension WHATWG.HTML.CSS {
     @inlinable
     public func listStyle(
         _ listStyle: ListStyle
-    ) -> WHATWG.HTML.CSS<WHATWG.HTML.Styled<WHATWG.HTML.Styled<Base, W3C_CSS::ListStyle>, PaddingInlineStart>> {
+    ) -> WHATWG.HTML.CSS<WHATWG.HTML.Styled<WHATWG.HTML.Styled<Base, W3C.CSS.ListStyle>, W3C.CSS.PaddingInlineStart>> {
         switch listStyle {
         case .reset:
             self
-                .listStyle(W3C_CSS::ListStyle.none)
+                .listStyle(W3C.CSS.ListStyle.none)
                 .paddingInlineStart(.zero)
 
         case .cssPropertyTypesListStyle(let cssListStyle):
             self
                 .listStyle(cssListStyle)
-                .inlineStyle(PaddingInlineStart?.none)
+                .inlineStyle(W3C.CSS.PaddingInlineStart?.none)
         }
     }
 }

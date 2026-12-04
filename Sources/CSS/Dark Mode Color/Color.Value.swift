@@ -1,6 +1,6 @@
 public import W3C_CSS
 
-extension W3C_CSS_Values::Color {
+extension W3C.CSS.Color {
     public static let gray100 = Self.hex("1a1a1a")
     public static let gray150 = Self.hex("2a2a2a")
     public static let gray200 = Self.hex("3a3a3a")
@@ -20,7 +20,7 @@ extension W3C_CSS_Values::Color {
     public static let gray900 = Self.hex("f5f5f5")
 }
 
-extension W3C_CSS_Values::Color {
+extension W3C.CSS.Color {
     public static let blue100 = Self.hex("001a33")
     public static let blue150 = Self.hex("001f3f")
     public static let blue200 = Self.hex("003366")
@@ -40,7 +40,7 @@ extension W3C_CSS_Values::Color {
     public static let blue900 = Self.hex("f0f8ff")
 }
 
-extension W3C_CSS_Values::Color {
+extension W3C.CSS.Color {
     public static let green100 = Self.hex("002600")
     public static let green150 = Self.hex("003300")
     public static let green200 = Self.hex("004400")
@@ -60,7 +60,7 @@ extension W3C_CSS_Values::Color {
     public static let green900 = Self.hex("f0fff0")
 }
 
-extension W3C_CSS_Values::Color {
+extension W3C.CSS.Color {
     public static let purple100 = Self.hex("1a0026")
     public static let purple150 = Self.hex("2a0033")
     public static let purple200 = Self.hex("3b0044")
@@ -80,7 +80,7 @@ extension W3C_CSS_Values::Color {
     public static let purple900 = Self.hex("f9f0ff")
 }
 
-extension W3C_CSS_Values::Color {
+extension W3C.CSS.Color {
     public static let red100 = Self.hex("260000")
     public static let red150 = Self.hex("330000")
     public static let red200 = Self.hex("440000")
@@ -100,7 +100,7 @@ extension W3C_CSS_Values::Color {
     public static let red900 = Self.hex("fff0f0")
 }
 
-extension W3C_CSS_Values::Color {
+extension W3C.CSS.Color {
     public static let yellow100 = Self.hex("262600")
     public static let yellow150 = Self.hex("333300")
     public static let yellow200 = Self.hex("444400")
@@ -120,7 +120,7 @@ extension W3C_CSS_Values::Color {
     public static let yellow900 = Self.hex("fffff0")
 }
 
-extension W3C_CSS_Values::Color {
+extension W3C.CSS.Color {
     public static let orange100 = Self.hex("261300")
     public static let orange150 = Self.hex("331a00")
     public static let orange200 = Self.hex("442200")
@@ -140,7 +140,7 @@ extension W3C_CSS_Values::Color {
     public static let orange900 = Self.hex("fff4e6")
 }
 
-extension W3C_CSS_Values::Color {
+extension W3C.CSS.Color {
     public static let teal100 = Self.hex("001a1a")
     public static let teal150 = Self.hex("003333")
     public static let teal200 = Self.hex("004444")
@@ -160,7 +160,7 @@ extension W3C_CSS_Values::Color {
     public static let teal900 = Self.hex("f0f8f8")
 }
 
-extension W3C_CSS_Values::Color {
+extension W3C.CSS.Color {
     public static let cyan100 = Self.teal100
     public static let cyan150 = Self.teal150
     public static let cyan200 = Self.teal200
@@ -180,7 +180,7 @@ extension W3C_CSS_Values::Color {
     public static let cyan900 = Self.teal900
 }
 
-extension W3C_CSS_Values::Color {
+extension W3C.CSS.Color {
     public static let pink100 = Self.hex("260013")
     public static let pink150 = Self.hex("33001a")
     public static let pink200 = Self.hex("440022")
@@ -200,7 +200,7 @@ extension W3C_CSS_Values::Color {
     public static let pink900 = Self.hex("fceff5")
 }
 
-extension W3C_CSS_Values::Color {
+extension W3C.CSS.Color {
     public static let brown100 = Self.hex("261300")
     public static let brown150 = Self.hex("331a00")
     public static let brown200 = Self.hex("442200")
@@ -220,7 +220,7 @@ extension W3C_CSS_Values::Color {
     public static let brown900 = Self.hex("fef5f0")
 }
 
-extension W3C_CSS_Values::Color {
+extension W3C.CSS.Color {
     public static let black = Self.hex("121212")
     public static let offBlack = Self.hex("171717")
     public static let white = Self.hex("FFFFFF")
@@ -239,13 +239,13 @@ extension W3C_CSS_Values::Color {
     public static let yellow = Self.yellow500
 }
 
-extension W3C_CSS_Values::Color {
+extension W3C.CSS.Color {
 
-    public func darker(by percent: Double = 0.2) -> W3C_CSS_Values::Color {
+    public func darker(by percent: Double = 0.2) -> W3C.CSS.Color {
         return adjustBrightness(by: -percent)
     }
 
-    public func lighter(by percent: Double = 0.2) -> W3C_CSS_Values::Color {
+    public func lighter(by percent: Double = 0.2) -> W3C.CSS.Color {
         return adjustBrightness(by: percent)
     }
 
@@ -255,9 +255,9 @@ extension W3C_CSS_Values::Color {
     /// `lab`, `color-mix()` and the like) become
     /// `color-mix(in srgb, <color>, transparent <100 - alpha>%)`, which the
     /// browser resolves to the same color at that alpha.
-    public func opacity(_ alpha: Double) -> W3C_CSS_Values::Color {
+    public func opacity(_ alpha: Double) -> W3C.CSS.Color {
         let clampedAlpha = min(1.0, max(0.0, alpha))
-        let transparentMix = W3C_CSS_Values::Color.mix(
+        let transparentMix = W3C.CSS.Color.mix(
             .rectangular(.srgb),
             self,
             .transparent,
@@ -323,7 +323,7 @@ extension W3C_CSS_Values::Color {
         return (r: rgb[0], g: rgb[1], b: rgb[2])
     }
 
-    private func namedColorToRgb(_ name: NamedColor) -> (r: Int, g: Int, b: Int)? {
+    private func namedColorToRgb(_ name: W3C.CSS.NamedColor) -> (r: Int, g: Int, b: Int)? {
 
         switch name {
         case .black: return (0, 0, 0)
@@ -353,9 +353,9 @@ extension W3C_CSS_Values::Color {
     /// `lab`, `color-mix()` and the like) become
     /// `color-mix(in srgb, <color>, white|black <percent>%)`, the same mix the
     /// channel arithmetic performs.
-    public func adjustBrightness(by percent: Double) -> W3C_CSS_Values::Color {
+    public func adjustBrightness(by percent: Double) -> W3C.CSS.Color {
         let percent = min(1, max(-1, percent))
-        let towardMix = W3C_CSS_Values::Color.mix(
+        let towardMix = W3C.CSS.Color.mix(
             .rectangular(.srgb),
             self,
             percent > 0 ? .named(.white) : .named(.black),

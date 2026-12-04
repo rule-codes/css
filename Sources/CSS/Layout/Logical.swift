@@ -13,28 +13,28 @@ extension WHATWG.HTML.CSS {
     @discardableResult
     @inlinable
     public func margin(
-        block: LengthPercentage? = nil,
-        inline: LengthPercentage? = nil
-    ) -> WHATWG.HTML.CSS<WHATWG.HTML.Styled<WHATWG.HTML.Styled<Base, MarginBlock>, MarginInline>> {
+        block: W3C.CSS.LengthPercentage? = nil,
+        inline: W3C.CSS.LengthPercentage? = nil
+    ) -> WHATWG.HTML.CSS<WHATWG.HTML.Styled<WHATWG.HTML.Styled<Base, W3C.CSS.MarginBlock>, W3C.CSS.MarginInline>> {
         WHATWG.HTML.CSS<_>(base: base
-            .inlineStyle(block.map { MarginBlock.uniform($0) })
-            .inlineStyle(inline.map { MarginInline.single(.lengthPercentage($0)) })
+            .inlineStyle(block.map { W3C.CSS.MarginBlock.uniform($0) })
+            .inlineStyle(inline.map { W3C.CSS.MarginInline.single(.lengthPercentage($0)) })
         )
     }
 
     @discardableResult
     @inlinable
     public func margin(
-        blockStart: LengthPercentage? = nil,
-        blockEnd: LengthPercentage? = nil,
-        inlineStart: LengthPercentage? = nil,
-        inlineEnd: LengthPercentage? = nil
-    ) -> WHATWG.HTML.CSS<WHATWG.HTML.Styled<WHATWG.HTML.Styled<WHATWG.HTML.Styled<WHATWG.HTML.Styled<Base, MarginBlockStart>, MarginBlockEnd>, MarginInlineStart>, MarginInlineEnd>> {
+        blockStart: W3C.CSS.LengthPercentage? = nil,
+        blockEnd: W3C.CSS.LengthPercentage? = nil,
+        inlineStart: W3C.CSS.LengthPercentage? = nil,
+        inlineEnd: W3C.CSS.LengthPercentage? = nil
+    ) -> WHATWG.HTML.CSS<WHATWG.HTML.Styled<WHATWG.HTML.Styled<WHATWG.HTML.Styled<WHATWG.HTML.Styled<Base, W3C.CSS.MarginBlockStart>, W3C.CSS.MarginBlockEnd>, W3C.CSS.MarginInlineStart>, W3C.CSS.MarginInlineEnd>> {
         WHATWG.HTML.CSS<_>(base: base
-            .inlineStyle(blockStart.map { MarginBlockStart.lengthPercentage($0) })
-            .inlineStyle(blockEnd.map { MarginBlockEnd.lengthPercentage($0) })
-            .inlineStyle(inlineStart.map { MarginInlineStart.lengthPercentage($0) })
-            .inlineStyle(inlineEnd.map { MarginInlineEnd.lengthPercentage($0) })
+            .inlineStyle(blockStart.map { W3C.CSS.MarginBlockStart.lengthPercentage($0) })
+            .inlineStyle(blockEnd.map { W3C.CSS.MarginBlockEnd.lengthPercentage($0) })
+            .inlineStyle(inlineStart.map { W3C.CSS.MarginInlineStart.lengthPercentage($0) })
+            .inlineStyle(inlineEnd.map { W3C.CSS.MarginInlineEnd.lengthPercentage($0) })
         )
     }
 
@@ -42,28 +42,28 @@ extension WHATWG.HTML.CSS {
     @discardableResult
     @inlinable
     public func padding(
-        block: LengthPercentage? = nil,
-        inline: LengthPercentage? = nil
-    ) -> WHATWG.HTML.CSS<WHATWG.HTML.Styled<WHATWG.HTML.Styled<Base, PaddingBlock>, PaddingInline>> {
+        block: W3C.CSS.LengthPercentage? = nil,
+        inline: W3C.CSS.LengthPercentage? = nil
+    ) -> WHATWG.HTML.CSS<WHATWG.HTML.Styled<WHATWG.HTML.Styled<Base, W3C.CSS.PaddingBlock>, W3C.CSS.PaddingInline>> {
         WHATWG.HTML.CSS<_>(base: base
-            .inlineStyle(block.map { PaddingBlock.uniform($0) })
-            .inlineStyle(inline.map { PaddingInline.uniform($0) })
+            .inlineStyle(block.map { W3C.CSS.PaddingBlock.uniform($0) })
+            .inlineStyle(inline.map { W3C.CSS.PaddingInline.uniform($0) })
         )
     }
 
     @discardableResult
     @inlinable
     public func padding(
-        blockStart: LengthPercentage? = nil,
-        blockEnd: LengthPercentage? = nil,
-        inlineStart: LengthPercentage? = nil,
-        inlineEnd: LengthPercentage? = nil
-    ) -> WHATWG.HTML.CSS<WHATWG.HTML.Styled<WHATWG.HTML.Styled<WHATWG.HTML.Styled<WHATWG.HTML.Styled<Base, PaddingBlockStart>, PaddingBlockEnd>, PaddingInlineStart>, PaddingInlineEnd>> {
+        blockStart: W3C.CSS.LengthPercentage? = nil,
+        blockEnd: W3C.CSS.LengthPercentage? = nil,
+        inlineStart: W3C.CSS.LengthPercentage? = nil,
+        inlineEnd: W3C.CSS.LengthPercentage? = nil
+    ) -> WHATWG.HTML.CSS<WHATWG.HTML.Styled<WHATWG.HTML.Styled<WHATWG.HTML.Styled<WHATWG.HTML.Styled<Base, W3C.CSS.PaddingBlockStart>, W3C.CSS.PaddingBlockEnd>, W3C.CSS.PaddingInlineStart>, W3C.CSS.PaddingInlineEnd>> {
         WHATWG.HTML.CSS<_>(base: base
-            .inlineStyle(blockStart.map { PaddingBlockStart.lengthPercentage($0) })
-            .inlineStyle(blockEnd.map { PaddingBlockEnd.lengthPercentage($0) })
-            .inlineStyle(inlineStart.map { PaddingInlineStart.lengthPercentage($0) })
-            .inlineStyle(inlineEnd.map { PaddingInlineEnd.lengthPercentage($0) })
+            .inlineStyle(blockStart.map { W3C.CSS.PaddingBlockStart.lengthPercentage($0) })
+            .inlineStyle(blockEnd.map { W3C.CSS.PaddingBlockEnd.lengthPercentage($0) })
+            .inlineStyle(inlineStart.map { W3C.CSS.PaddingInlineStart.lengthPercentage($0) })
+            .inlineStyle(inlineEnd.map { W3C.CSS.PaddingInlineEnd.lengthPercentage($0) })
         )
     }
 }
@@ -74,13 +74,13 @@ extension WHATWG.HTML.CSS {
     @discardableResult
     @inlinable
     public func positioned(
-        _ position: W3C_CSS_Positioning.Position,
-        insetBlockStart: InsetBlockStart? = nil,
-        insetBlockEnd: InsetBlockEnd? = nil,
-        insetInlineStart: InsetInlineStart? = nil,
-        insetInlineEnd: InsetInlineEnd? = nil,
-        zIndex: ZIndex? = nil
-    ) -> WHATWG.HTML.CSS<WHATWG.HTML.Styled<WHATWG.HTML.Styled<WHATWG.HTML.Styled<WHATWG.HTML.Styled<WHATWG.HTML.Styled<WHATWG.HTML.Styled<Base, W3C_CSS_Positioning.Position>, InsetBlockStart>, InsetBlockEnd>, InsetInlineStart>, InsetInlineEnd>, ZIndex>> {
+        _ position: W3C.CSS.Position.Property,
+        insetBlockStart: W3C.CSS.InsetBlockStart? = nil,
+        insetBlockEnd: W3C.CSS.InsetBlockEnd? = nil,
+        insetInlineStart: W3C.CSS.InsetInlineStart? = nil,
+        insetInlineEnd: W3C.CSS.InsetInlineEnd? = nil,
+        zIndex: W3C.CSS.ZIndex? = nil
+    ) -> WHATWG.HTML.CSS<WHATWG.HTML.Styled<WHATWG.HTML.Styled<WHATWG.HTML.Styled<WHATWG.HTML.Styled<WHATWG.HTML.Styled<WHATWG.HTML.Styled<Base, W3C.CSS.Position.Property>, W3C.CSS.InsetBlockStart>, W3C.CSS.InsetBlockEnd>, W3C.CSS.InsetInlineStart>, W3C.CSS.InsetInlineEnd>, W3C.CSS.ZIndex>> {
         WHATWG.HTML.CSS<_>(base: base
             .inlineStyle(position)
             .inlineStyle(insetBlockStart)
@@ -95,13 +95,13 @@ extension WHATWG.HTML.CSS {
     @discardableResult
     @inlinable
     public func frame(
-        inlineSize: InlineSize? = nil,
-        blockSize: BlockSize? = nil,
-        minInlineSize: MinInlineSize? = nil,
-        minBlockSize: MinBlockSize? = nil,
-        maxInlineSize: MaxInlineSize? = nil,
-        maxBlockSize: MaxBlockSize? = nil
-    ) -> WHATWG.HTML.CSS<WHATWG.HTML.Styled<WHATWG.HTML.Styled<WHATWG.HTML.Styled<WHATWG.HTML.Styled<WHATWG.HTML.Styled<WHATWG.HTML.Styled<Base, InlineSize>, BlockSize>, MinInlineSize>, MinBlockSize>, MaxInlineSize>, MaxBlockSize>> {
+        inlineSize: W3C.CSS.InlineSize? = nil,
+        blockSize: W3C.CSS.BlockSize? = nil,
+        minInlineSize: W3C.CSS.MinInlineSize? = nil,
+        minBlockSize: W3C.CSS.MinBlockSize? = nil,
+        maxInlineSize: W3C.CSS.MaxInlineSize? = nil,
+        maxBlockSize: W3C.CSS.MaxBlockSize? = nil
+    ) -> WHATWG.HTML.CSS<WHATWG.HTML.Styled<WHATWG.HTML.Styled<WHATWG.HTML.Styled<WHATWG.HTML.Styled<WHATWG.HTML.Styled<WHATWG.HTML.Styled<Base, W3C.CSS.InlineSize>, W3C.CSS.BlockSize>, W3C.CSS.MinInlineSize>, W3C.CSS.MinBlockSize>, W3C.CSS.MaxInlineSize>, W3C.CSS.MaxBlockSize>> {
         WHATWG.HTML.CSS<_>(base: base
             .inlineStyle(inlineSize)
             .inlineStyle(blockSize)
