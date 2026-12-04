@@ -36,8 +36,10 @@ extension W3C.CSS.Stylesheet.Formatter {
         switch rule {
         case .style(let rule):
             rule.selectors.selectors.map(tight).joined(separator: ",") + block(rule.declarations, rule.rules)
+
         case .qualified(let rule):
             rule.prelude + block(rule.declarations)
+
         case .at(let rule):
             "@" + rule.name + (rule.prelude.isEmpty ? "" : " " + rule.prelude) + body(rule.block)
         }
