@@ -1,5 +1,5 @@
 public import CSS_HTML_Rendering
-import HTML_Rendering
+import HTML_Render
 import W3C_CSS
 public import W3C_CSS_Values
 
@@ -15,10 +15,10 @@ extension WHATWG.HTML.CSS {
         overflow: W3C.CSS.TextOverflow? = nil
     ) -> WHATWG.HTML.CSS<some WHATWG.HTML.View> {
         base
-            .inlineStyle(align)
-            .inlineStyle(decoration)
-            .inlineStyle(transform)
-            .inlineStyle(overflow)
+            .inline(style: align)
+            .inline(style: decoration)
+            .inline(style: transform)
+            .inline(style: overflow)
     }
 }
 
@@ -475,22 +475,22 @@ extension WHATWG.HTML.CSS {
         var result = WHATWG.HTML.AnyView(base)
 
         if let width {
-            result = WHATWG.HTML.AnyView(result.inlineStyle(width))
+            result = WHATWG.HTML.AnyView(result.inline(style: width))
         }
         if let height {
-            result = WHATWG.HTML.AnyView(result.inlineStyle(height))
+            result = WHATWG.HTML.AnyView(result.inline(style: height))
         }
         if let minWidth {
-            result = WHATWG.HTML.AnyView(result.inlineStyle(minWidth))
+            result = WHATWG.HTML.AnyView(result.inline(style: minWidth))
         }
         if let minHeight {
-            result = WHATWG.HTML.AnyView(result.inlineStyle(minHeight))
+            result = WHATWG.HTML.AnyView(result.inline(style: minHeight))
         }
         if let maxWidth {
-            result = WHATWG.HTML.AnyView(result.inlineStyle(maxWidth))
+            result = WHATWG.HTML.AnyView(result.inline(style: maxWidth))
         }
         if let maxHeight {
-            result = WHATWG.HTML.AnyView(result.inlineStyle(maxHeight))
+            result = WHATWG.HTML.AnyView(result.inline(style: maxHeight))
         }
 
         return WHATWG.HTML.CSS<WHATWG.HTML.AnyView>(base: result)
@@ -510,28 +510,28 @@ extension WHATWG.HTML.CSS {
         justifyItems: W3C.CSS.JustifyItems? = nil,
         alignItems: W3C.CSS.AlignItems? = nil
     ) -> WHATWG.HTML.CSS<some WHATWG.HTML.View> {
-        var result = WHATWG.HTML.AnyView(base.inlineStyle(W3C.CSS.Display.grid))
+        var result = WHATWG.HTML.AnyView(base.inline(style: W3C.CSS.Display.grid))
 
         if let columns {
-            result = WHATWG.HTML.AnyView(result.inlineStyle(columns))
+            result = WHATWG.HTML.AnyView(result.inline(style: columns))
         }
         if let rows {
-            result = WHATWG.HTML.AnyView(result.inlineStyle(rows))
+            result = WHATWG.HTML.AnyView(result.inline(style: rows))
         }
         if let gap {
-            result = WHATWG.HTML.AnyView(result.inlineStyle(gap))
+            result = WHATWG.HTML.AnyView(result.inline(style: gap))
         }
         if let rowGap {
-            result = WHATWG.HTML.AnyView(result.inlineStyle(rowGap))
+            result = WHATWG.HTML.AnyView(result.inline(style: rowGap))
         }
         if let columnGap {
-            result = WHATWG.HTML.AnyView(result.inlineStyle(columnGap))
+            result = WHATWG.HTML.AnyView(result.inline(style: columnGap))
         }
         if let justifyItems {
-            result = WHATWG.HTML.AnyView(result.inlineStyle(justifyItems))
+            result = WHATWG.HTML.AnyView(result.inline(style: justifyItems))
         }
         if let alignItems {
-            result = WHATWG.HTML.AnyView(result.inlineStyle(alignItems))
+            result = WHATWG.HTML.AnyView(result.inline(style: alignItems))
         }
 
         return WHATWG.HTML.CSS<WHATWG.HTML.AnyView>(base: result)
@@ -555,28 +555,28 @@ extension WHATWG.HTML.CSS {
         var result = WHATWG.HTML.AnyView(base)
 
         if let column {
-            result = WHATWG.HTML.AnyView(result.inlineStyle(column))
+            result = WHATWG.HTML.AnyView(result.inline(style: column))
         }
         if let row {
-            result = WHATWG.HTML.AnyView(result.inlineStyle(row))
+            result = WHATWG.HTML.AnyView(result.inline(style: row))
         }
         if let columnStart {
-            result = WHATWG.HTML.AnyView(result.inlineStyle(columnStart))
+            result = WHATWG.HTML.AnyView(result.inline(style: columnStart))
         }
         if let columnEnd {
-            result = WHATWG.HTML.AnyView(result.inlineStyle(columnEnd))
+            result = WHATWG.HTML.AnyView(result.inline(style: columnEnd))
         }
         if let rowStart {
-            result = WHATWG.HTML.AnyView(result.inlineStyle(rowStart))
+            result = WHATWG.HTML.AnyView(result.inline(style: rowStart))
         }
         if let rowEnd {
-            result = WHATWG.HTML.AnyView(result.inlineStyle(rowEnd))
+            result = WHATWG.HTML.AnyView(result.inline(style: rowEnd))
         }
         if let justifySelf {
-            result = WHATWG.HTML.AnyView(result.inlineStyle(justifySelf))
+            result = WHATWG.HTML.AnyView(result.inline(style: justifySelf))
         }
         if let alignSelf {
-            result = WHATWG.HTML.AnyView(result.inlineStyle(alignSelf))
+            result = WHATWG.HTML.AnyView(result.inline(style: alignSelf))
         }
 
         return WHATWG.HTML.CSS<WHATWG.HTML.AnyView>(base: result)
@@ -595,22 +595,22 @@ extension WHATWG.HTML.CSS {
         left: W3C.CSS.Left? = nil,
         zIndex: W3C.CSS.ZIndex? = nil
     ) -> WHATWG.HTML.CSS<some WHATWG.HTML.View> {
-        var result = WHATWG.HTML.AnyView(base.inlineStyle(position))
+        var result = WHATWG.HTML.AnyView(base.inline(style: position))
 
         if let top {
-            result = WHATWG.HTML.AnyView(result.inlineStyle(top))
+            result = WHATWG.HTML.AnyView(result.inline(style: top))
         }
         if let right {
-            result = WHATWG.HTML.AnyView(result.inlineStyle(right))
+            result = WHATWG.HTML.AnyView(result.inline(style: right))
         }
         if let bottom {
-            result = WHATWG.HTML.AnyView(result.inlineStyle(bottom))
+            result = WHATWG.HTML.AnyView(result.inline(style: bottom))
         }
         if let left {
-            result = WHATWG.HTML.AnyView(result.inlineStyle(left))
+            result = WHATWG.HTML.AnyView(result.inline(style: left))
         }
         if let zIndex {
-            result = WHATWG.HTML.AnyView(result.inlineStyle(zIndex))
+            result = WHATWG.HTML.AnyView(result.inline(style: zIndex))
         }
 
         return WHATWG.HTML.CSS<WHATWG.HTML.AnyView>(base: result)
@@ -640,10 +640,10 @@ extension WHATWG.HTML.CSS {
         var result = WHATWG.HTML.AnyView(base)
 
         if let padding {
-            result = WHATWG.HTML.AnyView(result.inlineStyle(padding))
+            result = WHATWG.HTML.AnyView(result.inline(style: padding))
         }
         if let margin {
-            result = WHATWG.HTML.AnyView(result.inlineStyle(margin))
+            result = WHATWG.HTML.AnyView(result.inline(style: margin))
         }
 
         return WHATWG.HTML.CSS<WHATWG.HTML.AnyView>(base: result)
@@ -743,8 +743,8 @@ extension WHATWG.HTML.CSS {
         WHATWG.HTML.CSS<_>(
             base:
                 base
-                .inlineStyle(block.map { W3C.CSS.MarginBlock.uniform($0) })
-                .inlineStyle(inline.map { W3C.CSS.MarginInline.single(.lengthPercentage($0)) })
+                .inline(style: block.map { W3C.CSS.MarginBlock.uniform($0) })
+                .inline(style: inline.map { W3C.CSS.MarginInline.single(.lengthPercentage($0)) })
         )
     }
 
@@ -763,10 +763,10 @@ extension WHATWG.HTML.CSS {
         WHATWG.HTML.CSS<_>(
             base:
                 base
-                .inlineStyle(blockStart.map { W3C.CSS.MarginBlockStart.lengthPercentage($0) })
-                .inlineStyle(blockEnd.map { W3C.CSS.MarginBlockEnd.lengthPercentage($0) })
-                .inlineStyle(inlineStart.map { W3C.CSS.MarginInlineStart.lengthPercentage($0) })
-                .inlineStyle(inlineEnd.map { W3C.CSS.MarginInlineEnd.lengthPercentage($0) })
+                .inline(style: blockStart.map { W3C.CSS.MarginBlockStart.lengthPercentage($0) })
+                .inline(style: blockEnd.map { W3C.CSS.MarginBlockEnd.lengthPercentage($0) })
+                .inline(style: inlineStart.map { W3C.CSS.MarginInlineStart.lengthPercentage($0) })
+                .inline(style: inlineEnd.map { W3C.CSS.MarginInlineEnd.lengthPercentage($0) })
         )
     }
 
@@ -780,8 +780,8 @@ extension WHATWG.HTML.CSS {
         WHATWG.HTML.CSS<_>(
             base:
                 base
-                .inlineStyle(block.map { W3C.CSS.PaddingBlock.uniform($0) })
-                .inlineStyle(inline.map { W3C.CSS.PaddingInline.uniform($0) })
+                .inline(style: block.map { W3C.CSS.PaddingBlock.uniform($0) })
+                .inline(style: inline.map { W3C.CSS.PaddingInline.uniform($0) })
         )
     }
 
@@ -802,10 +802,10 @@ extension WHATWG.HTML.CSS {
         WHATWG.HTML.CSS<_>(
             base:
                 base
-                .inlineStyle(blockStart.map { W3C.CSS.PaddingBlockStart.lengthPercentage($0) })
-                .inlineStyle(blockEnd.map { W3C.CSS.PaddingBlockEnd.lengthPercentage($0) })
-                .inlineStyle(inlineStart.map { W3C.CSS.PaddingInlineStart.lengthPercentage($0) })
-                .inlineStyle(inlineEnd.map { W3C.CSS.PaddingInlineEnd.lengthPercentage($0) })
+                .inline(style: blockStart.map { W3C.CSS.PaddingBlockStart.lengthPercentage($0) })
+                .inline(style: blockEnd.map { W3C.CSS.PaddingBlockEnd.lengthPercentage($0) })
+                .inline(style: inlineStart.map { W3C.CSS.PaddingInlineStart.lengthPercentage($0) })
+                .inline(style: inlineEnd.map { W3C.CSS.PaddingInlineEnd.lengthPercentage($0) })
         )
     }
 }
@@ -836,12 +836,12 @@ extension WHATWG.HTML.CSS {
         WHATWG.HTML.CSS<_>(
             base:
                 base
-                .inlineStyle(position)
-                .inlineStyle(insetBlockStart)
-                .inlineStyle(insetBlockEnd)
-                .inlineStyle(insetInlineStart)
-                .inlineStyle(insetInlineEnd)
-                .inlineStyle(zIndex)
+                .inline(style: position)
+                .inline(style: insetBlockStart)
+                .inline(style: insetBlockEnd)
+                .inline(style: insetInlineStart)
+                .inline(style: insetInlineEnd)
+                .inline(style: zIndex)
         )
     }
 
@@ -868,12 +868,12 @@ extension WHATWG.HTML.CSS {
         WHATWG.HTML.CSS<_>(
             base:
                 base
-                .inlineStyle(inlineSize)
-                .inlineStyle(blockSize)
-                .inlineStyle(minInlineSize)
-                .inlineStyle(minBlockSize)
-                .inlineStyle(maxInlineSize)
-                .inlineStyle(maxBlockSize)
+                .inline(style: inlineSize)
+                .inline(style: blockSize)
+                .inline(style: minInlineSize)
+                .inline(style: minBlockSize)
+                .inline(style: maxInlineSize)
+                .inline(style: maxBlockSize)
         )
     }
 }
@@ -893,16 +893,16 @@ extension WHATWG.HTML.CSS {
         if let top, let right, let bottom, let left {
 
             if top == right && right == bottom && bottom == left {
-                base.inlineStyle(
-                    W3C.CSS.Margin.all(top)
+                base.inline(
+                    style: W3C.CSS.Margin.all(top)
                 )
             } else if top == bottom && right == left {
-                base.inlineStyle(
-                    W3C.CSS.Margin.verticalHorizontal(top, right)
+                base.inline(
+                    style: W3C.CSS.Margin.verticalHorizontal(top, right)
                 )
             } else {
-                base.inlineStyle(
-                    W3C.CSS.Margin.sides(
+                base.inline(
+                    style: W3C.CSS.Margin.sides(
                         .lengthPercentage(top),
                         .lengthPercentage(right),
                         .lengthPercentage(bottom),
@@ -912,10 +912,10 @@ extension WHATWG.HTML.CSS {
             }
         } else {
             base
-                .inlineStyle(top.map { W3C.CSS.MarginTop.lengthPercentage($0) })
-                .inlineStyle(right.map { W3C.CSS.MarginRight.lengthPercentage($0) })
-                .inlineStyle(bottom.map { W3C.CSS.MarginBottom.lengthPercentage($0) })
-                .inlineStyle(left.map { W3C.CSS.MarginLeft.lengthPercentage($0) })
+                .inline(style: top.map { W3C.CSS.MarginTop.lengthPercentage($0) })
+                .inline(style: right.map { W3C.CSS.MarginRight.lengthPercentage($0) })
+                .inline(style: bottom.map { W3C.CSS.MarginBottom.lengthPercentage($0) })
+                .inline(style: left.map { W3C.CSS.MarginLeft.lengthPercentage($0) })
         }
     }
 
@@ -928,19 +928,19 @@ extension WHATWG.HTML.CSS {
     ) -> WHATWG.HTML.CSS<some WHATWG.HTML.View> {
 
         if let vertical, let horizontal {
-            base.inlineStyle(
-                W3C.CSS.Margin.verticalHorizontal(vertical, horizontal)
+            base.inline(
+                style: W3C.CSS.Margin.verticalHorizontal(vertical, horizontal)
             )
         } else if let vertical {
 
             base
-                .inlineStyle(W3C.CSS.MarginTop.lengthPercentage(vertical))
-                .inlineStyle(W3C.CSS.MarginBottom.lengthPercentage(vertical))
+                .inline(style: W3C.CSS.MarginTop.lengthPercentage(vertical))
+                .inline(style: W3C.CSS.MarginBottom.lengthPercentage(vertical))
         } else if let horizontal {
 
             base
-                .inlineStyle(W3C.CSS.MarginRight.lengthPercentage(horizontal))
-                .inlineStyle(W3C.CSS.MarginLeft.lengthPercentage(horizontal))
+                .inline(style: W3C.CSS.MarginRight.lengthPercentage(horizontal))
+                .inline(style: W3C.CSS.MarginLeft.lengthPercentage(horizontal))
         } else {
             base
         }
@@ -956,8 +956,8 @@ extension WHATWG.HTML.CSS {
     ) -> WHATWG.HTML.CSS<some WHATWG.HTML.View> {
 
         if let top, let horizontal, let bottom {
-            base.inlineStyle(
-                W3C.CSS.Margin.topHorizontalBottom(
+            base.inline(
+                style: W3C.CSS.Margin.topHorizontalBottom(
                     .lengthPercentage(top),
                     horizontal,
                     .lengthPercentage(bottom)
@@ -966,10 +966,10 @@ extension WHATWG.HTML.CSS {
         } else {
 
             base
-                .inlineStyle(top.map { W3C.CSS.MarginTop.lengthPercentage($0) })
-                .inlineStyle(horizontal.map { W3C.CSS.MarginRight.lengthPercentage($0) })
-                .inlineStyle(bottom.map { W3C.CSS.MarginBottom.lengthPercentage($0) })
-                .inlineStyle(horizontal.map { W3C.CSS.MarginLeft.lengthPercentage($0) })
+                .inline(style: top.map { W3C.CSS.MarginTop.lengthPercentage($0) })
+                .inline(style: horizontal.map { W3C.CSS.MarginRight.lengthPercentage($0) })
+                .inline(style: bottom.map { W3C.CSS.MarginBottom.lengthPercentage($0) })
+                .inline(style: horizontal.map { W3C.CSS.MarginLeft.lengthPercentage($0) })
         }
     }
 }
@@ -989,24 +989,24 @@ extension WHATWG.HTML.CSS {
         if let top, let right, let bottom, let left {
 
             if top == right && right == bottom && bottom == left {
-                base.inlineStyle(
-                    W3C.CSS.Padding.all(top)
+                base.inline(
+                    style: W3C.CSS.Padding.all(top)
                 )
             } else if top == bottom && right == left {
-                base.inlineStyle(
-                    W3C.CSS.Padding.verticalHorizontal(top, right)
+                base.inline(
+                    style: W3C.CSS.Padding.verticalHorizontal(top, right)
                 )
             } else {
-                base.inlineStyle(
-                    W3C.CSS.Padding.sides(top, right, bottom, left)
+                base.inline(
+                    style: W3C.CSS.Padding.sides(top, right, bottom, left)
                 )
             }
         } else {
             base
-                .inlineStyle(top.map { W3C.CSS.PaddingTop.lengthPercentage($0) })
-                .inlineStyle(right.map { W3C.CSS.PaddingRight.lengthPercentage($0) })
-                .inlineStyle(bottom.map { W3C.CSS.PaddingBottom.lengthPercentage($0) })
-                .inlineStyle(left.map { W3C.CSS.PaddingLeft.lengthPercentage($0) })
+                .inline(style: top.map { W3C.CSS.PaddingTop.lengthPercentage($0) })
+                .inline(style: right.map { W3C.CSS.PaddingRight.lengthPercentage($0) })
+                .inline(style: bottom.map { W3C.CSS.PaddingBottom.lengthPercentage($0) })
+                .inline(style: left.map { W3C.CSS.PaddingLeft.lengthPercentage($0) })
         }
     }
 
@@ -1019,19 +1019,19 @@ extension WHATWG.HTML.CSS {
     ) -> WHATWG.HTML.CSS<some WHATWG.HTML.View> {
 
         if let vertical, let horizontal {
-            base.inlineStyle(
-                W3C.CSS.Padding.verticalHorizontal(vertical, horizontal)
+            base.inline(
+                style: W3C.CSS.Padding.verticalHorizontal(vertical, horizontal)
             )
         } else if let vertical {
 
             base
-                .inlineStyle(W3C.CSS.PaddingTop.lengthPercentage(vertical))
-                .inlineStyle(W3C.CSS.PaddingBottom.lengthPercentage(vertical))
+                .inline(style: W3C.CSS.PaddingTop.lengthPercentage(vertical))
+                .inline(style: W3C.CSS.PaddingBottom.lengthPercentage(vertical))
         } else if let horizontal {
 
             base
-                .inlineStyle(W3C.CSS.PaddingRight.lengthPercentage(horizontal))
-                .inlineStyle(W3C.CSS.PaddingLeft.lengthPercentage(horizontal))
+                .inline(style: W3C.CSS.PaddingRight.lengthPercentage(horizontal))
+                .inline(style: W3C.CSS.PaddingLeft.lengthPercentage(horizontal))
         } else {
             base
         }
@@ -1047,16 +1047,16 @@ extension WHATWG.HTML.CSS {
     ) -> WHATWG.HTML.CSS<some WHATWG.HTML.View> {
 
         if let top, let horizontal, let bottom {
-            base.inlineStyle(
-                W3C.CSS.Padding.topHorizontalBottom(top, horizontal, bottom)
+            base.inline(
+                style: W3C.CSS.Padding.topHorizontalBottom(top, horizontal, bottom)
             )
         } else {
 
             base
-                .inlineStyle(top.map { W3C.CSS.PaddingTop.lengthPercentage($0) })
-                .inlineStyle(horizontal.map { W3C.CSS.PaddingRight.lengthPercentage($0) })
-                .inlineStyle(bottom.map { W3C.CSS.PaddingBottom.lengthPercentage($0) })
-                .inlineStyle(horizontal.map { W3C.CSS.PaddingLeft.lengthPercentage($0) })
+                .inline(style: top.map { W3C.CSS.PaddingTop.lengthPercentage($0) })
+                .inline(style: horizontal.map { W3C.CSS.PaddingRight.lengthPercentage($0) })
+                .inline(style: bottom.map { W3C.CSS.PaddingBottom.lengthPercentage($0) })
+                .inline(style: horizontal.map { W3C.CSS.PaddingLeft.lengthPercentage($0) })
         }
     }
 }

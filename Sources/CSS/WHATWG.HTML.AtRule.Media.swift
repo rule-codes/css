@@ -1,5 +1,5 @@
 public import CSS_HTML_Rendering
-import HTML_Rendering
+import HTML_Render
 import W3C_CSS
 
 extension WHATWG.HTML.AtRule.Media {

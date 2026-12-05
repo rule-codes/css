@@ -1,6 +1,6 @@
 import CSS
 import CSS_Theming
-import HTML_Rendering_Core_Test_Support
+import HTML_Render_Test_Support
 import Testing
 
 enum `Dark Scheme Tests` {}

@@ -1,5 +1,5 @@
 public import CSS_HTML_Rendering
-import HTML_Rendering
+import HTML_Render
 import W3C_CSS
 
 extension WHATWG.HTML.CSS {
@@ -18,13 +18,13 @@ extension WHATWG.HTML.CSS {
             let sides: Swift.Set<Border.Side> = border.sides ?? .init(Border.Side.allCases)
 
             if sides.count == Border.Side.allCases.count {
-                base.inlineStyle(RawProperty<W3C.CSS.Border>(value))
+                base.inline(style: RawProperty<W3C.CSS.Border>(value))
             } else {
                 base
-                    .inlineStyle(sides.contains(.top) ? RawProperty<W3C.CSS.BorderTop>(value) : nil)
-                    .inlineStyle(sides.contains(.right) ? RawProperty<W3C.CSS.BorderRight>(value) : nil)
-                    .inlineStyle(sides.contains(.bottom) ? RawProperty<W3C.CSS.BorderBottom>(value) : nil)
-                    .inlineStyle(sides.contains(.left) ? RawProperty<W3C.CSS.BorderLeft>(value) : nil)
+                    .inline(style: sides.contains(.top) ? RawProperty<W3C.CSS.BorderTop>(value) : nil)
+                    .inline(style: sides.contains(.right) ? RawProperty<W3C.CSS.BorderRight>(value) : nil)
+                    .inline(style: sides.contains(.bottom) ? RawProperty<W3C.CSS.BorderBottom>(value) : nil)
+                    .inline(style: sides.contains(.left) ? RawProperty<W3C.CSS.BorderLeft>(value) : nil)
             }
         } else {
             base

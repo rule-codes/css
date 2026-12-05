@@ -39,8 +39,7 @@ let package = Package(
             dependencies: [
                 .product(name: "CSS HTML Rendering", package: "css-html-render"),
                 .product(name: "CSS HTML Layout Render", package: "css-html-layout-render"),
-                .product(name: "HTML Rendering", package: "html-render"),
-                .product(name: "HTML Rendering Core", package: "html-render"),
+                .product(name: "HTML Render", package: "html-render"),
                 .product(name: "W3C CSS", package: "w3c-css"),
                 .product(name: "W3C CSS Values", package: "w3c-css"),
                 .product(name: "Color W3C CSS", package: "color"),
@@ -52,7 +51,7 @@ let package = Package(
             dependencies: [
                 .target(name: "CSS"),
                 .product(name: "CSS HTML Rendering", package: "css-html-render"),
-                .product(name: "HTML Rendering", package: "html-render"),
+                .product(name: "HTML Render", package: "html-render"),
                 .product(name: "W3C CSS", package: "w3c-css"),
             ]
         ),
@@ -74,7 +73,7 @@ let package = Package(
                 .target(name: "CSS"),
                 .target(name: "CSS Theming"),
                 .target(name: "CSS Theming Foundation Integration"),
-                .product(name: "HTML Rendering Core Test Support", package: "html-render"),
+                .product(name: "HTML Render Test Support", package: "html-render"),
             ],
             path: "Tests/CSS Tests"
         ),

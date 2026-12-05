@@ -1,5 +1,5 @@
 public import CSS_HTML_Rendering
-public import HTML_Rendering_Core
+import HTML_Render
 import W3C_CSS
 
 extension W3C.CSS.Rule {

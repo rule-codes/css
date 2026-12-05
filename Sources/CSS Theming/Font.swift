@@ -1,5 +1,5 @@
 public import CSS
-import HTML_Rendering
+import HTML_Render
 import W3C_CSS
 
 public struct Font: Hashable, Sendable {
