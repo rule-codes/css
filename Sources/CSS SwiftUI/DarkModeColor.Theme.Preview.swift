@@ -1,4 +1,5 @@
 #if canImport(SwiftUI)
+    import CSS_Theming
     import SwiftUI
 
     extension DarkModeColor.Theme {
