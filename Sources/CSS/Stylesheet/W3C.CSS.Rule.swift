@@ -1,6 +1,13 @@
 public import CSS_HTML_Rendering
 import HTML_Render
 import W3C_CSS
+public import W3C_CSS_Animations
+public import W3C_CSS_Cascade
+public import W3C_CSS_Containment
+public import W3C_CSS_Media_Queries
+public import W3C_CSS_Selectors
+public import W3C_CSS_Syntax
+import W3C_CSS_Transitions
 
 extension W3C.CSS.Rule {
     /// A style rule whose declarations are written with the same `.css` chain a view styles itself with.

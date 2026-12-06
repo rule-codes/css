@@ -1,4 +1,5 @@
 public import W3C_CSS
+public import W3C_CSS_Alignment
 
 extension W3C.CSS.AlignItems {
     public static let leading: Self = .start

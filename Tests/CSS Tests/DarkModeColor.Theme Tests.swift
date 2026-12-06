@@ -1,6 +1,7 @@
 import CSS
 import CSS_Theming
 import Testing
+import W3C_CSS_Values
 
 enum `DarkModeColor.Theme Tests` {}
 

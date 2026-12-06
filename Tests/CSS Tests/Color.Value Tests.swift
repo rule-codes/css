@@ -1,5 +1,6 @@
 import CSS
 import Testing
+import W3C_CSS_Values
 
 enum `Color.Value Tests` {}
 

@@ -2,6 +2,10 @@ import CSS
 import CSS_Theming
 import HTML_Render_Test_Support
 import Testing
+import W3C_CSS_Color
+import W3C_CSS_Media_Queries
+import W3C_CSS_Selectors
+import W3C_CSS_Values
 
 enum `Dark Scheme Tests` {}
 

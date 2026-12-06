@@ -1,3 +1,4 @@
+import W3C_CSS_Values
 extension DarkModeColor {
     public func reverse() -> Self {
         .init(

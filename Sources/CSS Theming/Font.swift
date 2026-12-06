@@ -1,6 +1,8 @@
 public import CSS
 import HTML_Render
 import W3C_CSS
+public import W3C_CSS_Fonts
+public import W3C_CSS_Text
 
 public struct Font: Hashable, Sendable {
     public let family: W3C.CSS.FontFamily

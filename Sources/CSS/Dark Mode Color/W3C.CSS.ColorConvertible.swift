@@ -1,4 +1,6 @@
 import W3C_CSS
+public import W3C_CSS_Color
+public import W3C_CSS_Values
 
 extension W3C.CSS.ColorConvertible {
 

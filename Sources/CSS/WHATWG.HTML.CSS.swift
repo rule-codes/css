@@ -1,6 +1,20 @@
 public import CSS_HTML_Rendering
 import HTML_Render
 import W3C_CSS
+public import W3C_CSS_Alignment
+public import W3C_CSS_Backgrounds
+public import W3C_CSS_Box_Model
+public import W3C_CSS_Color
+public import W3C_CSS_Display
+public import W3C_CSS_Flexbox
+public import W3C_CSS_Grid
+public import W3C_CSS_Images
+public import W3C_CSS_Logical
+public import W3C_CSS_Multicolumn
+public import W3C_CSS_Positioning
+public import W3C_CSS_Text
+public import W3C_CSS_Text_Decoration
+public import W3C_CSS_UI
 public import W3C_CSS_Values
 
 extension WHATWG.HTML.CSS {

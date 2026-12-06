@@ -1,4 +1,5 @@
 public import W3C_CSS
+public import W3C_CSS_Values
 
 public typealias ColorProperty = W3C.CSS.WithGlobal<DarkModeColor>
 

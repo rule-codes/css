@@ -3,6 +3,8 @@ import CSS_Theming
 import CSS_Theming_Foundation_Integration
 import Foundation
 import Testing
+import W3C_CSS_Syntax
+import W3C_CSS_Values
 
 enum `DarkModeColor.Theme.Stylesheet Tests` {}
 

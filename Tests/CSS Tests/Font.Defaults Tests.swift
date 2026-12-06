@@ -1,6 +1,9 @@
 import CSS
 import CSS_Theming
 import Testing
+import W3C_CSS_Fonts
+import W3C_CSS_Text
+import W3C_CSS_Values
 
 enum `Font.Defaults Tests` {}
 

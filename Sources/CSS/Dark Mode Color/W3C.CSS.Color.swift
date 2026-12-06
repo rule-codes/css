@@ -1,4 +1,5 @@
 public import W3C_CSS
+public import W3C_CSS_Values
 
 extension W3C.CSS.Color {
     public static let gray100 = Self.hex("1a1a1a")

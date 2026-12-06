@@ -1,4 +1,8 @@
 public import W3C_CSS
+public import W3C_CSS_Animations
+public import W3C_CSS_Cascade
+public import W3C_CSS_Fonts
+public import W3C_CSS_Syntax
 
 extension W3C.CSS.Stylesheet {
     /// Collects rules in the order they are written.

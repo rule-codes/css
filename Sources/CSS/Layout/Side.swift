@@ -1,4 +1,5 @@
 public import W3C_CSS
+public import W3C_CSS_Values
 
 public enum Side: Sendable, Hashable {
     case top(W3C.CSS.LengthPercentage)

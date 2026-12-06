@@ -1,5 +1,7 @@
 import CSS_HTML_Rendering
 public import W3C_CSS
+public import W3C_CSS_Backgrounds
+public import W3C_CSS_Values
 
 public struct Border: Equatable, Sendable {
     public var sides: Swift.Set<Side>?

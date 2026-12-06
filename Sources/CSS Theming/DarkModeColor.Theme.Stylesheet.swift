@@ -1,5 +1,11 @@
 import CSS
 import W3C_CSS
+import W3C_CSS_Backgrounds
+import W3C_CSS_Color
+import W3C_CSS_Selectors
+public import W3C_CSS_Syntax
+import W3C_CSS_Values
+import W3C_CSS_Variables
 
 extension DarkModeColor.Theme {
 

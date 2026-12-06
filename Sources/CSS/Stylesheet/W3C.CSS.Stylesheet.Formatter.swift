@@ -1,4 +1,6 @@
 public import W3C_CSS
+import W3C_CSS_Selectors
+public import W3C_CSS_Syntax
 
 extension W3C.CSS.Stylesheet {
     /// Writes a style sheet as text. `description` is the form for reading; which form a page is
