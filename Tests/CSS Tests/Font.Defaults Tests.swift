@@ -50,7 +50,7 @@ extension `Font.Defaults Tests` {
             Font.Defaults._prepare(snapshotA)
 
             await withTaskGroup(of: Void.self) { group in
-                (0..<4_000).forEach { i in
+                for i in 0..<4_000 {
                     group.addTask {
                         Font.Defaults._prepare(
                             i.isMultiple(of: 2) ? snapshotA : snapshotB
