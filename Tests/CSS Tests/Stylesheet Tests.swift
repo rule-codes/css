@@ -97,7 +97,7 @@ struct `Stylesheet Tests` {
     @Test
     func `a dark-mode colour in a rule is one declaration`() {
         let rule = W3C.CSS.Rule(.class(Name.row)) {
-            $0.color(DarkModeColor(light: .named(.black), dark: .named(.white)))
+            $0.color(CSS.Color(light: .named(.black), dark: .named(.white)))
         }
         #expect(W3C.CSS.Stylesheet.Formatter()(rule) == ".row{color:light-dark(black, white)}")
     }

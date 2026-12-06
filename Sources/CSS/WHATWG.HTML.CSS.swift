@@ -40,7 +40,7 @@ extension WHATWG.HTML.CSS {
 
     @discardableResult
     public func color(
-        _ darkModeColor: DarkModeColor
+        _ darkModeColor: CSS.Color
     ) -> WHATWG.HTML.CSS<WHATWG.HTML.Styled<Base, W3C.CSS.Color.Property>> {
         inlineStyle(W3C.CSS.Color.Property.color(darkModeColor.value))
     }
@@ -50,12 +50,12 @@ extension WHATWG.HTML.CSS {
         light: W3C.CSS.Color,
         dark: W3C.CSS.Color
     ) -> WHATWG.HTML.CSS<WHATWG.HTML.Styled<Base, W3C.CSS.Color.Property>> {
-        color(DarkModeColor(light: light, dark: dark))
+        color(CSS.Color(light: light, dark: dark))
     }
 
     @discardableResult
     public func backgroundColor(
-        _ darkModeColor: DarkModeColor
+        _ darkModeColor: CSS.Color
     ) -> WHATWG.HTML.CSS<WHATWG.HTML.Styled<Base, W3C.CSS.BackgroundColor>> {
         inlineStyle(W3C.CSS.BackgroundColor.color(darkModeColor.value))
     }
@@ -65,14 +65,14 @@ extension WHATWG.HTML.CSS {
         light: W3C.CSS.Color,
         dark: W3C.CSS.Color
     ) -> WHATWG.HTML.CSS<WHATWG.HTML.Styled<Base, W3C.CSS.BackgroundColor>> {
-        backgroundColor(DarkModeColor(light: light, dark: dark))
+        backgroundColor(CSS.Color(light: light, dark: dark))
     }
 
     @discardableResult
     public func border(
         width: W3C.CSS.BorderWidth,
         style: W3C.CSS.LineStyle,
-        color: DarkModeColor
+        color: CSS.Color
     ) -> WHATWG.HTML.CSS<WHATWG.HTML.Styled<Base, W3C.CSS.Border>> {
         inlineStyle(W3C.CSS.Border(width: width, style: style, color: color.value))
     }
@@ -82,7 +82,7 @@ extension WHATWG.HTML.CSS {
 
     @discardableResult
     public func accentColor(
-        _ darkModeColor: DarkModeColor
+        _ darkModeColor: CSS.Color
     ) -> WHATWG.HTML.CSS<WHATWG.HTML.Styled<Base, W3C.CSS.AccentColor>> {
         inlineStyle(W3C.CSS.AccentColor.color(darkModeColor.value))
     }
@@ -92,7 +92,7 @@ extension WHATWG.HTML.CSS {
         light: W3C.CSS.Color,
         dark: W3C.CSS.Color
     ) -> WHATWG.HTML.CSS<WHATWG.HTML.Styled<Base, W3C.CSS.AccentColor>> {
-        accentColor(DarkModeColor(light: light, dark: dark))
+        accentColor(CSS.Color(light: light, dark: dark))
     }
 }
 
@@ -100,7 +100,7 @@ extension WHATWG.HTML.CSS {
 
     @discardableResult
     public func borderBlockColor(
-        _ darkModeColor: DarkModeColor
+        _ darkModeColor: CSS.Color
     ) -> WHATWG.HTML.CSS<WHATWG.HTML.Styled<Base, W3C.CSS.BorderBlockColor>> {
         inlineStyle(W3C.CSS.BorderBlockColor.color(darkModeColor.value))
     }
@@ -110,7 +110,7 @@ extension WHATWG.HTML.CSS {
         light: W3C.CSS.Color,
         dark: W3C.CSS.Color
     ) -> WHATWG.HTML.CSS<WHATWG.HTML.Styled<Base, W3C.CSS.BorderBlockColor>> {
-        borderBlockColor(DarkModeColor(light: light, dark: dark))
+        borderBlockColor(CSS.Color(light: light, dark: dark))
     }
 }
 
@@ -118,7 +118,7 @@ extension WHATWG.HTML.CSS {
 
     @discardableResult
     public func borderBlockEndColor(
-        _ darkModeColor: DarkModeColor
+        _ darkModeColor: CSS.Color
     ) -> WHATWG.HTML.CSS<WHATWG.HTML.Styled<Base, W3C.CSS.BorderBlockEndColor>> {
         inlineStyle(W3C.CSS.BorderBlockEndColor.color(darkModeColor.value))
     }
@@ -128,7 +128,7 @@ extension WHATWG.HTML.CSS {
         light: W3C.CSS.Color,
         dark: W3C.CSS.Color
     ) -> WHATWG.HTML.CSS<WHATWG.HTML.Styled<Base, W3C.CSS.BorderBlockEndColor>> {
-        borderBlockEndColor(DarkModeColor(light: light, dark: dark))
+        borderBlockEndColor(CSS.Color(light: light, dark: dark))
     }
 }
 
@@ -136,7 +136,7 @@ extension WHATWG.HTML.CSS {
 
     @discardableResult
     public func borderBlockStartColor(
-        _ darkModeColor: DarkModeColor
+        _ darkModeColor: CSS.Color
     ) -> WHATWG.HTML.CSS<WHATWG.HTML.Styled<Base, W3C.CSS.BorderBlockStartColor>> {
         inlineStyle(W3C.CSS.BorderBlockStartColor.color(darkModeColor.value))
     }
@@ -146,7 +146,7 @@ extension WHATWG.HTML.CSS {
         light: W3C.CSS.Color,
         dark: W3C.CSS.Color
     ) -> WHATWG.HTML.CSS<WHATWG.HTML.Styled<Base, W3C.CSS.BorderBlockStartColor>> {
-        borderBlockStartColor(DarkModeColor(light: light, dark: dark))
+        borderBlockStartColor(CSS.Color(light: light, dark: dark))
     }
 }
 
@@ -154,7 +154,7 @@ extension WHATWG.HTML.CSS {
 
     @discardableResult
     public func borderBottomColor(
-        _ darkModeColor: DarkModeColor
+        _ darkModeColor: CSS.Color
     ) -> WHATWG.HTML.CSS<WHATWG.HTML.Styled<Base, W3C.CSS.BorderBottomColor>> {
         inlineStyle(W3C.CSS.BorderBottomColor.color(darkModeColor.value))
     }
@@ -164,7 +164,7 @@ extension WHATWG.HTML.CSS {
         light: W3C.CSS.Color,
         dark: W3C.CSS.Color
     ) -> WHATWG.HTML.CSS<WHATWG.HTML.Styled<Base, W3C.CSS.BorderBottomColor>> {
-        borderBottomColor(DarkModeColor(light: light, dark: dark))
+        borderBottomColor(CSS.Color(light: light, dark: dark))
     }
 }
 
@@ -172,7 +172,7 @@ extension WHATWG.HTML.CSS {
 
     @discardableResult
     public func borderColor(
-        _ darkModeColor: DarkModeColor
+        _ darkModeColor: CSS.Color
     ) -> WHATWG.HTML.CSS<WHATWG.HTML.Styled<Base, W3C.CSS.BorderColor>> {
         inlineStyle(W3C.CSS.BorderColor.color(darkModeColor.value))
     }
@@ -182,7 +182,7 @@ extension WHATWG.HTML.CSS {
         light: W3C.CSS.Color,
         dark: W3C.CSS.Color
     ) -> WHATWG.HTML.CSS<WHATWG.HTML.Styled<Base, W3C.CSS.BorderColor>> {
-        borderColor(DarkModeColor(light: light, dark: dark))
+        borderColor(CSS.Color(light: light, dark: dark))
     }
 }
 
@@ -190,7 +190,7 @@ extension WHATWG.HTML.CSS {
 
     @discardableResult
     public func borderInlineColor(
-        _ darkModeColor: DarkModeColor
+        _ darkModeColor: CSS.Color
     ) -> WHATWG.HTML.CSS<WHATWG.HTML.Styled<Base, W3C.CSS.BorderInlineColor>> {
         inlineStyle(W3C.CSS.BorderInlineColor.color(darkModeColor.value))
     }
@@ -200,7 +200,7 @@ extension WHATWG.HTML.CSS {
         light: W3C.CSS.Color,
         dark: W3C.CSS.Color
     ) -> WHATWG.HTML.CSS<WHATWG.HTML.Styled<Base, W3C.CSS.BorderInlineColor>> {
-        borderInlineColor(DarkModeColor(light: light, dark: dark))
+        borderInlineColor(CSS.Color(light: light, dark: dark))
     }
 }
 
@@ -208,7 +208,7 @@ extension WHATWG.HTML.CSS {
 
     @discardableResult
     public func borderInlineEndColor(
-        _ darkModeColor: DarkModeColor
+        _ darkModeColor: CSS.Color
     ) -> WHATWG.HTML.CSS<WHATWG.HTML.Styled<Base, W3C.CSS.BorderInlineEndColor>> {
         inlineStyle(W3C.CSS.BorderInlineEndColor.color(darkModeColor.value))
     }
@@ -218,7 +218,7 @@ extension WHATWG.HTML.CSS {
         light: W3C.CSS.Color,
         dark: W3C.CSS.Color
     ) -> WHATWG.HTML.CSS<WHATWG.HTML.Styled<Base, W3C.CSS.BorderInlineEndColor>> {
-        borderInlineEndColor(DarkModeColor(light: light, dark: dark))
+        borderInlineEndColor(CSS.Color(light: light, dark: dark))
     }
 }
 
@@ -226,7 +226,7 @@ extension WHATWG.HTML.CSS {
 
     @discardableResult
     public func borderInlineStartColor(
-        _ darkModeColor: DarkModeColor
+        _ darkModeColor: CSS.Color
     ) -> WHATWG.HTML.CSS<WHATWG.HTML.Styled<Base, W3C.CSS.BorderInlineStartColor>> {
         inlineStyle(W3C.CSS.BorderInlineStartColor.color(darkModeColor.value))
     }
@@ -236,7 +236,7 @@ extension WHATWG.HTML.CSS {
         light: W3C.CSS.Color,
         dark: W3C.CSS.Color
     ) -> WHATWG.HTML.CSS<WHATWG.HTML.Styled<Base, W3C.CSS.BorderInlineStartColor>> {
-        borderInlineStartColor(DarkModeColor(light: light, dark: dark))
+        borderInlineStartColor(CSS.Color(light: light, dark: dark))
     }
 }
 
@@ -244,7 +244,7 @@ extension WHATWG.HTML.CSS {
 
     @discardableResult
     public func borderLeftColor(
-        _ darkModeColor: DarkModeColor
+        _ darkModeColor: CSS.Color
     ) -> WHATWG.HTML.CSS<WHATWG.HTML.Styled<Base, W3C.CSS.BorderLeftColor>> {
         inlineStyle(W3C.CSS.BorderLeftColor.color(darkModeColor.value))
     }
@@ -254,7 +254,7 @@ extension WHATWG.HTML.CSS {
         light: W3C.CSS.Color,
         dark: W3C.CSS.Color
     ) -> WHATWG.HTML.CSS<WHATWG.HTML.Styled<Base, W3C.CSS.BorderLeftColor>> {
-        borderLeftColor(DarkModeColor(light: light, dark: dark))
+        borderLeftColor(CSS.Color(light: light, dark: dark))
     }
 }
 
@@ -262,7 +262,7 @@ extension WHATWG.HTML.CSS {
 
     @discardableResult
     public func borderRightColor(
-        _ darkModeColor: DarkModeColor
+        _ darkModeColor: CSS.Color
     ) -> WHATWG.HTML.CSS<WHATWG.HTML.Styled<Base, W3C.CSS.BorderRightColor>> {
         inlineStyle(W3C.CSS.BorderRightColor.color(darkModeColor.value))
     }
@@ -272,7 +272,7 @@ extension WHATWG.HTML.CSS {
         light: W3C.CSS.Color,
         dark: W3C.CSS.Color
     ) -> WHATWG.HTML.CSS<WHATWG.HTML.Styled<Base, W3C.CSS.BorderRightColor>> {
-        borderRightColor(DarkModeColor(light: light, dark: dark))
+        borderRightColor(CSS.Color(light: light, dark: dark))
     }
 }
 
@@ -280,7 +280,7 @@ extension WHATWG.HTML.CSS {
 
     @discardableResult
     public func borderTopColor(
-        _ darkModeColor: DarkModeColor
+        _ darkModeColor: CSS.Color
     ) -> WHATWG.HTML.CSS<WHATWG.HTML.Styled<Base, W3C.CSS.BorderTopColor>> {
         inlineStyle(W3C.CSS.BorderTopColor.color(darkModeColor.value))
     }
@@ -290,7 +290,7 @@ extension WHATWG.HTML.CSS {
         light: W3C.CSS.Color,
         dark: W3C.CSS.Color
     ) -> WHATWG.HTML.CSS<WHATWG.HTML.Styled<Base, W3C.CSS.BorderTopColor>> {
-        borderTopColor(DarkModeColor(light: light, dark: dark))
+        borderTopColor(CSS.Color(light: light, dark: dark))
     }
 }
 
@@ -298,7 +298,7 @@ extension WHATWG.HTML.CSS {
 
     @discardableResult
     public func caretColor(
-        _ darkModeColor: DarkModeColor
+        _ darkModeColor: CSS.Color
     ) -> WHATWG.HTML.CSS<WHATWG.HTML.Styled<Base, W3C.CSS.CaretColor>> {
         inlineStyle(W3C.CSS.CaretColor.color(darkModeColor.value))
     }
@@ -308,7 +308,7 @@ extension WHATWG.HTML.CSS {
         light: W3C.CSS.Color,
         dark: W3C.CSS.Color
     ) -> WHATWG.HTML.CSS<WHATWG.HTML.Styled<Base, W3C.CSS.CaretColor>> {
-        caretColor(DarkModeColor(light: light, dark: dark))
+        caretColor(CSS.Color(light: light, dark: dark))
     }
 }
 
@@ -316,7 +316,7 @@ extension WHATWG.HTML.CSS {
 
     @discardableResult
     public func columnRuleColor(
-        _ darkModeColor: DarkModeColor
+        _ darkModeColor: CSS.Color
     ) -> WHATWG.HTML.CSS<WHATWG.HTML.Styled<Base, W3C.CSS.ColumnRuleColor>> {
         inlineStyle(W3C.CSS.ColumnRuleColor.color(darkModeColor.value))
     }
@@ -326,7 +326,7 @@ extension WHATWG.HTML.CSS {
         light: W3C.CSS.Color,
         dark: W3C.CSS.Color
     ) -> WHATWG.HTML.CSS<WHATWG.HTML.Styled<Base, W3C.CSS.ColumnRuleColor>> {
-        columnRuleColor(DarkModeColor(light: light, dark: dark))
+        columnRuleColor(CSS.Color(light: light, dark: dark))
     }
 }
 
@@ -334,7 +334,7 @@ extension WHATWG.HTML.CSS {
 
     @discardableResult
     public func fill(
-        _ darkModeColor: DarkModeColor
+        _ darkModeColor: CSS.Color
     ) -> WHATWG.HTML.CSS<WHATWG.HTML.Styled<Base, W3C.CSS.Fill>> {
         inlineStyle(W3C.CSS.Fill.color(darkModeColor.value))
     }
@@ -344,7 +344,7 @@ extension WHATWG.HTML.CSS {
         light: W3C.CSS.Color,
         dark: W3C.CSS.Color
     ) -> WHATWG.HTML.CSS<WHATWG.HTML.Styled<Base, W3C.CSS.Fill>> {
-        fill(DarkModeColor(light: light, dark: dark))
+        fill(CSS.Color(light: light, dark: dark))
     }
 }
 
@@ -352,7 +352,7 @@ extension WHATWG.HTML.CSS {
 
     @discardableResult
     public func floodColor(
-        _ darkModeColor: DarkModeColor
+        _ darkModeColor: CSS.Color
     ) -> WHATWG.HTML.CSS<WHATWG.HTML.Styled<Base, W3C.CSS.FloodColor>> {
         inlineStyle(W3C.CSS.FloodColor.color(darkModeColor.value))
     }
@@ -362,7 +362,7 @@ extension WHATWG.HTML.CSS {
         light: W3C.CSS.Color,
         dark: W3C.CSS.Color
     ) -> WHATWG.HTML.CSS<WHATWG.HTML.Styled<Base, W3C.CSS.FloodColor>> {
-        floodColor(DarkModeColor(light: light, dark: dark))
+        floodColor(CSS.Color(light: light, dark: dark))
     }
 }
 
@@ -370,7 +370,7 @@ extension WHATWG.HTML.CSS {
 
     @discardableResult
     public func lightingColor(
-        _ darkModeColor: DarkModeColor
+        _ darkModeColor: CSS.Color
     ) -> WHATWG.HTML.CSS<WHATWG.HTML.Styled<Base, W3C.CSS.LightingColor>> {
         inlineStyle(W3C.CSS.LightingColor.color(darkModeColor.value))
     }
@@ -380,7 +380,7 @@ extension WHATWG.HTML.CSS {
         light: W3C.CSS.Color,
         dark: W3C.CSS.Color
     ) -> WHATWG.HTML.CSS<WHATWG.HTML.Styled<Base, W3C.CSS.LightingColor>> {
-        lightingColor(DarkModeColor(light: light, dark: dark))
+        lightingColor(CSS.Color(light: light, dark: dark))
     }
 }
 
@@ -388,7 +388,7 @@ extension WHATWG.HTML.CSS {
 
     @discardableResult
     public func outlineColor(
-        _ darkModeColor: DarkModeColor
+        _ darkModeColor: CSS.Color
     ) -> WHATWG.HTML.CSS<WHATWG.HTML.Styled<Base, W3C.CSS.OutlineColor>> {
         inlineStyle(W3C.CSS.OutlineColor.color(darkModeColor.value))
     }
@@ -398,7 +398,7 @@ extension WHATWG.HTML.CSS {
         light: W3C.CSS.Color,
         dark: W3C.CSS.Color
     ) -> WHATWG.HTML.CSS<WHATWG.HTML.Styled<Base, W3C.CSS.OutlineColor>> {
-        outlineColor(DarkModeColor(light: light, dark: dark))
+        outlineColor(CSS.Color(light: light, dark: dark))
     }
 }
 
@@ -406,7 +406,7 @@ extension WHATWG.HTML.CSS {
 
     @discardableResult
     public func stopColor(
-        _ darkModeColor: DarkModeColor
+        _ darkModeColor: CSS.Color
     ) -> WHATWG.HTML.CSS<WHATWG.HTML.Styled<Base, W3C.CSS.StopColor>> {
         inlineStyle(W3C.CSS.StopColor.color(darkModeColor.value))
     }
@@ -416,7 +416,7 @@ extension WHATWG.HTML.CSS {
         light: W3C.CSS.Color,
         dark: W3C.CSS.Color
     ) -> WHATWG.HTML.CSS<WHATWG.HTML.Styled<Base, W3C.CSS.StopColor>> {
-        stopColor(DarkModeColor(light: light, dark: dark))
+        stopColor(CSS.Color(light: light, dark: dark))
     }
 }
 
@@ -424,7 +424,7 @@ extension WHATWG.HTML.CSS {
 
     @discardableResult
     public func stroke(
-        _ darkModeColor: DarkModeColor
+        _ darkModeColor: CSS.Color
     ) -> WHATWG.HTML.CSS<WHATWG.HTML.Styled<Base, W3C.CSS.Stroke>> {
         inlineStyle(W3C.CSS.Stroke.color(darkModeColor.value))
     }
@@ -434,7 +434,7 @@ extension WHATWG.HTML.CSS {
         light: W3C.CSS.Color,
         dark: W3C.CSS.Color
     ) -> WHATWG.HTML.CSS<WHATWG.HTML.Styled<Base, W3C.CSS.Stroke>> {
-        stroke(DarkModeColor(light: light, dark: dark))
+        stroke(CSS.Color(light: light, dark: dark))
     }
 }
 
@@ -442,7 +442,7 @@ extension WHATWG.HTML.CSS {
 
     @discardableResult
     public func textDecorationColor(
-        _ darkModeColor: DarkModeColor
+        _ darkModeColor: CSS.Color
     ) -> WHATWG.HTML.CSS<WHATWG.HTML.Styled<Base, W3C.CSS.TextDecorationColor>> {
         inlineStyle(W3C.CSS.TextDecorationColor.color(darkModeColor.value))
     }
@@ -452,7 +452,7 @@ extension WHATWG.HTML.CSS {
         light: W3C.CSS.Color,
         dark: W3C.CSS.Color
     ) -> WHATWG.HTML.CSS<WHATWG.HTML.Styled<Base, W3C.CSS.TextDecorationColor>> {
-        textDecorationColor(DarkModeColor(light: light, dark: dark))
+        textDecorationColor(CSS.Color(light: light, dark: dark))
     }
 }
 
@@ -460,7 +460,7 @@ extension WHATWG.HTML.CSS {
 
     @discardableResult
     public func textEmphasisColor(
-        _ darkModeColor: DarkModeColor
+        _ darkModeColor: CSS.Color
     ) -> WHATWG.HTML.CSS<WHATWG.HTML.Styled<Base, W3C.CSS.TextEmphasisColor>> {
         inlineStyle(W3C.CSS.TextEmphasisColor.color(darkModeColor.value))
     }
@@ -470,7 +470,7 @@ extension WHATWG.HTML.CSS {
         light: W3C.CSS.Color,
         dark: W3C.CSS.Color
     ) -> WHATWG.HTML.CSS<WHATWG.HTML.Styled<Base, W3C.CSS.TextEmphasisColor>> {
-        textEmphasisColor(DarkModeColor(light: light, dark: dark))
+        textEmphasisColor(CSS.Color(light: light, dark: dark))
     }
 }
 

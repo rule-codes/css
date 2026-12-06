@@ -11,15 +11,15 @@ extension WHATWG.HTML.CSS {
     @discardableResult
     @CSS_HTML_Rendering::CSS.Builder
     public func border(
-        _ border: Border?
+        _ border: CSS.Border?
     ) -> WHATWG.HTML.CSS<some WHATWG.HTML.View> {
         if let border {
             let value = [border.width?.description, border.style?.description, border.color?.value.description]
                 .compactMap { $0 }
                 .joined(separator: " ")
-            let sides: Swift.Set<Border.Side> = border.sides ?? .init(Border.Side.allCases)
+            let sides: Swift.Set<CSS.Border.Side> = border.sides ?? .init(CSS.Border.Side.allCases)
 
-            if sides.count == Border.Side.allCases.count {
+            if sides.count == CSS.Border.Side.allCases.count {
                 base.inline(style: RawProperty<W3C.CSS.Border>(value))
             } else {
                 base
@@ -36,57 +36,11 @@ extension WHATWG.HTML.CSS {
     @inlinable
     @discardableResult
     public func border(
-        _ sides: [Border.Side] = Border.Side.allCases,
+        _ sides: [CSS.Border.Side] = CSS.Border.Side.allCases,
         width: W3C.CSS.BorderWidth? = nil,
         style: W3C.CSS.LineStyle? = .solid,
-        color: DarkModeColor? = nil
+        color: CSS.Color? = nil
     ) -> WHATWG.HTML.CSS<some WHATWG.HTML.View> {
-        self.border(Border(sides: .init(sides), width: width, style: style, color: color))
-    }
-}
-
-extension WHATWG.HTML.CSS {
-    @available(*, deprecated, message: "rewrite: border([.top], width: $0, style: $1, color: $2)")
-    @inlinable
-    @discardableResult
-    public func borderTop(
-        width: W3C.CSS.BorderWidth? = nil,
-        style: W3C.CSS.LineStyle? = .solid,
-        color: DarkModeColor? = nil
-    ) -> WHATWG.HTML.CSS<some WHATWG.HTML.View> {
-        self.border([.top], width: width, style: style, color: color)
-    }
-
-    @available(*, deprecated, message: "rewrite: border([.bottom], width: $0, style: $1, color: $2)")
-    @inlinable
-    @discardableResult
-    public func borderBottom(
-        width: W3C.CSS.BorderWidth? = nil,
-        style: W3C.CSS.LineStyle? = .solid,
-        color: DarkModeColor? = nil
-    ) -> WHATWG.HTML.CSS<some WHATWG.HTML.View> {
-        self.border([.bottom], width: width, style: style, color: color)
-    }
-
-    @available(*, deprecated, message: "rewrite: border([.left], width: $0, style: $1, color: $2)")
-    @inlinable
-    @discardableResult
-    public func borderLeft(
-        width: W3C.CSS.BorderWidth? = nil,
-        style: W3C.CSS.LineStyle? = .solid,
-        color: DarkModeColor? = nil
-    ) -> WHATWG.HTML.CSS<some WHATWG.HTML.View> {
-        self.border([.left], width: width, style: style, color: color)
-    }
-
-    @available(*, deprecated, message: "rewrite: border([.right], width: $0, style: $1, color: $2)")
-    @inlinable
-    @discardableResult
-    public func borderRight(
-        width: W3C.CSS.BorderWidth? = nil,
-        style: W3C.CSS.LineStyle? = .solid,
-        color: DarkModeColor? = nil
-    ) -> WHATWG.HTML.CSS<some WHATWG.HTML.View> {
-        self.border([.right], width: width, style: style, color: color)
+        self.border(CSS.Border(sides: .init(sides), width: width, style: style, color: color))
     }
 }

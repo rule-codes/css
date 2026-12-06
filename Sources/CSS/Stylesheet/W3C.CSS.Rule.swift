@@ -51,7 +51,7 @@ extension W3C.CSS.Rule {
                 ? nil
                 : .qualified(
                     .init(
-                        (context.selector.map { $0.rawValue + " " } ?? "") + "&" + (context.pseudo?.rawValue ?? ""),
+                        (context.selector.map { String($0) + " " } ?? "") + "&" + (context.pseudo.map { String($0) } ?? ""),
                         declarations
                     )
                 )
@@ -64,7 +64,7 @@ extension W3C.CSS.Rule {
     /// An at-rule's name and prelude: `@media print` is `media` and `print`.
     static func head(_ atRule: WHATWG.HTML.AtRule) -> (name: String, prelude: String) {
         if let media = atRule.media { return (W3C.CSS.Media.identifier, media.prelude) }
-        let raw = atRule.rawValue
+        let raw = String(atRule)
         let text = raw.drop(while: { $0 == "@" })
         let name = text.prefix(while: { $0 != " " })
         return (String(name), String(text.dropFirst(name.count).drop(while: { $0 == " " })))

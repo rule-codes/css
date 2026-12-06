@@ -40,5 +40,3 @@
 @_exported public import W3C_CSS_Variables
 @_exported public import W3C_CSS_Visual
 @_exported public import W3C_CSS_Writing_Modes
-
-public typealias CSS = W3C.CSS

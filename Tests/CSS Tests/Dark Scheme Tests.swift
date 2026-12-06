@@ -13,7 +13,7 @@ extension `Dark Scheme Tests` {
     @Suite
     struct `One Declaration With light-dark` {
 
-        static let pair = DarkModeColor(light: .named(.black), dark: .named(.white))
+        static let pair = CSS.Color(light: .named(.black), dark: .named(.white))
 
         @Test
         func `a colour pair is one light-dark declaration`() throws {
@@ -45,7 +45,7 @@ extension `Dark Scheme Tests` {
 
         @Test
         func `a single colour declares one plain value`() throws {
-            let html = try String(WHATWG.HTML.Document { tag("p").css.color(DarkModeColor(.named(.black))) })
+            let html = try String(WHATWG.HTML.Document { tag("p").css.color(CSS.Color(.named(.black))) })
             #expect(html.contains("color:black"))
             #expect(!html.contains("light-dark"))
         }
