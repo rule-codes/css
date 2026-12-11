@@ -2,7 +2,7 @@ import W3C_CSS
 import W3C_CSS_Values
 
 extension CSS.Theme {
-    public struct Border: Sendable {
+    @frozen public struct Border: Sendable {
         public var primary: CSS.Color
         public var secondary: CSS.Color
         public var tertiary: CSS.Color

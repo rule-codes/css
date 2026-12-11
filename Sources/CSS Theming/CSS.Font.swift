@@ -5,7 +5,7 @@ public import W3C_CSS_Fonts
 public import W3C_CSS_Text
 
 extension CSS {
-    public struct Font: Hashable, Sendable {
+    @frozen public struct Font: Hashable, Sendable {
         public let family: W3C.CSS.FontFamily
         public let size: W3C.CSS.FontSize
         public let stretch: W3C.CSS.FontStretch

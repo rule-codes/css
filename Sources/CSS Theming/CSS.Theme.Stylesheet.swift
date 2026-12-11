@@ -14,13 +14,12 @@ extension CSS.Theme {
 }
 
 extension CSS.Theme {
-    public struct Stylesheet: CustomStringConvertible {
+    @frozen public struct Stylesheet: CustomStringConvertible {
         let theme: CSS.Theme
     }
 }
 
 extension CSS.Theme.Stylesheet {
-    /// The theme's custom properties, in the order the stylesheet declares them.
     public var variables: [(name: String, color: CSS.Color)] {
         [
             (name: "color-gray", color: theme.gray),
@@ -94,8 +93,6 @@ extension CSS.Theme.Stylesheet {
 }
 
 extension CSS.Theme.Stylesheet {
-    /// The theme as a typed stylesheet: the custom properties and their colour scheme (see
-    /// `override(_:)`), then a utility class for each text, background and border role.
     public var sheet: W3C.CSS.Stylesheet {
         W3C.CSS.Stylesheet {
             Self.override(variables)
@@ -118,13 +115,10 @@ extension CSS.Theme.Stylesheet {
         }
     }
 
-    /// The stylesheet as CSSOM writes it, one rule a line. `W3C.CSS.Stylesheet.Formatter()` writes
-    /// `sheet` in its shortest form.
     public var description: String {
         W3C.CSS.Stylesheet.Formatter.readable(sheet)
     }
 
-    /// A class `.<prefix>-<role>` for each role, setting the property to `var(--<variable>-<role>)`.
     private static func utilities<P: W3C.CSS.Property>(
         _: P.Type,
         prefix: String,
@@ -140,16 +134,6 @@ extension CSS.Theme.Stylesheet {
 }
 
 extension CSS.Theme.Stylesheet {
-    /// Declares each variable as a custom property whose value is `light-dark(light, dark)`
-    /// (CSS Color Level 5, section 13), with the colour scheme that chooses between them.
-    ///
-    /// `:root` declares `color-scheme: light dark` (CSS Color Adjustment Level 1, section 2.1), so a
-    /// page follows the system setting. A page that sets `data-theme="light"` or `data-theme="dark"`
-    /// on its root element sets that one scheme. Because `light-dark()` follows the scheme of the
-    /// element it is used on, the same choice reaches the custom properties, form controls, scroll
-    /// bars, the page's canvas and every colour a view declares inline.
-    ///
-    /// A name is written after `--`, so `"text-primary"` declares `--text-primary`.
     public static func override(_ variables: [(name: String, color: CSS.Color)]) -> [W3C.CSS.Rule] {
         let root = W3C.CSS.Selector.pseudo(.root)
         let scheme = { (value: W3C.CSS.ColorScheme) in value.declaration }

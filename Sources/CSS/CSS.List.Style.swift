@@ -6,9 +6,7 @@ public import W3C_CSS_Lists
 public import W3C_CSS_Values
 
 extension CSS.List {
-    /// A list's markers. `reset` removes them and the indent a browser gives lists, which its default
-    /// style sheet sets as `padding-inline-start` (HTML, section 15.3.8), whichever way the text runs.
-    public enum Style: Sendable {
+    @frozen public enum Style: Sendable {
         case reset
         case style(W3C.CSS.ListStyle)
     }

@@ -3,7 +3,7 @@ import W3C_CSS
 import W3C_CSS_Values
 
 extension CSS {
-    public struct Theme: Sendable {
+    @frozen public struct Theme: Sendable {
         public var gray: CSS.Color
         public var blue: CSS.Color
         public var green: CSS.Color
@@ -104,7 +104,6 @@ extension CSS.Color {
 }
 
 extension CSS.Theme {
-    /// Runs `operation` with `theme` as the current theme, for the current task and its child tasks.
     public static func with<R, Failure: Swift.Error>(
         _ theme: CSS.Theme,
         operation: () throws(Failure) -> R

@@ -2,7 +2,7 @@ public import CSS_Theming
 
 extension CSS.Theme.Stylesheet.Foundation {
 
-    public enum Error: Swift.Error, Sendable {
+    @frozen public enum Error: Swift.Error, Sendable {
 
         case directoryCreationFailed(path: String, reason: String)
 

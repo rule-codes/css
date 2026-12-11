@@ -3,13 +3,7 @@ import W3C_CSS_Selectors
 public import W3C_CSS_Syntax
 
 extension W3C.CSS.Stylesheet {
-    /// Writes a style sheet as text. `description` is the form for reading; which form a page is
-    /// sent is a choice, so it is made here and not in the standard's package.
-    ///
-    /// `Formatter()` writes the shortest text: no line breaks, no space around braces, commas or
-    /// semicolons, and no semicolon after a block's last declaration. `Formatter.readable` writes
-    /// as CSSOM serializes the sheet: one rule a line, nested rules indented.
-    public struct Formatter: Sendable, Hashable {
+    @frozen public struct Formatter: Sendable, Hashable {
         let minifies: Bool
 
         public init() {
@@ -23,7 +17,6 @@ extension W3C.CSS.Stylesheet {
 }
 
 extension W3C.CSS.Stylesheet.Formatter {
-    /// As CSSOM serializes the sheet: one rule a line, nested rules indented.
     public static let readable = Self(minifies: false)
 
     public func callAsFunction(_ sheet: W3C.CSS.Stylesheet) -> String {
@@ -55,15 +48,12 @@ extension W3C.CSS.Stylesheet.Formatter {
         }
     }
 
-    /// Declarations separated by semicolons, then nested rules; a semicolon ends the last
-    /// declaration only where a nested rule follows it.
     static func block(_ declarations: [W3C.CSS.Declaration], _ rules: [W3C.CSS.Rule] = []) -> String {
         let separator = declarations.isEmpty || rules.isEmpty ? "" : ";"
         return "{" + declarations.map(\.description).joined(separator: ";") + separator
             + rules.map(minified).joined() + "}"
     }
 
-    /// A selector with nothing around its combinators: `a>b`, and one space for a descendant.
     static func tight(_ selector: W3C.CSS.Selector) -> String {
         selector.tail.reduce(into: selector.head.description) {
             $0 += $1.combinator.description + $1.compound.description

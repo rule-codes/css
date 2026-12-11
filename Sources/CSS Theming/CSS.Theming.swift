@@ -1,7 +1,7 @@
 public import CSS
 
 extension CSS {
-    public struct Theming: Sendable {
+    @frozen public struct Theming: Sendable {
         public var theme: CSS.Theme
         public var font: CSS.Font.Defaults
 
@@ -16,7 +16,6 @@ extension CSS {
 }
 
 extension CSS.Theming {
-    /// Sets the theme every task reads where no `with(_:operation:)` scope sets one.
     public static func prepare(_ modify: (inout CSS.Theming) -> Void) {
         var values = CSS.Theming()
         modify(&values)
@@ -24,7 +23,6 @@ extension CSS.Theming {
         CSS.Font.Defaults._prepare(values.font)
     }
 
-    /// Runs `operation` with the theme changed by `modify`, for the current task and its child tasks.
     public static func with<R, Failure: Swift.Error>(
         _ modify: (inout CSS.Theming) -> Void,
         operation: () throws(Failure) -> R

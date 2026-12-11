@@ -250,12 +250,6 @@ extension W3C.CSS.Color {
         return adjustBrightness(by: percent)
     }
 
-    /// This color with alpha `alpha`, clamped to 0...1.
-    ///
-    /// Forms without known channels (named colors outside the basic 16, `hwb`,
-    /// `lab`, `color-mix()` and the like) become
-    /// `color-mix(in srgb, <color>, transparent <100 - alpha>%)`, which the
-    /// browser resolves to the same color at that alpha.
     public func opacity(_ alpha: Double) -> W3C.CSS.Color {
         let clampedAlpha = min(1.0, max(0.0, alpha))
         let transparentMix = W3C.CSS.Color.mix(
@@ -347,13 +341,6 @@ extension W3C.CSS.Color {
         }
     }
 
-    /// This color moved toward white (`percent > 0`) or black (`percent < 0`)
-    /// by `percent`, clamped to -1...1: 1 is white, -1 is black.
-    ///
-    /// Forms without known channels (named colors outside the basic 16, `hwb`,
-    /// `lab`, `color-mix()` and the like) become
-    /// `color-mix(in srgb, <color>, white|black <percent>%)`, the same mix the
-    /// channel arithmetic performs.
     public func adjustBrightness(by percent: Double) -> W3C.CSS.Color {
         let percent = min(1, max(-1, percent))
         let towardMix = W3C.CSS.Color.mix(

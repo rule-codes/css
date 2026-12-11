@@ -5,7 +5,7 @@ import W3C_CSS_Text
 import W3C_CSS_Values
 
 extension CSS.Font {
-    public struct Defaults: Sendable {
+    @frozen public struct Defaults: Sendable {
         // swift-linter:disable:next compound identifier
         // REASON: the name of Apple's text style (SwiftUI Font.TextStyle), which this family follows.
         public var extraLargeTitle2: CSS.Font
@@ -234,7 +234,6 @@ extension CSS.Font.Defaults {
 }
 
 extension CSS.Font.Defaults {
-    /// Runs `operation` with `font` as the current presets, for the current task and its child tasks.
     public static func with<R, Failure: Swift.Error>(
         _ font: CSS.Font.Defaults,
         operation: () throws(Failure) -> R

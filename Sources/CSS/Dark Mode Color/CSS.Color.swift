@@ -2,7 +2,7 @@ public import W3C_CSS
 public import W3C_CSS_Values
 
 extension CSS {
-    public struct Color: Sendable, Hashable {
+    @frozen public struct Color: Sendable, Hashable {
         public let light: W3C.CSS.Color
 
         public let dark: W3C.CSS.Color
@@ -40,9 +40,6 @@ extension CSS.Color {
     @inlinable
     public var isSingleColor: Bool { light == dark }
 
-    /// The colour as one CSS value: `light-dark(light, dark)` (CSS Color Level 5, section 13), or the
-    /// light colour where the two are the same. Which one a browser uses follows the element's
-    /// `color-scheme`; the theme stylesheet sets it on the root, and `data-theme` chooses one.
     @inlinable
     public var value: W3C.CSS.Color {
         isSingleColor ? light : .lightDark(light, dark)
@@ -112,6 +109,5 @@ extension W3C.CSS.Color {
 }
 
 extension CSS.Color: CustomStringConvertible {
-    /// The colour as CSS writes it: see `value`.
     public var description: String { value.description }
 }

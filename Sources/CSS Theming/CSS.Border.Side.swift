@@ -1,5 +1,5 @@
 extension CSS.Border {
-    public enum Side: String, Hashable, Sendable, CaseIterable {
+    @frozen public enum Side: String, Hashable, Sendable, CaseIterable {
         case top, left, right, bottom
     }
 }

@@ -4,7 +4,7 @@ public import W3C_CSS_Backgrounds
 public import W3C_CSS_Values
 
 extension CSS {
-    public struct Border: Equatable, Sendable {
+    @frozen public struct Border: Equatable, Sendable {
         public var sides: Swift.Set<Side>?
         public var width: W3C.CSS.BorderWidth?
         public var style: W3C.CSS.LineStyle?

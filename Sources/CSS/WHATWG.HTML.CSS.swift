@@ -716,7 +716,6 @@ extension WHATWG.HTML.CSS {
 
 extension WHATWG.HTML.CSS {
 
-    /// A position with its insets, each declared only where it is given.
     @discardableResult
     @inlinable
     public func position(
@@ -747,7 +746,6 @@ extension WHATWG.HTML.CSS {
 
 extension WHATWG.HTML.CSS {
 
-    /// `margin-block` and `margin-inline`: the same margin at both ends of each axis.
     @discardableResult
     @inlinable
     public func margin(
@@ -784,7 +782,6 @@ extension WHATWG.HTML.CSS {
         )
     }
 
-    /// `padding-block` and `padding-inline`: the same padding at both ends of each axis.
     @discardableResult
     @inlinable
     public func padding(
@@ -826,7 +823,6 @@ extension WHATWG.HTML.CSS {
 
 extension WHATWG.HTML.CSS {
 
-    /// The position, and the insets from the flow-relative sides of the containing block.
     @discardableResult
     @inlinable
     public func positioned(
@@ -859,7 +855,6 @@ extension WHATWG.HTML.CSS {
         )
     }
 
-    /// The size along each axis, and its bounds.
     @discardableResult
     @inlinable
     public func frame(

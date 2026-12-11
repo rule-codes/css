@@ -2,7 +2,7 @@ import W3C_CSS
 import W3C_CSS_Values
 
 extension CSS.Theme {
-    public struct Branding: Sendable {
+    @frozen public struct Branding: Sendable {
         public var primary: CSS.Color
         public var secondary: CSS.Color
         public var accent: CSS.Color
