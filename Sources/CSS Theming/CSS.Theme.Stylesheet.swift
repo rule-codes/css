@@ -136,20 +136,21 @@ extension CSS.Theme.Stylesheet {
 extension CSS.Theme.Stylesheet {
     public static func override(_ variables: [(name: String, color: CSS.Color)]) -> [W3C.CSS.Rule] {
         let root = W3C.CSS.Selector.pseudo(.root)
-        let scheme = { (value: W3C.CSS.ColorScheme) in value.declaration }
+        var declarations: [W3C.CSS.Declaration] = []
+        declarations.reserveCapacity(variables.count + 1)
+        declarations.append(W3C.CSS.ColorScheme.schemes([.light, .dark], override: .allowed).declaration)
+        for variable in variables {
+            declarations.append(
+                W3C.CSS.Declaration(
+                    name: .init(W3C.CSSOM.DashedIdent(variable.name)),
+                    value: variable.color.value.description
+                )
+            )
+        }
         return [
-            .style(
-                root,
-                [scheme(.schemes([.light, .dark], override: .allowed))]
-                    + variables.map {
-                        W3C.CSS.Declaration(
-                            name: .init(W3C.CSSOM.DashedIdent($0.name)),
-                            value: $0.color.value.description
-                        )
-                    }
-            ),
-            .style(root.attribute("data-theme", .equal, "light"), [scheme(.light)]),
-            .style(root.attribute("data-theme", .equal, "dark"), [scheme(.dark)]),
+            .style(root, declarations),
+            .style(root.attribute("data-theme", .equal, "light"), [W3C.CSS.ColorScheme.light.declaration]),
+            .style(root.attribute("data-theme", .equal, "dark"), [W3C.CSS.ColorScheme.dark.declaration]),
         ]
     }
 }
