@@ -59,6 +59,8 @@ extension CSS.Font {
 }
 
 extension CSS.Font.Defaults {
+    // swift-linter:disable:next lock without reason
+    // REASON: rendering reads the prepared fonts through the synchronous static `current`, so an actor cannot hold them; a Mutex owns the value.
     private static let _preparedStorage: Mutex<CSS.Font.Defaults> = Mutex(.default)
 
     @TaskLocal private static var _scoped: CSS.Font.Defaults? = nil

@@ -28,6 +28,8 @@ extension CSS {
 }
 
 extension CSS.Theme {
+    // swift-linter:disable:next lock without reason
+    // REASON: rendering reads the prepared theme through the synchronous static `current`, so an actor cannot hold it; a Mutex owns the value.
     private static let _preparedStorage: Mutex<CSS.Theme> = Mutex(.default)
 
     @TaskLocal private static var _scoped: CSS.Theme? = nil
