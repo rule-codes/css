@@ -6,15 +6,9 @@ import W3C_CSS_Values
 
 extension CSS.Font {
     @frozen public struct Defaults: Sendable {
-        // swift-linter:disable:next compound identifier
-        // REASON: the name of Apple's text style (SwiftUI Font.TextStyle), which this family follows.
-        public var extraLargeTitle2: CSS.Font
-        // swift-linter:disable:next compound identifier
-        // REASON: the name of Apple's text style (SwiftUI Font.TextStyle), which this family follows.
-        public var extraLargeTitle: CSS.Font
-        // swift-linter:disable:next compound identifier
-        // REASON: the name of Apple's text style (SwiftUI Font.TextStyle), which this family follows.
-        public var largeTitle: CSS.Font
+        public var jumbo: CSS.Font
+        public var huge: CSS.Font
+        public var large: CSS.Font
         public var title: CSS.Font
         public var title2: CSS.Font
         public var title3: CSS.Font
@@ -27,9 +21,9 @@ extension CSS.Font {
         public var footnote: CSS.Font
 
         public init(
-            extraLargeTitle2: CSS.Font,
-            extraLargeTitle: CSS.Font,
-            largeTitle: CSS.Font,
+            jumbo: CSS.Font,
+            huge: CSS.Font,
+            large: CSS.Font,
             title: CSS.Font,
             title2: CSS.Font,
             title3: CSS.Font,
@@ -41,9 +35,9 @@ extension CSS.Font {
             caption2: CSS.Font,
             footnote: CSS.Font
         ) {
-            self.extraLargeTitle2 = extraLargeTitle2
-            self.extraLargeTitle = extraLargeTitle
-            self.largeTitle = largeTitle
+            self.jumbo = jumbo
+            self.huge = huge
+            self.large = large
             self.title = title
             self.title2 = title2
             self.title3 = title3
@@ -59,8 +53,7 @@ extension CSS.Font {
 }
 
 extension CSS.Font.Defaults {
-    // swift-linter:disable:next lock without reason
-    // REASON: rendering reads the prepared fonts through the synchronous static `current`, so an actor cannot hold them; a Mutex owns the value.
+    // SAFETY: rendering reads the prepared fonts through the synchronous static `current`, so an actor cannot hold them; a Mutex owns the value.
     private static let _preparedStorage: Mutex<CSS.Font.Defaults> = Mutex(.default)
 
     @TaskLocal private static var _scoped: CSS.Font.Defaults? = nil
@@ -75,15 +68,9 @@ extension CSS.Font.Defaults {
 }
 
 extension CSS.Font {
-    // swift-linter:disable:next compound identifier
-    // REASON: the name of Apple's text style (SwiftUI Font.TextStyle), which this family follows.
-    public static var extraLargeTitle2: CSS.Font { .font.extraLargeTitle2 }
-    // swift-linter:disable:next compound identifier
-    // REASON: the name of Apple's text style (SwiftUI Font.TextStyle), which this family follows.
-    public static var extraLargeTitle: CSS.Font { .font.extraLargeTitle }
-    // swift-linter:disable:next compound identifier
-    // REASON: the name of Apple's text style (SwiftUI Font.TextStyle), which this family follows.
-    public static var largeTitle: CSS.Font { .font.largeTitle }
+    public static var jumbo: CSS.Font { .font.jumbo }
+    public static var huge: CSS.Font { .font.huge }
+    public static var large: CSS.Font { .font.large }
     public static var title: CSS.Font { .font.title }
     public static var title2: CSS.Font { .font.title2 }
     public static var title3: CSS.Font { .font.title3 }
@@ -114,7 +101,7 @@ extension CSS.Font {
 extension CSS.Font.Defaults {
     public static var `default`: Self {
         .init(
-            extraLargeTitle2: .init(
+            jumbo: .init(
                 family: .systemUi,
                 size: .rem(2.75),
                 stretch: .normal,
@@ -123,7 +110,7 @@ extension CSS.Font.Defaults {
                 weight: .light,
                 lineHeight: 1.1
             ),
-            extraLargeTitle: .init(
+            huge: .init(
                 family: .systemUi,
                 size: .rem(2.25),
                 stretch: .normal,
@@ -132,7 +119,7 @@ extension CSS.Font.Defaults {
                 weight: .light,
                 lineHeight: 1.1
             ),
-            largeTitle: .init(
+            large: .init(
                 family: .systemUi,
                 size: .rem(2),
                 stretch: .normal,
