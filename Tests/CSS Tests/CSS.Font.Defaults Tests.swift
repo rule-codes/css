@@ -11,7 +11,7 @@ extension `CSS.Font.Defaults Tests` {
     @Suite
     struct `Edge Case` {
 
-        @Test
+        @Test(.timeLimit(.minutes(1)))
         func `prepare and current never observe a torn value under concurrent access`() async {
             let snapshotA: CSS.Font.Defaults = {
                 var defaults = CSS.Font.Defaults.default

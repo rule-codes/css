@@ -53,7 +53,7 @@ extension `CSS.Theme.Stylesheet Tests` {
     @Suite
     struct `Writing To A Directory` {
 
-        @Test
+        @Test(.timeLimit(.minutes(1)))
         func `a directory without a trailing slash gets the file inside it`() throws {
             let directory = FileManager.default.temporaryDirectory
                 .appendingPathComponent("swift-css-\(UUID().uuidString)")

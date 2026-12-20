@@ -31,7 +31,7 @@ struct `Stylesheet Tests` {
         #expect(W3C.CSS.Stylesheet.Formatter()(rule) == ".row{display:flex;opacity:0;display:none}")
     }
 
-    @Test
+    @Test(.timeLimit(.minutes(1)))
     func `the minified form keeps a descendant's space and drops the rest`() {
         let write = W3C.CSS.Stylesheet.Formatter()
         let rule = W3C.CSS.Rule(.type("ul").child(.type("li")).subsequent(.type("li")).descendant(.type("a"))) { $0.opacity(1) }
@@ -183,7 +183,7 @@ struct `At-Rule Tests` {
         )
     }
 
-    @Test
+    @Test(.timeLimit(.minutes(1)))
     func `layer, container, scope and starting-style blocks hold the rules written in them`() {
         let write = W3C.CSS.Stylesheet.Formatter()
         let layer = W3C.CSS.Rule.layer(.base) { W3C.CSS.Rule(.class(Name.row)) { $0.opacity(1) } }
