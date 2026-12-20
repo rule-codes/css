@@ -21,7 +21,7 @@ extension WHATWG.HTML.CSS {
 
     @inlinable
     @discardableResult
-    @CSS_HTML_Render::CSS.Builder
+    @WHATWG.HTML.Style.Builder
     public func text(
         align: W3C.CSS.TextAlign? = nil,
         decoration: W3C.CSS.TextDecoration? = nil,
@@ -891,7 +891,7 @@ extension WHATWG.HTML.CSS {
 
     @discardableResult
     @inlinable
-    @CSS_HTML_Render::CSS.Builder
+    @WHATWG.HTML.Style.Builder
     public func margin(
         top: W3C.CSS.LengthPercentage? = nil,
         right: W3C.CSS.LengthPercentage? = nil,
@@ -930,7 +930,7 @@ extension WHATWG.HTML.CSS {
 
     @discardableResult
     @inlinable
-    @CSS_HTML_Render::CSS.Builder
+    @WHATWG.HTML.Style.Builder
     public func margin(
         vertical: W3C.CSS.LengthPercentage? = nil,
         horizontal: W3C.CSS.LengthPercentage? = nil
@@ -957,7 +957,7 @@ extension WHATWG.HTML.CSS {
 
     @discardableResult
     @inlinable
-    @CSS_HTML_Render::CSS.Builder
+    @WHATWG.HTML.Style.Builder
     public func margin(
         top: W3C.CSS.LengthPercentage? = nil,
         horizontal: W3C.CSS.LengthPercentage? = nil,
@@ -987,7 +987,7 @@ extension WHATWG.HTML.CSS {
 
     @discardableResult
     @inlinable
-    @CSS_HTML_Render::CSS.Builder
+    @WHATWG.HTML.Style.Builder
     public func padding(
         top: W3C.CSS.LengthPercentage? = nil,
         right: W3C.CSS.LengthPercentage? = nil,
@@ -1021,7 +1021,7 @@ extension WHATWG.HTML.CSS {
 
     @discardableResult
     @inlinable
-    @CSS_HTML_Render::CSS.Builder
+    @WHATWG.HTML.Style.Builder
     public func padding(
         vertical: W3C.CSS.LengthPercentage? = nil,
         horizontal: W3C.CSS.LengthPercentage? = nil
@@ -1048,7 +1048,7 @@ extension WHATWG.HTML.CSS {
 
     @discardableResult
     @inlinable
-    @CSS_HTML_Render::CSS.Builder
+    @WHATWG.HTML.Style.Builder
     public func padding(
         top: W3C.CSS.LengthPercentage? = nil,
         horizontal: W3C.CSS.LengthPercentage? = nil,

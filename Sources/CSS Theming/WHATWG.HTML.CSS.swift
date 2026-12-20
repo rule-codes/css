@@ -7,7 +7,7 @@ public import W3C_CSS_Values
 extension WHATWG.HTML.CSS {
     @inlinable
     @discardableResult
-    @CSS_HTML_Render::CSS.Builder
+    @WHATWG.HTML.Style.Builder
     public func border(
         _ border: CSS.Border?
     ) -> WHATWG.HTML.CSS<some WHATWG.HTML.View> {
