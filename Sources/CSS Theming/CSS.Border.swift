@@ -1,4 +1,4 @@
-import CSS_HTML_Rendering
+import CSS_HTML_Render
 public import W3C_CSS
 public import W3C_CSS_Backgrounds
 public import W3C_CSS_Values

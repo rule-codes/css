@@ -1,4 +1,4 @@
-public import CSS_HTML_Rendering
+public import CSS_HTML_Render
 import HTML_Render
 import W3C_CSS
 public import W3C_CSS_Backgrounds
@@ -7,7 +7,7 @@ public import W3C_CSS_Values
 extension WHATWG.HTML.CSS {
     @inlinable
     @discardableResult
-    @CSS_HTML_Rendering::CSS.Builder
+    @CSS_HTML_Render::CSS.Builder
     public func border(
         _ border: CSS.Border?
     ) -> WHATWG.HTML.CSS<some WHATWG.HTML.View> {

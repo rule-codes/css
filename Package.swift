@@ -37,7 +37,7 @@ let package = Package(
         .target(
             name: "CSS",
             dependencies: [
-                .product(name: "CSS HTML Rendering", package: "css-html-render"),
+                .product(name: "CSS HTML Render", package: "css-html-render"),
                 .product(name: "CSS HTML Layout Render", package: "css-html-layout-render"),
                 .product(name: "HTML Render", package: "html-render"),
                 .product(name: "W3C CSS", package: "w3c-css"),
@@ -86,7 +86,7 @@ let package = Package(
             name: "CSS Theming",
             dependencies: [
                 .target(name: "CSS"),
-                .product(name: "CSS HTML Rendering", package: "css-html-render"),
+                .product(name: "CSS HTML Render", package: "css-html-render"),
                 .product(name: "HTML Render", package: "html-render"),
                 .product(name: "W3C CSS", package: "w3c-css"),
                 .product(name: "W3C CSS Backgrounds", package: "w3c-css"),
