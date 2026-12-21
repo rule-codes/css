@@ -26,7 +26,7 @@ extension W3C.CSS.Rule {
 
     static func nested(_ declared: [WHATWG.HTML.Style.Declared]) -> [W3C.CSS.Rule] {
         struct Context: Hashable {
-            let atRule: WHATWG.HTML.AtRule?
+            let atRule: WHATWG.HTML.Style.Rule.At?
             let selector: WHATWG.HTML.Selector?
             let pseudo: WHATWG.HTML.Pseudo?
         }
@@ -54,7 +54,7 @@ extension W3C.CSS.Rule {
         }
     }
 
-    static func head(_ atRule: WHATWG.HTML.AtRule) -> (name: String, prelude: String) {
+    static func head(_ atRule: WHATWG.HTML.Style.Rule.At) -> (name: String, prelude: String) {
         if let media = atRule.media { return (W3C.CSS.Media.identifier, media.prelude) }
         let raw = String(atRule)
         let text = raw.drop(while: { $0 == "@" })

@@ -486,28 +486,28 @@ extension WHATWG.HTML.CSS {
         maxWidth: W3C.CSS.MaxWidth? = nil,
         maxHeight: W3C.CSS.MaxHeight? = nil
     ) -> WHATWG.HTML.CSS<some WHATWG.HTML.View> {
-        var result = WHATWG.HTML.AnyView(base)
+        var result = WHATWG.HTML.Erased(base)
 
         if let width {
-            result = WHATWG.HTML.AnyView(result.inline(style: width))
+            result = WHATWG.HTML.Erased(result.inline(style: width))
         }
         if let height {
-            result = WHATWG.HTML.AnyView(result.inline(style: height))
+            result = WHATWG.HTML.Erased(result.inline(style: height))
         }
         if let minWidth {
-            result = WHATWG.HTML.AnyView(result.inline(style: minWidth))
+            result = WHATWG.HTML.Erased(result.inline(style: minWidth))
         }
         if let minHeight {
-            result = WHATWG.HTML.AnyView(result.inline(style: minHeight))
+            result = WHATWG.HTML.Erased(result.inline(style: minHeight))
         }
         if let maxWidth {
-            result = WHATWG.HTML.AnyView(result.inline(style: maxWidth))
+            result = WHATWG.HTML.Erased(result.inline(style: maxWidth))
         }
         if let maxHeight {
-            result = WHATWG.HTML.AnyView(result.inline(style: maxHeight))
+            result = WHATWG.HTML.Erased(result.inline(style: maxHeight))
         }
 
-        return WHATWG.HTML.CSS<WHATWG.HTML.AnyView>(base: result)
+        return WHATWG.HTML.CSS<WHATWG.HTML.Erased>(base: result)
     }
 }
 
@@ -524,31 +524,31 @@ extension WHATWG.HTML.CSS {
         justifyItems: W3C.CSS.JustifyItems? = nil,
         alignItems: W3C.CSS.AlignItems? = nil
     ) -> WHATWG.HTML.CSS<some WHATWG.HTML.View> {
-        var result = WHATWG.HTML.AnyView(base.inline(style: W3C.CSS.Display.grid))
+        var result = WHATWG.HTML.Erased(base.inline(style: W3C.CSS.Display.grid))
 
         if let columns {
-            result = WHATWG.HTML.AnyView(result.inline(style: columns))
+            result = WHATWG.HTML.Erased(result.inline(style: columns))
         }
         if let rows {
-            result = WHATWG.HTML.AnyView(result.inline(style: rows))
+            result = WHATWG.HTML.Erased(result.inline(style: rows))
         }
         if let gap {
-            result = WHATWG.HTML.AnyView(result.inline(style: gap))
+            result = WHATWG.HTML.Erased(result.inline(style: gap))
         }
         if let rowGap {
-            result = WHATWG.HTML.AnyView(result.inline(style: rowGap))
+            result = WHATWG.HTML.Erased(result.inline(style: rowGap))
         }
         if let columnGap {
-            result = WHATWG.HTML.AnyView(result.inline(style: columnGap))
+            result = WHATWG.HTML.Erased(result.inline(style: columnGap))
         }
         if let justifyItems {
-            result = WHATWG.HTML.AnyView(result.inline(style: justifyItems))
+            result = WHATWG.HTML.Erased(result.inline(style: justifyItems))
         }
         if let alignItems {
-            result = WHATWG.HTML.AnyView(result.inline(style: alignItems))
+            result = WHATWG.HTML.Erased(result.inline(style: alignItems))
         }
 
-        return WHATWG.HTML.CSS<WHATWG.HTML.AnyView>(base: result)
+        return WHATWG.HTML.CSS<WHATWG.HTML.Erased>(base: result)
     }
 }
 
@@ -566,34 +566,34 @@ extension WHATWG.HTML.CSS {
         justifySelf: W3C.CSS.JustifySelf? = nil,
         alignSelf: W3C.CSS.AlignSelf? = nil
     ) -> WHATWG.HTML.CSS<some WHATWG.HTML.View> {
-        var result = WHATWG.HTML.AnyView(base)
+        var result = WHATWG.HTML.Erased(base)
 
         if let column {
-            result = WHATWG.HTML.AnyView(result.inline(style: column))
+            result = WHATWG.HTML.Erased(result.inline(style: column))
         }
         if let row {
-            result = WHATWG.HTML.AnyView(result.inline(style: row))
+            result = WHATWG.HTML.Erased(result.inline(style: row))
         }
         if let columnStart {
-            result = WHATWG.HTML.AnyView(result.inline(style: columnStart))
+            result = WHATWG.HTML.Erased(result.inline(style: columnStart))
         }
         if let columnEnd {
-            result = WHATWG.HTML.AnyView(result.inline(style: columnEnd))
+            result = WHATWG.HTML.Erased(result.inline(style: columnEnd))
         }
         if let rowStart {
-            result = WHATWG.HTML.AnyView(result.inline(style: rowStart))
+            result = WHATWG.HTML.Erased(result.inline(style: rowStart))
         }
         if let rowEnd {
-            result = WHATWG.HTML.AnyView(result.inline(style: rowEnd))
+            result = WHATWG.HTML.Erased(result.inline(style: rowEnd))
         }
         if let justifySelf {
-            result = WHATWG.HTML.AnyView(result.inline(style: justifySelf))
+            result = WHATWG.HTML.Erased(result.inline(style: justifySelf))
         }
         if let alignSelf {
-            result = WHATWG.HTML.AnyView(result.inline(style: alignSelf))
+            result = WHATWG.HTML.Erased(result.inline(style: alignSelf))
         }
 
-        return WHATWG.HTML.CSS<WHATWG.HTML.AnyView>(base: result)
+        return WHATWG.HTML.CSS<WHATWG.HTML.Erased>(base: result)
     }
 }
 
@@ -609,25 +609,25 @@ extension WHATWG.HTML.CSS {
         left: W3C.CSS.Left? = nil,
         zIndex: W3C.CSS.ZIndex? = nil
     ) -> WHATWG.HTML.CSS<some WHATWG.HTML.View> {
-        var result = WHATWG.HTML.AnyView(base.inline(style: position))
+        var result = WHATWG.HTML.Erased(base.inline(style: position))
 
         if let top {
-            result = WHATWG.HTML.AnyView(result.inline(style: top))
+            result = WHATWG.HTML.Erased(result.inline(style: top))
         }
         if let right {
-            result = WHATWG.HTML.AnyView(result.inline(style: right))
+            result = WHATWG.HTML.Erased(result.inline(style: right))
         }
         if let bottom {
-            result = WHATWG.HTML.AnyView(result.inline(style: bottom))
+            result = WHATWG.HTML.Erased(result.inline(style: bottom))
         }
         if let left {
-            result = WHATWG.HTML.AnyView(result.inline(style: left))
+            result = WHATWG.HTML.Erased(result.inline(style: left))
         }
         if let zIndex {
-            result = WHATWG.HTML.AnyView(result.inline(style: zIndex))
+            result = WHATWG.HTML.Erased(result.inline(style: zIndex))
         }
 
-        return WHATWG.HTML.CSS<WHATWG.HTML.AnyView>(base: result)
+        return WHATWG.HTML.CSS<WHATWG.HTML.Erased>(base: result)
     }
 
     @inlinable
@@ -651,16 +651,16 @@ extension WHATWG.HTML.CSS {
         padding: W3C.CSS.Padding? = nil,
         margin: W3C.CSS.Margin? = nil
     ) -> WHATWG.HTML.CSS<some WHATWG.HTML.View> {
-        var result = WHATWG.HTML.AnyView(base)
+        var result = WHATWG.HTML.Erased(base)
 
         if let padding {
-            result = WHATWG.HTML.AnyView(result.inline(style: padding))
+            result = WHATWG.HTML.Erased(result.inline(style: padding))
         }
         if let margin {
-            result = WHATWG.HTML.AnyView(result.inline(style: margin))
+            result = WHATWG.HTML.Erased(result.inline(style: margin))
         }
 
-        return WHATWG.HTML.CSS<WHATWG.HTML.AnyView>(base: result)
+        return WHATWG.HTML.CSS<WHATWG.HTML.Erased>(base: result)
     }
 }
 

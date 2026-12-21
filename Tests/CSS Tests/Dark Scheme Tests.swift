@@ -74,17 +74,17 @@ extension `Dark Scheme Tests` {
 
         @Test
         func `retina is the standard resolution query`() {
-            #expect(WHATWG.HTML.AtRule.Media.retina.rawValue == "@media (min-resolution: 2dppx)")
+            #expect(WHATWG.HTML.Style.Rule.At.Media.retina.rawValue == "@media (min-resolution: 2dppx)")
         }
 
         @Test
         func `the presets are the typed media queries, written the same`() {
-            #expect(WHATWG.HTML.AtRule.Media.desktop.rawValue == "@media only screen and (min-width: 832px)")
+            #expect(WHATWG.HTML.Style.Rule.At.Media.desktop.rawValue == "@media only screen and (min-width: 832px)")
             #expect(
-                WHATWG.HTML.AtRule.Media.tablet.rawValue
+                WHATWG.HTML.Style.Rule.At.Media.tablet.rawValue
                     == "@media only screen and (min-width: 768px) and (max-width: 1024px)"
             )
-            #expect(WHATWG.HTML.AtRule.Media.dark.rawValue == "@media (prefers-color-scheme: dark)")
+            #expect(WHATWG.HTML.Style.Rule.At.Media.dark.rawValue == "@media (prefers-color-scheme: dark)")
         }
     }
 }

@@ -3,7 +3,7 @@ import HTML_Render
 import W3C_CSS
 import W3C_CSS_Media_Queries
 
-extension WHATWG.HTML.AtRule.Media {
+extension WHATWG.HTML.Style.Rule.At.Media {
 
     public static let dark = Self(W3C.CSS.Media.dark)
 
