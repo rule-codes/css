@@ -10,7 +10,7 @@ public import W3C_CSS_Syntax
 import W3C_CSS_Transitions
 
 extension W3C.CSS.Rule {
-    public init<Declarations: __CSSDeclared>(
+    public init<Declarations: W3C.CSS.HTML.Render.Declared>(
         _ selectors: W3C.CSS.Selector...,
         declarations: (WHATWG.HTML.CSS<WHATWG.HTML.Empty>) -> Declarations
     ) {
@@ -69,7 +69,7 @@ extension W3C.CSS.Rule {
         .keyframes(name, keyframes())
     }
 
-    public static func keyframe<Declarations: __CSSDeclared>(
+    public static func keyframe<Declarations: W3C.CSS.HTML.Render.Declared>(
         _ selectors: W3C.CSS.Keyframes.KeyframeSelector...,
         declarations: (WHATWG.HTML.CSS<WHATWG.HTML.Empty>) -> Declarations
     ) -> Self {
