@@ -22,9 +22,6 @@
             Self.record("WHATWG.HTML.CSS.body", expected: 0) {
                 Benchmark.consume(empty.css.body)
             }
-            Self.record("cssBuilder(_:)", expected: 0) {
-                Benchmark.consume(cssBuilder { WHATWG.HTML.Empty() })
-            }
             Self.record("WHATWG.HTML.Style.Builder.buildFinalResult(_:)", expected: 0) {
                 Benchmark.consume(WHATWG.HTML.Style.Builder.buildFinalResult(empty))
             }

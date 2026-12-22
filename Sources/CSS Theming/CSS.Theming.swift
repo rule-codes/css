@@ -16,13 +16,6 @@ extension CSS {
 }
 
 extension CSS.Theming {
-    public static func prepare(_ modify: (inout CSS.Theming) -> Void) {
-        var values = CSS.Theming()
-        modify(&values)
-        CSS.Theme._prepare(values.theme)
-        CSS.Font.Defaults._prepare(values.font)
-    }
-
     public static func with<R, Failure: Swift.Error>(
         _ modify: (inout CSS.Theming) -> Void,
         operation: () throws(Failure) -> R

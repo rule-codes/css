@@ -30,27 +30,28 @@ extension W3C.CSS.Rule {
             let selector: WHATWG.HTML.Selector?
             let pseudo: WHATWG.HTML.Pseudo?
         }
-        var order: [Context] = []
-        var groups: [Context: [W3C.CSS.Declaration]] = [:]
+        var groups: [(context: Context, declarations: [W3C.CSS.Declaration])] = []
+        var indices: [Context: Int] = [:]
         for item in declared {
             let context = Context(atRule: item.atRule, selector: item.selector, pseudo: item.pseudo)
-            if groups[context] == nil { order.append(context) }
-            groups[context, default: []].append(item.declaration)
+            if let index = indices[context] {
+                groups[index].declarations.append(item.declaration)
+            } else {
+                indices[context] = groups.count
+                groups.append((context, [item.declaration]))
+            }
         }
-        return order.map { context in
-            let declarations = groups[context] ?? []
-            let style: W3C.CSS.Rule? =
-                context.selector == nil && context.pseudo == nil
-                ? nil
-                : .qualified(
-                    .init(
-                        (context.selector.map { String($0) + " " } ?? "") + "&" + (context.pseudo.map { String($0) } ?? ""),
-                        declarations
-                    )
+        return groups.map { context, declarations in
+            let qualified: W3C.CSS.Rule = .qualified(
+                .init(
+                    (context.selector.map { String($0) + " " } ?? "") + "&" + (context.pseudo.map { String($0) } ?? ""),
+                    declarations
                 )
-            guard let atRule = context.atRule else { return style ?? .style(.nesting, declarations) }
+            )
+            guard let atRule = context.atRule else { return qualified }
             let (name, prelude) = Self.head(atRule)
-            return .at(.init(name, prelude, style.map { .rules([$0]) } ?? .declarations(declarations)))
+            let isUnqualified = context.selector == nil && context.pseudo == nil
+            return .at(.init(name, prelude, isUnqualified ? .declarations(declarations) : .rules([qualified])))
         }
     }
 

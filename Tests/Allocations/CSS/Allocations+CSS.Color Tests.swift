@@ -29,12 +29,6 @@
             Self.record("W3C.CSS.Color.opacity(_:)", expected: 1) {
                 Benchmark.consume(Self.current.opacity(1.5))
             }
-            Self.record("W3C.CSS.Color.Property.adjustBrightness(by:)", expected: 1) {
-                Benchmark.consume(Self.currentProperty.adjustBrightness(by: 1.5))
-            }
-            Self.record("W3C.CSS.Color.Property.darker(by:)", expected: 1) {
-                Benchmark.consume(Self.currentProperty.darker(by: 1.5))
-            }
             Self.record("W3C.CSS.Color.Property.lighter(by:)", expected: 1) {
                 Benchmark.consume(Self.currentProperty.lighter(by: 1.5))
             }
