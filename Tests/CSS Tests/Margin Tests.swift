@@ -1,10 +1,10 @@
 import CSS
 import CSS_Theming
-import HTML_Render_Test_Support
 import Testing
 import W3C_CSS_Positioning
 import W3C_CSS_Selectors
 import W3C_CSS_Values
+import WHATWG_HTML_Render_Test_Support
 
 enum `Margin Tests` {}
 

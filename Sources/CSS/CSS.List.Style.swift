@@ -1,9 +1,9 @@
 public import CSS_HTML_Render
-import HTML_Render
 import W3C_CSS
 public import W3C_CSS_Box_Model
 public import W3C_CSS_Lists
 public import W3C_CSS_Values
+import WHATWG_HTML_Render
 
 extension CSS.List {
     @frozen public enum Style {

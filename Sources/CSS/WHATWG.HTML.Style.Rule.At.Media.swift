@@ -1,7 +1,7 @@
 public import CSS_HTML_Render
-import HTML_Render
 import W3C_CSS
 import W3C_CSS_Media_Queries
+import WHATWG_HTML_Render
 
 extension WHATWG.HTML.Style.Rule.At.Media {
 

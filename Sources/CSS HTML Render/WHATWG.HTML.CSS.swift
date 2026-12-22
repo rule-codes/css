@@ -1,4 +1,3 @@
-public import HTML_Render
 public import W3C_CSS
 public import W3C_CSS_Alignment
 public import W3C_CSS_Animations
@@ -31,6 +30,7 @@ public import W3C_CSS_Values
 public import W3C_CSS_Variables
 public import W3C_CSS_Visual
 public import W3C_CSS_Writing_Modes
+public import WHATWG_HTML_Render
 
 extension WHATWG.HTML {
     @frozen public struct CSS<Base: WHATWG.HTML.View>: WHATWG.HTML.View {

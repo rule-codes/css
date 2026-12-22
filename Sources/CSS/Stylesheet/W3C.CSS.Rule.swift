@@ -1,5 +1,4 @@
 public import CSS_HTML_Render
-import HTML_Render
 import W3C_CSS
 public import W3C_CSS_Animations
 public import W3C_CSS_Cascade
@@ -8,6 +7,7 @@ public import W3C_CSS_Media_Queries
 public import W3C_CSS_Selectors
 public import W3C_CSS_Syntax
 import W3C_CSS_Transitions
+import WHATWG_HTML_Render
 
 extension W3C.CSS.Rule {
     public init<Declarations: W3C.CSS.HTML.Render.Declared>(

@@ -1,5 +1,5 @@
-public import HTML_Render
 public import W3C_CSS
+public import WHATWG_HTML_Render
 
 extension W3C.CSS.HTML.Render {
 

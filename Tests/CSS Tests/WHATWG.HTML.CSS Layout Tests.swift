@@ -1,6 +1,4 @@
 import CSS
-import HTML_Render
-import HTML_Render_Test_Support
 import Testing
 import W3C_CSS_Alignment
 import W3C_CSS_Box_Model
@@ -11,6 +9,8 @@ import W3C_CSS_Positioning
 import W3C_CSS_Text
 import W3C_CSS_Text_Decoration
 import W3C_CSS_Values
+import WHATWG_HTML_Render
+import WHATWG_HTML_Render_Test_Support
 
 @testable import CSS_HTML_Render
 

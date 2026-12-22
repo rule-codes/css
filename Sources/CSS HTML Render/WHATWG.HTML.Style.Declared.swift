@@ -1,4 +1,4 @@
-public import HTML_Render
+public import WHATWG_HTML_Render
 
 extension WHATWG.HTML.Style {
     @frozen public struct Declared: Hashable {

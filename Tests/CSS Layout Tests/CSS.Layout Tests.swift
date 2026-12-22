@@ -2,7 +2,7 @@
     import CSS
     import CSS_Layout
     import CSS_HTML_Render
-    import HTML_Render
+    import WHATWG_HTML_Render
     import Layout
     import Testing
     import W3C_CSS

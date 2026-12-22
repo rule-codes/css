@@ -1,7 +1,7 @@
 import CSS
-import HTML_Render
 import Testing
 import W3C_CSS_Values
+import WHATWG_HTML_Render
 
 @testable import CSS_HTML_Render
 

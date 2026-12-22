@@ -1,6 +1,5 @@
 import CSS
 import CSS_HTML_Render
-import HTML_Render
 import Testing
 import W3C_CSS_Animations
 import W3C_CSS_Cascade
@@ -9,6 +8,7 @@ import W3C_CSS_Fonts
 import W3C_CSS_Syntax
 import W3C_CSS_Transitions
 import W3C_CSS_Values
+import WHATWG_HTML_Render
 
 @Suite
 struct `W3C.CSS.Stylesheet.Builder Tests` {

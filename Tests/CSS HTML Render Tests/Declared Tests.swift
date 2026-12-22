@@ -1,4 +1,3 @@
-import HTML_Render_Test_Support
 import Testing
 import W3C_CSS_Backgrounds
 import W3C_CSS_Color
@@ -14,6 +13,7 @@ import W3C_CSS_Transitions
 import W3C_CSS_UI
 import W3C_CSS_Values
 import W3C_CSS_Variables
+import WHATWG_HTML_Render_Test_Support
 
 @testable import CSS_HTML_Render
 

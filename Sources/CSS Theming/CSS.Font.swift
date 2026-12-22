@@ -1,9 +1,9 @@
 public import CSS
 import CSS_HTML_Render
-import HTML_Render
 import W3C_CSS
 public import W3C_CSS_Fonts
 public import W3C_CSS_Text
+import WHATWG_HTML_Render
 
 extension CSS {
     @frozen public struct Font: Hashable {

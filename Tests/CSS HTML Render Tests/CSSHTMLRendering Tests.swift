@@ -1,4 +1,3 @@
-import HTML_Render_Test_Support
 import Testing
 import W3C_CSS_Alignment
 import W3C_CSS_Backgrounds
@@ -9,6 +8,7 @@ import W3C_CSS_Fonts
 import W3C_CSS_Positioning
 import W3C_CSS_Text
 import W3C_CSS_Values
+import WHATWG_HTML_Render_Test_Support
 
 @testable import CSS_HTML_Render
 

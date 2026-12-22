@@ -1,8 +1,8 @@
 import CSS_HTML_Render
-import HTML_Render_Test_Support
 import Testing
 import W3C_CSS_Display
 import W3C_CSS_Media_Queries
+import WHATWG_HTML_Render_Test_Support
 
 @Suite
 struct `WHATWG.HTML.CSS.Context Tests` {

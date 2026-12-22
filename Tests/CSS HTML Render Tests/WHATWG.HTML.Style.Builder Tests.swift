@@ -1,10 +1,10 @@
 import CSS_HTML_Render
-import HTML_Render
-import HTML_Render_Test_Support
 import Testing
 import W3C_CSS_Color
 import W3C_CSS_Display
 import W3C_CSS_Values
+import WHATWG_HTML_Render
+import WHATWG_HTML_Render_Test_Support
 
 @WHATWG.HTML.Style.Builder
 private func styled(

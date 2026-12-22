@@ -1,6 +1,5 @@
 import CSS
 import CSS_Theming
-import HTML_Render_Test_Support
 import Testing
 import W3C_CSS_Animations
 import W3C_CSS_Cascade
@@ -16,6 +15,7 @@ import W3C_CSS_Syntax
 import W3C_CSS_Transforms
 import W3C_CSS_Transitions
 import W3C_CSS_Values
+import WHATWG_HTML_Render_Test_Support
 
 enum Name: String {
     case row

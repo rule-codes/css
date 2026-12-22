@@ -2,7 +2,7 @@
     public import CSS
     public import CSS_HTML_Render
     import Geometry
-    import HTML_Render
+    import WHATWG_HTML_Render
     public import Layout
     import W3C_CSS
     import W3C_CSS_Display

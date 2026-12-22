@@ -1,5 +1,4 @@
 import CSS_HTML_Render
-import HTML_Render_Test_Support
 import Testing
 import W3C_CSS
 import W3C_CSS_Alignment
@@ -33,6 +32,7 @@ import W3C_CSS_Values
 import W3C_CSS_Variables
 import W3C_CSS_Visual
 import W3C_CSS_Writing_Modes
+import WHATWG_HTML_Render_Test_Support
 
 @Suite
 struct `WHATWG.HTML.CSS Tests` {

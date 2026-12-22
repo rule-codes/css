@@ -1,5 +1,4 @@
 public import CSS_HTML_Render
-import HTML_Render
 import W3C_CSS
 public import W3C_CSS_Alignment
 public import W3C_CSS_Backgrounds
@@ -16,6 +15,7 @@ public import W3C_CSS_Text
 public import W3C_CSS_Text_Decoration
 public import W3C_CSS_UI
 public import W3C_CSS_Values
+import WHATWG_HTML_Render
 
 extension WHATWG.HTML.CSS {
 
