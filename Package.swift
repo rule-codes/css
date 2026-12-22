@@ -87,6 +87,10 @@ let package = Package(
                 .product(name: "Layout", package: "layout", condition: .when(traits: ["Layout"])),
                 .product(name: "W3C CSS", package: "w3c-css", condition: .when(traits: ["Layout"])),
                 .product(name: "WHATWG HTML", package: "whatwg-html", condition: .when(traits: ["Layout"])),
+                .product(name: "W3C CSS Alignment", package: "w3c-css", condition: .when(traits: ["Layout"])),
+                .product(name: "W3C CSS Display", package: "w3c-css", condition: .when(traits: ["Layout"])),
+                .product(name: "W3C CSS Flexbox", package: "w3c-css", condition: .when(traits: ["Layout"])),
+                .product(name: "W3C CSS Values", package: "w3c-css", condition: .when(traits: ["Layout"])),
             ]
         ),
         .target(
@@ -212,6 +216,22 @@ let package = Package(
                 .product(name: "W3C CSS Variables", package: "w3c-css"),
                 .product(name: "W3C CSS Alignment", package: "w3c-css"),
                 .product(name: "W3C CSS Positioning", package: "w3c-css"),
+                .product(name: "W3C CSS", package: "w3c-css"),
+                .product(name: "W3C CSS Animations", package: "w3c-css"),
+                .product(name: "W3C CSS Box Model", package: "w3c-css"),
+                .product(name: "W3C CSS Cascade", package: "w3c-css"),
+                .product(name: "W3C CSS Compositing", package: "w3c-css"),
+                .product(name: "W3C CSS Containment", package: "w3c-css"),
+                .product(name: "W3C CSS Grid", package: "w3c-css"),
+                .product(name: "W3C CSS Images", package: "w3c-css"),
+                .product(name: "W3C CSS Lists", package: "w3c-css"),
+                .product(name: "W3C CSS Logical", package: "w3c-css"),
+                .product(name: "W3C CSS Masking", package: "w3c-css"),
+                .product(name: "W3C CSS Multicolumn", package: "w3c-css"),
+                .product(name: "W3C CSS Paged", package: "w3c-css"),
+                .product(name: "W3C CSS Scroll", package: "w3c-css"),
+                .product(name: "W3C CSS Visual", package: "w3c-css"),
+                .product(name: "W3C CSS Writing Modes", package: "w3c-css"),
             ]
         ),
         .testTarget(
@@ -223,6 +243,7 @@ let package = Package(
                 .product(name: "HTML Render", package: "html-render", condition: .when(traits: ["Layout"])),
                 .product(name: "Layout", package: "layout", condition: .when(traits: ["Layout"])),
                 .product(name: "W3C CSS", package: "w3c-css", condition: .when(traits: ["Layout"])),
+                .product(name: "W3C CSS Values", package: "w3c-css", condition: .when(traits: ["Layout"])),
             ]
         ),
     ],
