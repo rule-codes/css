@@ -1,23 +1,64 @@
 # css
 
-Use this package when you style HTML views in Swift with typed CSS and want colors that switch with dark mode, grouped layout helpers, and a color and font theme you can swap. Start from `DarkModeColor` for a light and dark color pair. For named palettes and font defaults, start from `DarkModeColor.Theme` and `Font.Defaults` in the `CSS Theming` product. If you only need the typed `.css` property methods on HTML views, use css-html-render. If you only need CSS values without rendering, use rule-codes/w3c-css.
+Use this package when you style HTML views in Swift with typed CSS and want colors that switch with dark mode, grouped layout helpers, and a color and font theme you can swap.
 
-## Laws
+Class: composition.
 
-- `DarkModeColor.init(light:dark:)` without a dark value uses the light value darkened by 20%. `DarkModeColor.init(_:)` uses one value for both.
-- A `DarkModeColor` renders as one declaration. Where its light and dark values are equal, that is the value. Otherwise it is `light-dark(light, dark)` (CSS Color Level 5, section 13), which a browser resolves by the element's `color-scheme`. Without a `color-scheme`, as on a page without the theme stylesheet, the light value holds. `DarkModeColor.description` is that same value.
-- `DarkModeColor.flatMap(_:)` takes the light value from the transform of the light value and the dark value from the transform of the dark value.
-- `DarkModeColor.darker(by:)` and `DarkModeColor.lighter(by:)` default to 20%, as do the same methods on `CSS_Standard.Color.Value`. Darker scales each RGB channel toward 0, lighter moves it toward 255 by that fraction, and HSL colors change lightness the same way. Hex and named colors come back as `rgb()`. A fraction above 1 or below -1 counts as 1 or -1, which gives white or black.
-- `DarkModeColor.opacity(_:)` clamps alpha to 0 through 1. Hex and named colors become `rgba()`, HSL becomes `hsla()`.
-- Of the named colors, only the 16 basic ones, such as red, navy and teal, are changed channel by channel. Any other named color, a hex color with alpha, and any form without known channels, such as `lab()` or `hwb()`, comes back as `color-mix(in srgb, …)` with white, black or transparent, which the browser resolves to the same change (CSS Color Level 5, section 2).
-- `DarkModeColor.Theme.current` is the theme set by the innermost `ThemingValues.with(_:operation:)` from `CSS Theming`, else the one set by `ThemingValues.prepare(_:)`, else `DarkModeColor.Theme.default`. `Font.Defaults.current` works the same way. Both functions start from the current theme and fonts, so you change only what you set. They are this package's own and don't read or change the values of the package dependency.
-- Scoped themes and fonts are task-local. Prepared ones are process-wide, and a reader never sees half of one prepared value and half of another.
-- Theme colors such as `DarkModeColor.red` and fonts such as `Font.body` read the current theme on every access. Fixed shades such as `DarkModeColor.red500` don't depend on the theme.
-- A theme role left out falls back to a related one. Button hover falls back to the button color, muted error, success and warning to their full colors, info to the highlighted color (the link color for text), border hover to highlighted, and neutral to secondary.
-- `DarkModeColor.Theme.stylesheet` is a typed `W3C.CSS.Stylesheet` (`sheet`), written readable by `description` and shortest by `W3C.CSS.Stylesheet.Formatter()`. It puts each color in a `:root` variable as one `light-dark()` value. `:root` declares `color-scheme: light dark`, and `:root[data-theme="light"]` and `:root[data-theme="dark"]` each declare their own scheme. A page without `data-theme` follows the system setting. A page that sets `data-theme="light"` or `data-theme="dark"` on its root element uses that scheme for the variables, form controls, scroll bars and every `DarkModeColor` a view declares inline. Each base color also gets a translucent variant at 20% opacity. `DarkModeColor.Theme.Stylesheet.override(_:)` gives the same three rules for any list of names and colors.
-- `DarkModeColor.Theme.Stylesheet.write(to:name:)` creates the directory if needed and writes `name.css` inside it, with or without a trailing slash.
-- `HTML.CSS.margin(top:right:bottom:left:)` and `HTML.CSS.padding(top:right:bottom:left:)` write one shorthand when all four sides are given, using the shortest form. Otherwise each given side is written on its own. A margin with only left and right, and both equal, is written as a shorthand with 0px top and bottom, which overrides any vertical margin set elsewhere.
-- `HTML.CSS.margin(block:inline:)`, `margin(blockStart:blockEnd:inlineStart:inlineEnd:)`, the same two for `padding`, `positioned(_:insetBlockStart:insetBlockEnd:insetInlineStart:insetInlineEnd:zIndex:)` and `frame(inlineSize:blockSize:…)` write the flow-relative properties (CSS Logical Properties Level 1): one declaration for each side or size given, none for one left out.
-- `W3C.CSS.Rule(_:declarations:)` writes a declaration made under a modifier as a rule nested in the rule (CSS Nesting Module Level 1): `.hover { }` gives `&:hover { }`, `.media(.print) { }` gives `@media print { }`, and a modifier inside another nests the one in the other. A media modifier inside another joins the two queries: `@media print and (prefers-color-scheme: dark)`.
-- `W3C.CSS.Stylesheet { … }` moves `@charset` first, then the `@import` rules with the `@layer` statements written before the last of them, then `@namespace`, because CSS ignores them anywhere later. The other rules keep the order written.
-- `HTML.CSS.listStyle(_:)` with reset removes list markers and sets `padding-inline-start` to 0, the padding browsers indent lists with, so a right-to-left list loses its indent too.
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+
+## Install
+
+- `.package(url: "https://github.com/rule-codes/css", branch: "main")`
+- `.product(name: "CSS", package: "css")`
+- `.product(name: "CSS Theming", package: "css")`
+- `.product(name: "CSS Theming Foundation Integration", package: "css")`
+
+## Products
+
+- `CSS` (library)
+- `CSS Theming` (library)
+- `CSS Theming Foundation Integration` (library)
+
+## Platforms
+
+- macOS 27
+- iOS 27
+- tvOS 27
+- watchOS 27
+- visionOS 27
+
+## Interface
+
+### CSS
+
+- `CSS` (enum)
+- `CSS.Color` (struct)
+- `CSS.Color.Property` (typealias)
+- `CSS.List` (enum)
+- `CSS.List.Style` (enum)
+- `W3C.CSS.Stylesheet.Builder` (enum)
+- `W3C.CSS.Stylesheet.Formatter` (struct)
+
+### CSS_Theming
+
+- `CSS.Border` (struct)
+- `CSS.Border.Side` (enum)
+- `CSS.Font` (struct)
+- `CSS.Font.Defaults` (struct)
+- `CSS.Font.Size` (enum)
+- `CSS.Theme` (struct)
+- `CSS.Theme.Background` (struct)
+- `CSS.Theme.Background.Muted` (struct)
+- `CSS.Theme.Border` (struct)
+- `CSS.Theme.Border.Muted` (struct)
+- `CSS.Theme.Branding` (struct)
+- `CSS.Theme.Branding.Subtle` (struct)
+- `CSS.Theme.Off` (struct)
+- `CSS.Theme.Stylesheet` (struct)
+- `CSS.Theme.Text` (struct)
+- `CSS.Theming` (struct)
+
+### CSS_Theming_Foundation_Integration
+
+- `CSS.Theme.Stylesheet.Foundation` (enum)
+- `CSS.Theme.Stylesheet.Foundation.Error` (enum)
