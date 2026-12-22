@@ -2,7 +2,7 @@ import W3C_CSS
 import W3C_CSS_Values
 
 extension CSS.Theme {
-    @frozen public struct Background: Sendable {
+    @frozen public struct Background {
         public var primary: CSS.Color
         public var secondary: CSS.Color
         public var tertiary: CSS.Color
@@ -414,3 +414,6 @@ extension CSS.Theme.Background {
         )
     )
 }
+
+extension CSS.Theme.Background: Swift.Equatable {}
+extension CSS.Theme.Background: Swift.Hashable {}

@@ -2,7 +2,7 @@ import W3C_CSS
 import W3C_CSS_Values
 
 extension CSS.Theme {
-    @frozen public struct Border: Sendable {
+    @frozen public struct Border {
         public var primary: CSS.Color
         public var secondary: CSS.Color
         public var tertiary: CSS.Color
@@ -262,3 +262,6 @@ extension CSS.Theme.Border {
         muted: .init(info: .init(light: .hex("3b82f6").opacity(0.5), dark: .hex("60a5fa").opacity(0.5)))
     )
 }
+
+extension CSS.Theme.Border: Swift.Equatable {}
+extension CSS.Theme.Border: Swift.Hashable {}

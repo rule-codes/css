@@ -3,7 +3,7 @@ import W3C_CSS_Selectors
 public import W3C_CSS_Syntax
 
 extension W3C.CSS.Stylesheet {
-    @frozen public struct Formatter: Sendable, Hashable {
+    @frozen public struct Formatter: Hashable {
         let minifies: Bool
 
         public init() {

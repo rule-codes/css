@@ -5,7 +5,7 @@ import W3C_CSS_Text
 import W3C_CSS_Values
 
 extension CSS.Font {
-    @frozen public struct Defaults: Sendable {
+    @frozen public struct Defaults {
         public var jumbo: CSS.Font
         public var huge: CSS.Font
         public var large: CSS.Font
@@ -246,3 +246,6 @@ extension CSS.Font.Defaults {
         .get()
     }
 }
+
+extension CSS.Font.Defaults: Swift.Equatable {}
+extension CSS.Font.Defaults: Swift.Hashable {}

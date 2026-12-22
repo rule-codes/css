@@ -1,7 +1,7 @@
 public import HTML_Render
 
 extension WHATWG.HTML.Style {
-    @frozen public struct Declared: Sendable, Hashable {
+    @frozen public struct Declared: Hashable {
         public let declaration: W3C.CSS.Declaration
         public let atRule: WHATWG.HTML.Style.Rule.At?
         public let selector: WHATWG.HTML.Selector?

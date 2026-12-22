@@ -2,7 +2,7 @@ public import CSS
 import W3C_CSS
 
 extension CSS.Theme.Branding {
-    @frozen public struct Subtle: Sendable {
+    @frozen public struct Subtle {
         public var primary: CSS.Color
         public var secondary: CSS.Color
 
@@ -12,3 +12,6 @@ extension CSS.Theme.Branding {
         }
     }
 }
+
+extension CSS.Theme.Branding.Subtle: Swift.Equatable {}
+extension CSS.Theme.Branding.Subtle: Swift.Hashable {}

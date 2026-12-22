@@ -2,7 +2,7 @@ public import CSS
 import W3C_CSS
 
 extension CSS.Theme {
-    @frozen public struct Off: Sendable {
+    @frozen public struct Off {
         public var black: CSS.Color
         public var white: CSS.Color
 
@@ -12,3 +12,6 @@ extension CSS.Theme {
         }
     }
 }
+
+extension CSS.Theme.Off: Swift.Equatable {}
+extension CSS.Theme.Off: Swift.Hashable {}

@@ -6,7 +6,7 @@ public import W3C_CSS_Lists
 public import W3C_CSS_Values
 
 extension CSS.List {
-    @frozen public enum Style: Sendable {
+    @frozen public enum Style {
         case reset
         case style(W3C.CSS.ListStyle)
     }
@@ -31,3 +31,6 @@ extension WHATWG.HTML.CSS {
         }
     }
 }
+
+extension CSS.List.Style: Swift.Equatable {}
+extension CSS.List.Style: Swift.Hashable {}

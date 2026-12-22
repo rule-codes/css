@@ -154,3 +154,6 @@ extension CSS.Theme.Stylesheet {
         ]
     }
 }
+
+extension CSS.Theme.Stylesheet: Swift.Equatable {}
+extension CSS.Theme.Stylesheet: Swift.Hashable {}

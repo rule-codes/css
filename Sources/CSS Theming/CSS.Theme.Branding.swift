@@ -2,7 +2,7 @@ import W3C_CSS
 import W3C_CSS_Values
 
 extension CSS.Theme {
-    @frozen public struct Branding: Sendable {
+    @frozen public struct Branding {
         public var primary: CSS.Color
         public var secondary: CSS.Color
         public var accent: CSS.Color
@@ -183,3 +183,6 @@ extension CSS.Theme.Branding {
         )
     )
 }
+
+extension CSS.Theme.Branding: Swift.Equatable {}
+extension CSS.Theme.Branding: Swift.Hashable {}

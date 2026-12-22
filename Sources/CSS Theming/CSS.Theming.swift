@@ -1,7 +1,7 @@
 public import CSS
 
 extension CSS {
-    @frozen public struct Theming: Sendable {
+    @frozen public struct Theming {
         public var theme: CSS.Theme
         public var font: CSS.Font.Defaults
 
@@ -48,3 +48,6 @@ extension CSS.Theming {
         }
     }
 }
+
+extension CSS.Theming: Swift.Equatable {}
+extension CSS.Theming: Swift.Hashable {}

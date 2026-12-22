@@ -2,7 +2,7 @@ import W3C_CSS
 import W3C_CSS_Values
 
 extension CSS.Theme {
-    @frozen public struct Text: Sendable {
+    @frozen public struct Text {
         public var primary: CSS.Color
         public var secondary: CSS.Color
         public var tertiary: CSS.Color
@@ -231,3 +231,6 @@ extension CSS.Theme.Text {
         disabled: .init(light: .hex("d4d4d8"), dark: .hex("52525b"))
     )
 }
+
+extension CSS.Theme.Text: Swift.Equatable {}
+extension CSS.Theme.Text: Swift.Hashable {}

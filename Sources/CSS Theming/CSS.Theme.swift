@@ -3,7 +3,7 @@ import W3C_CSS
 import W3C_CSS_Values
 
 extension CSS {
-    @frozen public struct Theme: Sendable {
+    @frozen public struct Theme {
         public var gray: CSS.Color
         public var blue: CSS.Color
         public var green: CSS.Color
@@ -378,3 +378,6 @@ extension CSS.Theme {
         branding: .zinc
     )
 }
+
+extension CSS.Theme: Swift.Equatable {}
+extension CSS.Theme: Swift.Hashable {}

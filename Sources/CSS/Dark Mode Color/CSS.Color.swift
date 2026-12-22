@@ -2,7 +2,7 @@ public import W3C_CSS
 public import W3C_CSS_Values
 
 extension CSS {
-    @frozen public struct Color: Sendable, Hashable {
+    @frozen public struct Color: Hashable {
         public let light: W3C.CSS.Color
 
         public let dark: W3C.CSS.Color

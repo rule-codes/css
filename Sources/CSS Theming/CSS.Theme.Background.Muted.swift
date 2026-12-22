@@ -2,7 +2,7 @@ public import CSS
 import W3C_CSS
 
 extension CSS.Theme.Background {
-    @frozen public struct Muted: Sendable {
+    @frozen public struct Muted {
         public var error: CSS.Color
         public var success: CSS.Color
         public var warning: CSS.Color
@@ -16,3 +16,6 @@ extension CSS.Theme.Background {
         }
     }
 }
+
+extension CSS.Theme.Background.Muted: Swift.Equatable {}
+extension CSS.Theme.Background.Muted: Swift.Hashable {}
