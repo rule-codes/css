@@ -432,5 +432,20 @@ extension `CSS.Color Tests` {
         func `Card background has distinct dark mode variant`() {
             #expect(CSS.Color.card.light != CSS.Color.card.dark)
         }
+
+        @Test
+        func `the colour between black and white is grey`() throws {
+            let grey = try #require(CSS.Color.midpoint(from: .init(.hex("000000")), to: .init(.hex("FFFFFF"))))
+            #expect(grey.light.description == W3C.CSS.Color.rgb(red: 127, green: 127, blue: 127).description)
+        }
+
+        @Test
+        func `the readable colour contrasts with its background`() {
+            let black = W3C.CSS.Color.hex("000000").description
+            let white = W3C.CSS.Color.hex("FFFFFF").description
+            #expect(CSS.Color.readable(on: .init(.hex("FFFFFF"))).light.description == black)
+            #expect(CSS.Color.readable(on: .init(.hex("000000"))).light.description == white)
+            #expect(CSS.Color.readable(on: .init(.currentColor)).light.description == black)
+        }
     }
 }

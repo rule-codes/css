@@ -99,6 +99,7 @@ let package = Package(
                 .product(name: "WHATWG HTML Render", package: "whatwg-html"),
                 .product(name: "W3C CSS", package: "w3c-css"),
                 .product(name: "W3C CSS Values", package: "w3c-css"),
+                .product(name: "Color", package: "color"),
                 .product(name: "Color W3C CSS", package: "color"),
                 .product(name: "IEC 61966", package: "iec-61966"),
                 .product(name: "W3C CSS Alignment", package: "w3c-css"),

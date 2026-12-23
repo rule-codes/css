@@ -36,5 +36,24 @@
                 Benchmark.consume(Self.currentProperty.opacity(1.5))
             }
         }
+
+        @Test
+        func `The midpoint of two colours`() {
+            let color = CSS.Color(light: .hex("ffffff"), dark: .hex("000000"))
+            let other = CSS.Color(light: .hex("000000"), dark: .hex("ffffff"))
+            // CEILING: the colour values of W3C CSS it builds.
+            Self.record("CSS.Color.midpoint(from:to:)", expected: 2) {
+                Benchmark.consume(CSS.Color.midpoint(from: color, to: other))
+            }
+        }
+
+        @Test
+        func `A colour readable on another`() {
+            let color = CSS.Color(light: .hex("ffffff"), dark: .hex("000000"))
+            // CEILING: the colour values of W3C CSS it builds.
+            Self.record("CSS.Color.readable(on:)", expected: 1) {
+                Benchmark.consume(CSS.Color.readable(on: color))
+            }
+        }
     }
 #endif
