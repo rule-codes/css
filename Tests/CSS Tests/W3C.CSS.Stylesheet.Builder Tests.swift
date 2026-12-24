@@ -1,5 +1,4 @@
 import CSS
-import CSS_HTML_Render
 import Testing
 import W3C_CSS_Animations
 import W3C_CSS_Cascade
@@ -8,17 +7,25 @@ import W3C_CSS_Fonts
 import W3C_CSS_Syntax
 import W3C_CSS_Transitions
 import W3C_CSS_Values
-import WHATWG_HTML_Render
 
 @Suite
 struct `W3C.CSS.Stylesheet.Builder Tests` {
+
+    enum Name: String {
+        case row
+        case label
+    }
+
+    static func rule(_ selector: W3C.CSS.Selector, _ name: W3C.CSS.Declaration.Name, _ value: String) -> W3C.CSS.Rule {
+        .style(.init(.init([selector]), [W3C.CSS.Declaration(name: name, value: value)]))
+    }
 
     private let write = W3C.CSS.Stylesheet.Formatter()
 
     @Test
     func `a stylesheet takes a list of rules, a whole stylesheet and a descriptor rule`() {
-        let row = W3C.CSS.Rule(.class(Name.row)) { $0.opacity(0) }
-        let inner = W3C.CSS.Stylesheet { W3C.CSS.Rule(.class(Name.label)) { $0.opacity(1) } }
+        let row = Self.rule(.class(Name.row), "opacity", "0")
+        let inner = W3C.CSS.Stylesheet { Self.rule(.class(Name.label), "opacity", "1") }
         let sheet = W3C.CSS.Stylesheet {
             [row, row]
             inner
@@ -42,12 +49,12 @@ struct `W3C.CSS.Stylesheet.Builder Tests` {
     func `a stylesheet takes the branch chosen and leaves out a condition that does not hold`(wide: Bool) {
         let sheet = W3C.CSS.Stylesheet {
             if wide {
-                W3C.CSS.Rule(.class(Name.row)) { $0.opacity(1) }
+                Self.rule(.class(Name.row), "opacity", "1")
             } else {
-                W3C.CSS.Rule(.class(Name.label)) { $0.opacity(1) }
+                Self.rule(.class(Name.label), "opacity", "1")
             }
             if !wide {
-                W3C.CSS.Rule(.class(Name.row)) { $0.opacity(0) }
+                Self.rule(.class(Name.row), "opacity", "0")
             }
         }
         #expect(write(sheet) == (wide ? ".row{opacity:1}" : ".label{opacity:1}.row{opacity:0}"))
@@ -56,30 +63,8 @@ struct `W3C.CSS.Stylesheet.Builder Tests` {
     @Test
     func `a supports rule holds its rules under the condition`() {
         let rule = W3C.CSS.Rule.supports(.property("display", "grid")) {
-            W3C.CSS.Rule(.class(Name.row)) { $0.display(.grid) }
+            Self.rule(.class(Name.row), "display", "grid")
         }
         #expect(write(rule) == "@supports (display: grid){.row{display:grid}}")
-    }
-
-    @Test
-    func `a declaration under a selector or a media query nests in the rule`() {
-        let rule = W3C.CSS.Rule(.class(Name.row)) {
-            $0.selector("li") { $0.opacity(1).display(.none) }
-                .media(.print) { $0.hover { $0.opacity(0) } }
-        }
-        let css = write(rule)
-        #expect(css.contains("li &{opacity:1;display:none}"))
-        #expect(css.contains("@media print{&:hover{opacity:0}}"))
-    }
-
-    @Test
-    func `an at-rule that is no media query keeps its name and prelude`() {
-        let supports = WHATWG.HTML.Style.Rule.At(rawValue: "@supports (display: grid)")
-        let rule = W3C.CSS.Rule(.class(Name.row)) { css in
-            WHATWG.HTML.Style.Rule.Context.$current.withValue(.init(atRule: supports)) {
-                css.display(.grid)
-            }
-        }
-        #expect(write(rule).contains("@supports (display: grid){display:grid}"))
     }
 }
