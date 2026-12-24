@@ -23,6 +23,7 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/color", branch: "main", traits: ["W3cCss"]),
         .package(url: "https://github.com/rule-codes/iec-61966", branch: "main"),
         .package(url: "https://github.com/rule-codes/w3c-css", branch: "main"),
+        .package(url: "https://github.com/rule-codes/product", branch: "main", traits: ["Macro"]),
     ],
     targets: [
         .target(
@@ -84,6 +85,7 @@ let package = Package(
                 .product(name: "W3C CSS Selectors", package: "w3c-css"),
                 .product(name: "W3C CSS Syntax", package: "w3c-css"),
                 .product(name: "W3C CSS Variables", package: "w3c-css"),
+                .product(name: "Product Macro", package: "product"),
             ]
         ),
         .target(

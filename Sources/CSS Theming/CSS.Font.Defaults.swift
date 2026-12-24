@@ -1,3 +1,4 @@
+import Product_Macro
 import Synchronization
 import W3C_CSS
 import W3C_CSS_Fonts
@@ -5,6 +6,7 @@ import W3C_CSS_Text
 import W3C_CSS_Values
 
 extension CSS.Font {
+    @Memberwise
     @frozen public struct Defaults {
         public var jumbo: CSS.Font
         public var huge: CSS.Font
@@ -19,36 +21,6 @@ extension CSS.Font {
         public var caption: CSS.Font
         public var caption2: CSS.Font
         public var footnote: CSS.Font
-
-        public init(
-            jumbo: CSS.Font,
-            huge: CSS.Font,
-            large: CSS.Font,
-            title: CSS.Font,
-            title2: CSS.Font,
-            title3: CSS.Font,
-            headline: CSS.Font,
-            subheadline: CSS.Font,
-            body: CSS.Font,
-            callout: CSS.Font,
-            caption: CSS.Font,
-            caption2: CSS.Font,
-            footnote: CSS.Font
-        ) {
-            self.jumbo = jumbo
-            self.huge = huge
-            self.large = large
-            self.title = title
-            self.title2 = title2
-            self.title3 = title3
-            self.headline = headline
-            self.subheadline = subheadline
-            self.body = body
-            self.callout = callout
-            self.caption = caption
-            self.caption2 = caption2
-            self.footnote = footnote
-        }
     }
 }
 
