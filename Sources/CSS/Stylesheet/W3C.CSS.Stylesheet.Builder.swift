@@ -55,6 +55,10 @@ extension W3C.CSS.Stylesheet {
             if Self.atRule(rule, named: "namespace") { return 2 }
             return 3
         }
+        guard rules.indices.dropFirst().contains(where: { rank($0 - 1) > rank($0) }) else {
+            self.init(rules)
+            return
+        }
         let ordered = rules.indices.sorted { (rank($0), $0) < (rank($1), $1) }
         self.init(ordered.map { rules[$0] })
     }

@@ -252,12 +252,9 @@ extension W3C.CSS.Color {
 
     public func opacity(_ alpha: Double) -> W3C.CSS.Color {
         let clampedAlpha = min(1.0, max(0.0, alpha))
-        let transparentMix = W3C.CSS.Color.mix(
-            .rectangular(.srgb),
-            self,
-            .transparent,
-            (1 - clampedAlpha) * 100
-        )
+        var transparentMix: W3C.CSS.Color {
+            .mix(.rectangular(.srgb), self, .transparent, (1 - clampedAlpha) * 100)
+        }
 
         switch self {
         case .lightDark(let light, let dark):
@@ -296,26 +293,19 @@ extension W3C.CSS.Color {
     }
 
     private func hexToRgb(_ hex: String) -> (r: Int, g: Int, b: Int)? {
-        var cleaned = hex.hasPrefix("#") ? String(hex.dropFirst()) : hex
+        let cleaned = hex.hasPrefix("#") ? hex.dropFirst() : hex[...]
+        let digits = cleaned.count == 3 ? 1 : 2
+        guard cleaned.count == 3 * digits else { return nil }
 
-        if cleaned.count == 3 {
-            cleaned = cleaned.map { "\($0)\($0)" }.joined()
+        func component(_ position: Int) -> Int? {
+            let start = cleaned.index(cleaned.startIndex, offsetBy: position * digits)
+            let end = cleaned.index(start, offsetBy: digits)
+            guard let value = Int(cleaned[start..<end], radix: 16) else { return nil }
+            return digits == 1 ? value * 17 : value
         }
 
-        guard cleaned.count == 6 else { return nil }
-
-        var rgb: [Int] = []
-
-        for i in stride(from: 0, to: 6, by: 2) {
-            let start = cleaned.index(cleaned.startIndex, offsetBy: i)
-            let end = cleaned.index(start, offsetBy: 2)
-            let hexPair = String(cleaned[start..<end])
-
-            guard let value = Int(hexPair, radix: 16) else { return nil }
-            rgb.append(value)
-        }
-
-        return (r: rgb[0], g: rgb[1], b: rgb[2])
+        guard let r = component(0), let g = component(1), let b = component(2) else { return nil }
+        return (r: r, g: g, b: b)
     }
 
     private func namedColorToRgb(_ name: W3C.CSS.NamedColor) -> (r: Int, g: Int, b: Int)? {
@@ -343,12 +333,9 @@ extension W3C.CSS.Color {
 
     public func adjustBrightness(by percent: Double) -> W3C.CSS.Color {
         let percent = min(1, max(-1, percent))
-        let towardMix = W3C.CSS.Color.mix(
-            .rectangular(.srgb),
-            self,
-            percent > 0 ? .named(.white) : .named(.black),
-            abs(percent) * 100
-        )
+        var towardMix: W3C.CSS.Color {
+            .mix(.rectangular(.srgb), self, percent > 0 ? .named(.white) : .named(.black), abs(percent) * 100)
+        }
 
         func adjustComponent(_ value: Int) -> Int {
             guard percent > 0 else {
