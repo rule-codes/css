@@ -68,3 +68,62 @@ struct `W3C.CSS.Stylesheet.Builder Tests` {
         #expect(write(rule) == "@supports (display: grid){.row{display:grid}}")
     }
 }
+
+extension `W3C.CSS.Stylesheet.Builder Tests` {
+
+    @Test
+    func `a keyframes rule holds its frames under the name`() {
+        let rule = W3C.CSS.Rule.keyframes("fade") {
+            W3C.CSS.Rule.qualified(.init("from", [W3C.CSS.Declaration(name: "opacity", value: "0")]))
+        }
+        #expect(write(rule) == "@keyframes fade{from{opacity:0}}")
+    }
+
+    @Test
+    func `a grouping rule holds its rules under its condition`() {
+        let row = Self.rule(.class(Name.row), "opacity", "1")
+        #expect(write(W3C.CSS.Rule.media(.print) { row }) == "@media print{.row{opacity:1}}")
+        #expect(
+            write(W3C.CSS.Rule.container(.width(name: "card", .greaterThan(.length(.px(400))))) { row })
+                == "@container card (width > 400px){.row{opacity:1}}"
+        )
+        #expect(write(W3C.CSS.Rule.layer(.init("base")) { row }) == "@layer base{.row{opacity:1}}")
+        #expect(write(W3C.CSS.Rule.scope(.init(.init([.class(Name.label)]))) { row }) == "@scope (.label){.row{opacity:1}}")
+        #expect(write(W3C.CSS.Rule.startingStyle { row }) == "@starting-style{.row{opacity:1}}")
+    }
+
+    @Test
+    func `a stylesheet takes each statement rule and puts them in the order CSS asks for`() {
+        let sheet = W3C.CSS.Stylesheet {
+            Self.rule(.class(Name.row), "opacity", "1")
+            W3C.CSS.Namespace(uri: "http://www.w3.org/2000/svg")
+            W3C.CSS.Import(url: "base.css")
+            W3C.CSS.Layer("base")
+            W3C.CSS.CharSet("UTF-8")
+        }
+        #expect(
+            write(sheet)
+                == #"@charset "UTF-8";@import url("base.css");@namespace url("http://www.w3.org/2000/svg");.row{opacity:1}@layer base;"#
+        )
+    }
+
+    @Test
+    func `a stylesheet takes the rules of a loop in turn`() {
+        let sheet = W3C.CSS.Stylesheet {
+            for opacity in ["0", "1"] {
+                Self.rule(.class(Name.row), "opacity", opacity)
+            }
+        }
+        #expect(write(sheet) == ".row{opacity:0}.row{opacity:1}")
+    }
+
+    @Test
+    func `a minified rule keeps a combinator and the rules nested in it`() {
+        let rule = W3C.CSS.Rule.style(
+            .class(Name.row).child(.class(Name.label)),
+            [W3C.CSS.Declaration(name: "opacity", value: "1")],
+            rules: [Self.rule(.class(Name.label), "opacity", "0")]
+        )
+        #expect(write(rule) == ".row>.label{opacity:1;.label{opacity:0}}")
+    }
+}

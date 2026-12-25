@@ -55,5 +55,6 @@ import Testing
     @Test func `a number names a percentage`() {
         #expect(40.percent == .literal(40))
         #expect(2.5.percentage == .literal(2.5))
+        #expect(12.5.percent.description == "12.5%")
     }
 }
