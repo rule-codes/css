@@ -11,7 +11,7 @@
             let sheet = CSS.Theme.current.stylesheet
             // CEILING: the text of the sheet, the folder and the paths that Foundation makes.
             Self.record("CSS.Theme.Stylesheet.write(to:name:)", expected: 788) {
-                Benchmark.consume(try? sheet.write(to: "a"))
+                do { Benchmark.consume(try sheet.write(to: "a")) } catch {}
             }
         }
     }
